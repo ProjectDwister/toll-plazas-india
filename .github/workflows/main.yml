@@ -29,7 +29,7 @@ jobs:
         run: npm install
 
       - name: Run monthly fetch script
-        run: ./fetch-and-process.sh
+        run: bash fetch-and-process.sh
 
       - name: Show generated files
         run: |
