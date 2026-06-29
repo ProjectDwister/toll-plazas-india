@@ -1,0 +1,55 @@
+name: Monthly Toll Plaza Data Fetch
+
+on:
+  schedule:
+    # Runs at 00:30 UTC on the 1st of every month
+    # This is 06:00 AM IST
+    - cron: "30 0 1 * *"
+
+  # Allows manual run from GitHub Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-toll-data:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run monthly fetch script
+        run: ./fetch-and-process.sh
+
+      - name: Show generated files
+        run: |
+          echo "Generated folders:"
+          ls -lh data || true
+          echo "Latest folder:"
+          ls -td data/* | head -1 | xargs ls -lh
+
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add data/
+
+          if git diff --cached --quiet; then
+            echo "No new data to commit."
+          else
+            git commit -m "Update toll plaza data"
+            git push
+          fi
