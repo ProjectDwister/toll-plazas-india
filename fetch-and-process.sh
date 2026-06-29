@@ -1,25 +1,36 @@
 #!/bin/bash
-set -euo pipefail
+set -e
 
-timestamp=$(date +%d-%m-%Y)
-outputdir="data/$timestamp"
-source_url="https://raw.githubusercontent.com/ForceGT/india-toll-plazas/main/data/latest.json"
-
-echo '# Install packages...'
+echo "# Install packages..."
 npm install
 
-mkdir -p "$outputdir"
+DATE=$(date +"%d-%m-%Y")
+OUTDIR="data/$DATE"
+SOURCE_URL="https://raw.githubusercontent.com/ForceGT/india-toll-plazas/main/data/latest.json"
 
-echo '# Downloading current toll plaza data...'
-curl -L --fail --retry 3 --connect-timeout 30 "$source_url" --output "$outputdir/current-source.json"
+mkdir -p "$OUTDIR"
 
-test -s "$outputdir/current-source.json" || { echo 'Download failed: current-source.json is empty'; exit 1; }
+echo "# Downloading latest toll plaza data..."
+curl -L --fail --retry 3 --retry-delay 10 "$SOURCE_URL" --output "$OUTDIR/current-source.json"
 
-echo '# Converting current data to old repo output format...'
-node scripts/process-current-tolls.js "$outputdir/current-source.json" "$outputdir"
+test -s "$OUTDIR/current-source.json" || {
+  echo "current-source.json was not downloaded or is empty. Stopping."
+  exit 1
+}
 
-echo '# Convert to CSV...'
-npx json2csv -i "$outputdir/tolls-with-metadata.json" -o "$outputdir/tolls-with-metadata.csv"
+echo "# Processing toll plaza data..."
+node scripts/process-current-tolls.js "$OUTDIR/current-source.json" "$OUTDIR"
 
-echo '# Done!'
-echo "# Output folder: $outputdir"
+test -s "$OUTDIR/tolls-with-metadata.json" || {
+  echo "tolls-with-metadata.json was not created. Stopping."
+  exit 1
+}
+
+test -s "$OUTDIR/tolls-with-metadata.csv" || {
+  echo "tolls-with-metadata.csv was not created. Stopping."
+  exit 1
+}
+
+echo "# Done!"
+echo "Output folder: $OUTDIR"
+ls -lh "$OUTDIR"
