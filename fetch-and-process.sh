@@ -1,39 +1,25 @@
 #!/bin/bash
+set -euo pipefail
 
 timestamp=$(date +%d-%m-%Y)
+outputdir="data/$timestamp"
+source_url="https://raw.githubusercontent.com/ForceGT/india-toll-plazas/main/data/latest.json"
 
 echo '# Install packages...'
 npm install
-mkdir -p data/$timestamp
-outputdir="data/$timestamp"
 
-echo '# Downloading data from tis.nhai.gov.in...'
-curl 'http://tis.nhai.gov.in/TollPlazaService.asmx/GetTollPlazaInfoForMapOnPC' \
-  -X 'POST' \
-  -H 'Connection: keep-alive' \
-  -H 'Content-Length: 0' \
-  -H 'Accept: application/json, text/javascript, */*; q=0.01' \
-  -H 'X-Requested-With: XMLHttpRequest' \
-  -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.61 Safari/537.36' \
-  -H 'Content-Type: application/json; charset=utf-8' \
-  -H 'Origin: http://tis.nhai.gov.in' \
-  -H 'Referer: http://tis.nhai.gov.in/map1.htm' \
-  -H 'Accept-Language: en-GB,en-US;q=0.9,en;q=0.8' \
-  -H 'Cookie: ASP.NET_SessionId=sq2jlutmtqv1ohjyodtuzqpu' \
-  --compressed \
-  --insecure \
-  --output $outputdir/raw.json
+mkdir -p "$outputdir"
 
-echo '# Preparing a JSON...'
-node scripts/process.js $outputdir/raw.json > $outputdir/tolls-basic.json
+echo '# Downloading current toll plaza data...'
+curl -L --fail --retry 3 --connect-timeout 30 "$source_url" --output "$outputdir/current-source.json"
 
-echo '# Fetch additional information for each toll plaza'
-node scripts/info.js $outputdir/tolls-basic.json > $outputdir/tolls-with-metadata.json
+test -s "$outputdir/current-source.json" || { echo 'Download failed: current-source.json is empty'; exit 1; }
 
-echo '# Convert to GeoJSON...'
-node scripts/togeojson.js $outputdir/tolls-with-metadata.json > $outputdir/tolls-with-metadata.geojson
+echo '# Converting current data to old repo output format...'
+node scripts/process-current-tolls.js "$outputdir/current-source.json" "$outputdir"
 
 echo '# Convert to CSV...'
-./node_modules/json2csv/bin/json2csv.js -i $outputdir/tolls-with-metadata.json -o $outputdir/tolls-with-metadata.csv
+npx json2csv -i "$outputdir/tolls-with-metadata.json" -o "$outputdir/tolls-with-metadata.csv"
 
 echo '# Done!'
+echo "# Output folder: $outputdir"
