@@ -12,7 +12,10 @@
     "data:assets": "python scripts/compile-asset-registry.py && python scripts/build-asset-analytics.py",
     "validate:assets": "python scripts/validate-asset-analytics.py --report data/asset-analytics/validation.json",
     "data:quality": "python scripts/build-quality-dashboard.py",
-    "validate:currency": "python scripts/validate-analysis-currency.py"
+    "validate:currency": "python scripts/validate-analysis-currency.py",
+    "data:site": "python scripts/build-dashboard-site.py",
+    "validate:site": "python scripts/validate-dashboard-site.py",
+    "test:site": "node --check dashboard/app.js"
   },
   "author": "",
   "license": "ISC",

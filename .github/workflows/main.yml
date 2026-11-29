@@ -72,11 +72,13 @@ jobs:
           python scripts/validate-asset-analytics.py --report data/asset-analytics/validation.json
           python scripts/build-quality-dashboard.py
           python scripts/validate-analysis-currency.py
+          python scripts/build-dashboard-site.py
+          python scripts/validate-dashboard-site.py
       - name: Commit validated data and asset analytics
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add config/asset-registry.json data/ dashboard/data.json
+          git add config/asset-registry.json data/ dashboard/data.json dashboard/data/
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh official toll data and quality reports'
             git push
@@ -88,3 +90,12 @@ jobs:
           name: validated-toll-snapshot
           path: ${{ steps.refresh.outputs.snapshot_path }}
           retention-days: 14
+
+  publish-site:
+    name: Publish dashboard after monthly collection refresh
+    needs: fetch-toll-data
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages.yml
