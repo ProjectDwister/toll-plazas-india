@@ -1,0 +1,64 @@
+name: Build verified asset and InvIT analytics
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/asset-invit-mapping']
+    paths:
+      - 'config/**'
+      - 'scripts/**'
+      - 'tests/test_*.py'
+      - '.github/workflows/build-asset-analytics.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: toll-data-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  asset-analytics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test source interpretation and dated attribution
+        run: |
+          python -m pip install -r requirements-traffic.txt
+          npm test
+          npm run test:traffic
+      - name: Record original traffic checksums
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path('data/traffic')
+          baseline = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+                      for p in root.glob('????-??/*') if p.is_file()}
+          (Path(os.environ['RUNNER_TEMP']) / 'traffic-baseline.json').write_text(json.dumps(baseline))
+          PY
+      - name: Build reviewed registry and monthly analytics
+        run: |
+          python scripts/compile-asset-registry.py
+          python scripts/build-asset-analytics.py
+      - name: Independently verify every attributed source row and summary
+        run: python scripts/validate-asset-analytics.py --report data/asset-analytics/validation.json
+      - name: Verify that original traffic files are unchanged
+        run: |
+          python scripts/validate-traffic.py --root data/traffic --baseline "$RUNNER_TEMP/traffic-baseline.json"
+      - name: Commit verified derived outputs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add config/asset-registry.json data/asset-analytics/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish verified asset and dated InvIT collection analytics'
+            git push
+          fi

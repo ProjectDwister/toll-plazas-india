@@ -8,7 +8,9 @@
     "data:update": "node scripts/update-data.js",
     "test:traffic": "python -m unittest discover -s tests -p 'test_*.py' -v",
     "data:traffic": "python scripts/import-ihmcl.py --missing --output-root data/traffic",
-    "validate:traffic": "python scripts/validate-traffic.py --root data/traffic"
+    "validate:traffic": "python scripts/validate-traffic.py --root data/traffic",
+    "data:assets": "python scripts/compile-asset-registry.py && python scripts/build-asset-analytics.py",
+    "validate:assets": "python scripts/validate-asset-analytics.py --report data/asset-analytics/validation.json"
   },
   "author": "",
   "license": "ISC",

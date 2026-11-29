@@ -1,0 +1,767 @@
+{
+  "schema_version": 1,
+  "note": "IDs are assigned once and retained through legal name changes. Update canonical_name and aliases after evidence review; do not regenerate IDs from renamed display labels.",
+  "spvs": [
+    {
+      "spv_id": "spv-018354919de7a6e9",
+      "canonical_name": "VK1 Expressway Limited",
+      "aliases": [
+        "VEPL",
+        "VK1",
+        "VK1 Expressway Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-0420f3de22934ccf",
+      "canonical_name": "KNR Guruvayur Infra Private Limited",
+      "aliases": [
+        "KGIPL",
+        "KGPL"
+      ]
+    },
+    {
+      "spv_id": "spv-067c9def65763d18",
+      "canonical_name": "Oriental Pathways (Indore) Private Limited",
+      "aliases": [
+        "OPIPL",
+        "Oriental Pathways Indore Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-0a19de72f73d05ff",
+      "canonical_name": "KNR Ramanattukara Infra Private Limited",
+      "aliases": [
+        "KRTIPL"
+      ]
+    },
+    {
+      "spv_id": "spv-0aab57083832be53",
+      "canonical_name": "Dewas Ujjain Highway Private Limited",
+      "aliases": [
+        "DUHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-0b607b1b3d4594fa",
+      "canonical_name": "M.V.R. Infrastructure and Tollways Limited",
+      "aliases": [
+        "M.V.R. Infrastructure & Tollways Limited",
+        "M.V.R. Infrastructure and Tollways Private Limited",
+        "MVR",
+        "MVR Infrastructure and Tollways Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-0d0c054b9683aede",
+      "canonical_name": "Kotwa-Muzaffarpur Tollway Private Limited",
+      "aliases": [
+        "KMTPL",
+        "Kotwa-Muzaffarpur Tollway Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-0d100d69a5a14a05",
+      "canonical_name": "Srirangam Infra Private Limited",
+      "aliases": [
+        "KNR Srirangam Infra Private Limited",
+        "SIPL",
+        "Srirangam Infrastructure Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-10b7a74b26a2abd3",
+      "canonical_name": "Yedeshi Aurangabad Tollway Limited",
+      "aliases": [
+        "YATL",
+        "Yedeshi Aurangabad Tollway Private Limited",
+        "Yedshi Aurangabad Tollways Ltd"
+      ]
+    },
+    {
+      "spv_id": "spv-16909aeecd6f3acd",
+      "canonical_name": "Udaipur Tollway Limited",
+      "aliases": [
+        "UTL",
+        "Udaipur Tollway Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-17ca048f187adee9",
+      "canonical_name": "IRB Surat Dahisar Tollway Limited",
+      "aliases": [
+        "IRB Surat Dahisar Tollway Private Limited",
+        "IRBSD"
+      ]
+    },
+    {
+      "spv_id": "spv-1b593297a764c3c2",
+      "canonical_name": "Varanasi Sangam Expressway Private Limited",
+      "aliases": [
+        "VSEPL"
+      ]
+    },
+    {
+      "spv_id": "spv-1d3d1f346efbedbf",
+      "canonical_name": "IRB Gwalior Tollway Private Limited",
+      "aliases": [
+        "IRB Gwalior Tollway Pvt Ltd"
+      ]
+    },
+    {
+      "spv_id": "spv-1e40527359c610ae",
+      "canonical_name": "Korba Highway Private Limited",
+      "aliases": [
+        "KHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-1f0afc8ad57604d0",
+      "canonical_name": "IRB Chandibhadra Tollway Private Limited",
+      "aliases": [
+        "ICPL",
+        "ICTPL",
+        "IRB Chandibhadra Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-1fe7724bc34f4f20",
+      "canonical_name": "VM7 Expressway Private Limited",
+      "aliases": [
+        "VM 7 Expressway Private Limited",
+        "VM7"
+      ]
+    },
+    {
+      "spv_id": "spv-2324754b27824bc0",
+      "canonical_name": "NHIT Western Projects Private Limited",
+      "aliases": [
+        "NHIPPL",
+        "NWPPL",
+        "National Highways Infra Projects Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-27137908e458917e",
+      "canonical_name": "CG Tollway Limited",
+      "aliases": [
+        "CG Tollway Private Limited",
+        "CGTL"
+      ]
+    },
+    {
+      "spv_id": "spv-277645ffabecd98c",
+      "canonical_name": "GR Bilaspur Urga Highway Private Limited",
+      "aliases": [
+        "GBUHPL",
+        "GRBUHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-28aa866a4f43d74e",
+      "canonical_name": "Tirumala Highways Private Limited",
+      "aliases": [
+        "KNR Tirumala Infra Private Limited",
+        "THPL"
+      ]
+    },
+    {
+      "spv_id": "spv-2a08a0884baba07b",
+      "canonical_name": "Jhansi-Lalitpur Tollway Private Limited",
+      "aliases": [
+        "JLTPL",
+        "Jhansi-Lalitpur Tollway Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-2a74da583b2f56a7",
+      "canonical_name": "KNR Palani Infra Private Limited",
+      "aliases": [
+        "KPIPL",
+        "KPPL"
+      ]
+    },
+    {
+      "spv_id": "spv-2d22ce7309bcfb3e",
+      "canonical_name": "GR Sangli Solapur Highway Private Limited",
+      "aliases": [
+        "GRSSHPL",
+        "GSSHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-2d76d2cb4e41553b",
+      "canonical_name": "OSE Hungund Hospet Highways Private Limited",
+      "aliases": [
+        "GMR OSE Hungund Hospet Highways Private Limited",
+        "OHHHPL",
+        "OHHPL",
+        "Oriental Hungund Hospet Highway Private Limited",
+        "Oriental Hungund Hospet Highways Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-309004c6ae69b9d7",
+      "canonical_name": "Farakka Raiganj Highways Private Limited",
+      "aliases": [
+        "FRHPL",
+        "Farakka Raiganj Highways Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-32c74bd78cd6de1d",
+      "canonical_name": "Jammu Udhampur Highway Private Limited",
+      "aliases": [
+        "AJUHPL",
+        "Athaang Jammu Udhampur Highway Private Limited",
+        "JUHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-362eac9d47e59179",
+      "canonical_name": "Kaithal Tollway Limited",
+      "aliases": [
+        "KTL",
+        "Kaithal Tollway Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-3c30748b60f8eca4",
+      "canonical_name": "Walayar Vaddakencherry Expressways Private Limited",
+      "aliases": [
+        "KNR Walayar Tollways Private Limited",
+        "WVEPL",
+        "Walayar Vadakkencherry Expressways Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-3f5602734012a331",
+      "canonical_name": "IRB Tumkur Chitradurga Tollway Limited",
+      "aliases": [
+        "IRB Tumkur Chitradurga Tollway Private Limited",
+        "IRBTC"
+      ]
+    },
+    {
+      "spv_id": "spv-417f4f95d24bcdcc",
+      "canonical_name": "Kishangarh Gulabpura Tollway Limited",
+      "aliases": [
+        "KGTL",
+        "Kishangarh Gulabpura Tollway Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-419dce1a8fb3b814",
+      "canonical_name": "Porbandar Dwarka Expressway Private Limited",
+      "aliases": [
+        "PDEPL"
+      ]
+    },
+    {
+      "spv_id": "spv-43e98c6fe310cdb6",
+      "canonical_name": "GR Akkalkot Solapur Highway Private Limited",
+      "aliases": [
+        "GASHPL",
+        "GRASHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-49b1ca9f85848e21",
+      "canonical_name": "Gawar Khajuwala Bap Highway Private Limited",
+      "aliases": [
+        "GKBHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-49f762ad2b22e297",
+      "canonical_name": "Borgaon Watembare Highways Private Limited",
+      "aliases": [
+        "BWHPL",
+        "Borgaon Watambare Highways Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-4a15b083a6d12902",
+      "canonical_name": "JRR Highways Private Limited",
+      "aliases": [
+        "JRRHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-4c16234adc7bff7b",
+      "canonical_name": "GR Gundugolanu Devarapalli Highway Private Limited",
+      "aliases": [
+        "GDHPL",
+        "GGDHPL",
+        "GRGDHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-4d59a0c7f79ad5f9",
+      "canonical_name": "GR Ujjain Badnawar Highway Private Limited",
+      "aliases": [
+        "GRUBHPL",
+        "GUBHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-4da49268c85c41e6",
+      "canonical_name": "GR Ena Kim Expressway Private Limited",
+      "aliases": [
+        "GEKEPL",
+        "GREKHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-53f63f885cadcce9",
+      "canonical_name": "Hazaribagh Tollway Private Limited",
+      "aliases": [
+        "HTPL",
+        "Hazaribagh Tollway Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-5681115a05e1b976",
+      "canonical_name": "Mangalwedha Solapur Highways Private Limited",
+      "aliases": [
+        "MSHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-5918b3c4fd59b85e",
+      "canonical_name": "NHIT Eastern Projects Private Limited",
+      "aliases": [
+        "NEPPL"
+      ]
+    },
+    {
+      "spv_id": "spv-59d96cb32a8d21db",
+      "canonical_name": "GR Dwarka Devariya Highway Private Limited",
+      "aliases": [
+        "GDDHPL",
+        "GRDDHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-5d685c5ffeaafe24",
+      "canonical_name": "Gawar Nainital Highways Private Limited",
+      "aliases": [
+        "GNHPL II",
+        "GNHPLII"
+      ]
+    },
+    {
+      "spv_id": "spv-63ac1a2582634772",
+      "canonical_name": "GR Aligarh Kanpur Highway Private Limited",
+      "aliases": [
+        "GAKHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-65b8d56bfc22f766",
+      "canonical_name": "Gawar Rohna Jhajjar Highway Private Limited",
+      "aliases": [
+        "GRJHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-6e0c3572f4383d0a",
+      "canonical_name": "Lucknow-Raebareli Tollway Private Limited",
+      "aliases": [
+        "LRTPL",
+        "Lucknow-Raebareli Tollway Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-6fe4d5deee04d931",
+      "canonical_name": "GR Galgalia Bahadurganj Highway Private Limited",
+      "aliases": [
+        "GGBHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-6fed9339599367c8",
+      "canonical_name": "NHIT Southern Projects Private Limited",
+      "aliases": [
+        "NSPPL"
+      ]
+    },
+    {
+      "spv_id": "spv-7192b924ad72a908",
+      "canonical_name": "IRB Golconda Expressway Private Limited",
+      "aliases": [
+        "IGEPL",
+        "IRB Golconda Expressway Pvt Ltd",
+        "IRBGEPL"
+      ]
+    },
+    {
+      "spv_id": "spv-7576048e18d87aa9",
+      "canonical_name": "IDAA Infrastructure Limited",
+      "aliases": [
+        "IDAA",
+        "IDAA Infrastructure Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-7912aaefbfb0d76f",
+      "canonical_name": "Palsit Dankuni Tollway Private Limited",
+      "aliases": [
+        "PDTPL",
+        "Palsit Dankuni Tollway Private Ltd"
+      ]
+    },
+    {
+      "spv_id": "spv-7efd8a4587125923",
+      "canonical_name": "AE Tollway Limited",
+      "aliases": [
+        "AE Tollway Private Limited",
+        "AE Tollways Pvt Ltd",
+        "AETL",
+        "Agra Etawah Tollway Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-7fd2d8a55834b7aa",
+      "canonical_name": "Gawar Bangalore Highways Private Limited",
+      "aliases": [
+        "GBHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-80c833dfb7dcd1ab",
+      "canonical_name": "IRB Talegaon Amravati Tollway Limited",
+      "aliases": [
+        "IRB Talegaon Amravati Tollway Private Limited",
+        "IRBTA",
+        "M/s IRB Talengaon Amravati Tollway"
+      ]
+    },
+    {
+      "spv_id": "spv-81e9768274eaadb3",
+      "canonical_name": "Mahua Bharatpur Expressways Limited",
+      "aliases": [
+        "MBEL"
+      ]
+    },
+    {
+      "spv_id": "spv-88096cffa5e3a5f2",
+      "canonical_name": "Oriental Nagpur Betul Highway Limited",
+      "aliases": [
+        "ONBHL",
+        "Oriental Nagpur Betul Highway Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-8bbdde34de0d9871",
+      "canonical_name": "Solapur Yedeshi Tollway Limited",
+      "aliases": [
+        "SYTL",
+        "Solapur Yedeshi Tollway Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-916b24164a211053",
+      "canonical_name": "Biaora to Dewas Highways Private Limited",
+      "aliases": [
+        "BDHPL",
+        "Biaora to Dewas Highway Private Limited",
+        "Biaora-Dewas Highways Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-97fe055768a77295",
+      "canonical_name": "ULCCS Kasaragod Expressway Private Limited",
+      "aliases": [
+        "UKEPL",
+        "ULCCS Kasaragod Expressway Pvt. Ltd."
+      ]
+    },
+    {
+      "spv_id": "spv-9d1267b81a12f210",
+      "canonical_name": "Nanguneri-Kanyakumari Tollway Private Limited",
+      "aliases": [
+        "NKTPL",
+        "Nanguneri-Kanyakumari Tollway Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-a1efdcd530028967",
+      "canonical_name": "Gawar Rohna Sonepat Highways Private Limited",
+      "aliases": [
+        "GRSHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-a23dd8e69f3a7651",
+      "canonical_name": "Madurai-Kanyakumari Tollway Private Limited",
+      "aliases": [
+        "MKTPL",
+        "Madurai-Kanyakumari Tollway Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-a939b749102721d5",
+      "canonical_name": "Shankarampet Projects Private Limited",
+      "aliases": [
+        "KNR Shankarampet Projects Private Limited",
+        "SPPL"
+      ]
+    },
+    {
+      "spv_id": "spv-ab4ffbb034898244",
+      "canonical_name": "KNR Ramagiri Infra Private Limited",
+      "aliases": [
+        "KNR Ramagiri Infra Pvt Ltd",
+        "KRIPL",
+        "KRPL"
+      ]
+    },
+    {
+      "spv_id": "spv-ac8cd451332ae624",
+      "canonical_name": "Mangloor Highways Private Limited",
+      "aliases": [
+        "MHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-acb1c8b7a9fa0922",
+      "canonical_name": "Western UP Tollway Private Limited",
+      "aliases": [
+        "WUPTPL",
+        "Western UP Tollway Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-ad78b147a149bcfb",
+      "canonical_name": "GR Bahadurganj Araria Highway Private Limited",
+      "aliases": [
+        "GBAHPL",
+        "GRBAHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-b1303e6839189746",
+      "canonical_name": "Rajiv Chowk-Sohna Highway Private Limited",
+      "aliases": [
+        "RCSHPL",
+        "Rajiv Chowk – Sohna Highway Private Limited",
+        "Rajiv–Chowk (Sohna) Highway Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-b3cc38caac406d26",
+      "canonical_name": "Oriental Nagpur Bye Pass Construction Private Limited",
+      "aliases": [
+        "ONBCPL",
+        "ONBPCL",
+        "ONBPCPL",
+        "Oriental Nagpur Byepass Construction Private Limited",
+        "Oriental Nagpur Bypass Construction Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-b409b8be4b34cf42",
+      "canonical_name": "GR Phagwara Expressway Private Limited",
+      "aliases": [
+        "GPEPL",
+        "GR Phagwara Expressway Limited",
+        "GRPEL"
+      ]
+    },
+    {
+      "spv_id": "spv-b4bfb488003bbb42",
+      "canonical_name": "Jaipur-Mahua Tollway Private Limited",
+      "aliases": [
+        "JMTPL",
+        "Jaipur-Mahua Tollway Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-b6c919b94863e01f",
+      "canonical_name": "N.A.M. Expressway Private Limited",
+      "aliases": [
+        "N.A.M. Expressway Limited",
+        "NAM Expressway Limited",
+        "NAMEL",
+        "NAMEPL"
+      ]
+    },
+    {
+      "spv_id": "spv-b715e79909b81578",
+      "canonical_name": "IRB Jaipur Deoli Tollway Limited",
+      "aliases": [
+        "IRB Jaipur Deoli Tollway Private Limited",
+        "IRBJD"
+      ]
+    },
+    {
+      "spv_id": "spv-bc4fa694d46420ef",
+      "canonical_name": "IRB Westcoast Tollway Limited",
+      "aliases": [
+        "IRB West-coast Tollway Limited",
+        "IRB Westcoast Tollway Private Limited",
+        "IRBWTL",
+        "IWTL"
+      ]
+    },
+    {
+      "spv_id": "spv-c39412cae06db8bd",
+      "canonical_name": "Samakhiyali Tollway Private Limited",
+      "aliases": [
+        "STPL",
+        "Samakhiyali Tollway Pvt Ltd"
+      ]
+    },
+    {
+      "spv_id": "spv-cbd4aeea29a1fe80",
+      "canonical_name": "IRB Hapur Moradabad Tollway Limited",
+      "aliases": [
+        "IHMTL",
+        "IRB Hapur Moradabad Tollway Private Limited",
+        "IRBHMTL"
+      ]
+    },
+    {
+      "spv_id": "spv-cdd5ea65ad8395e5",
+      "canonical_name": "Andhra Pradesh Expressway Private Limited",
+      "aliases": [
+        "APEPL",
+        "Andhra Pradesh Expressway Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-cf074be0d284f8b8",
+      "canonical_name": "Salaipudhur-Madurai Tollway Private Limited",
+      "aliases": [
+        "SMTPL",
+        "Salaipudhur Madurai Tollway Private Limited",
+        "Salaipudhur-Madurai Tollway Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-d09092e2c3da0c9d",
+      "canonical_name": "Nelamangala Devihalli Expressway Private Limited",
+      "aliases": [
+        "Gradient Infra Assets Advisors Private Limited",
+        "NDEPL",
+        "Nelamangala Devihalli Expressways Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-d25db37eb7d8b718",
+      "canonical_name": "Hasanpur Bakhtiyarpur Highway Private Limited",
+      "aliases": [
+        "HBHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-d37cb0a25e909a28",
+      "canonical_name": "IRB Lalitpur Tollway Private Limited",
+      "aliases": [
+        "IRB Lalitpur Tollway Pvt Ltd"
+      ]
+    },
+    {
+      "spv_id": "spv-d83937289fc0d4d3",
+      "canonical_name": "IRB Pathankot Amritsar Toll Road Limited",
+      "aliases": [
+        "IRB Pathankot Amritsar Toll Road Private Limited",
+        "IRBPA"
+      ]
+    },
+    {
+      "spv_id": "spv-dd66045bffd41bf6",
+      "canonical_name": "IRB Kota Tollway Private Limited",
+      "aliases": [
+        "IRB Kota Tollway Pvt Ltd"
+      ]
+    },
+    {
+      "spv_id": "spv-deab06ad36eca424",
+      "canonical_name": "Quazigund Expressway Private Limited",
+      "aliases": [
+        "QEPL",
+        "Quazigund Expressways Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-dedba91909f77828",
+      "canonical_name": "Jhansi-Vigakhet Tollway Private Limited",
+      "aliases": [
+        "JVTPL",
+        "Jhansi-Vigakhet Tollway Limited",
+        "Jhansi-Vigakheth Tollway Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-e0cdfdde9f99cad8",
+      "canonical_name": "Etawah-Chakeri (Kanpur) Highway Private Limited",
+      "aliases": [
+        "ECKHPL",
+        "Etawah Chakeri Kanpur Highway Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-e2885f18302c087f",
+      "canonical_name": "Ghaziabad Aligarh Expressway Private Limited",
+      "aliases": [
+        "GAEPL",
+        "Ghaziabad Aligarh Expressways Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-e372d60e3cc4542b",
+      "canonical_name": "Gawar Narnaul Highway Private Limited",
+      "aliases": [
+        "GNHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-eca2ff414d6edf23",
+      "canonical_name": "Hardiya Hasanpur Highway Private Limited",
+      "aliases": [
+        "HHHPL"
+      ]
+    },
+    {
+      "spv_id": "spv-ed0d15eef2188b1b",
+      "canonical_name": "DA Toll Road Private Limited",
+      "aliases": [
+        "DATRPL"
+      ]
+    },
+    {
+      "spv_id": "spv-edf23bd298693c17",
+      "canonical_name": "Kanyakumari-Etturavattam Tollway Private Limited",
+      "aliases": [
+        "KETPL",
+        "Kanyakumari-Etturavattam Tollway Limited",
+        "Kanyakumari-Etturvattam Tollway Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-f0fdaec73c30029b",
+      "canonical_name": "Meerut Budaun Expressway Limited",
+      "aliases": [
+        "MBEL",
+        "Meerut Budaun Expressway Private Limited"
+      ]
+    },
+    {
+      "spv_id": "spv-f1156cdb1d5bf23a",
+      "canonical_name": "IRB Harihara Corridors Private Limited",
+      "aliases": [
+        "IHCPL",
+        "IRB Hairhara Corridors Private Limited",
+        "IRB Harihara Corridors Pvt Ltd"
+      ]
+    },
+    {
+      "spv_id": "spv-f44d7185c5f5f496",
+      "canonical_name": "Gawar Kiratpur Nerchowk Highway Private Limited",
+      "aliases": [
+        "GKNHPL"
+      ]
+    }
+  ]
+}

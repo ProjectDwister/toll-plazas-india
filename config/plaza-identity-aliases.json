@@ -1,0 +1,2380 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-29",
+  "method": "Approved spelling and formatting equivalents for the PIU/RO labels appearing in the NHAI snapshot and IHMCL PDFs. Plaza name and both office identities must still agree. Administrative transfers between different offices require a separately reviewed plaza-specific alias.",
+  "evidence_urls": [
+    "https://ihmcl.co.in/etc-transaction-reports/",
+    "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+    "https://www.mha.gov.in/MHA1/Par2017/pdfs/par2022-pdfs/LS-19072022/371.pdf",
+    "https://eastgodavari.ap.gov.in/about-district/"
+  ],
+  "office_spelling_aliases": {
+    "anantpur": "anantapur",
+    "bhatinda": "bathinda",
+    "vishakhapatnam": "visakhapatnam",
+    "vishakapatnam": "visakhapatnam",
+    "chindwara": "chhindwara",
+    "dehradoon": "dehradun",
+    "hasan": "hassan",
+    "nasik": "nashik",
+    "lucknowwest": "lucknowupwest",
+    "varanasi": "varanasiupeast",
+    "honanvar": "honnavar",
+    "rajahmundry": "rajamahendravaram"
+  },
+  "reviewed_plaza_aliases": [
+    {
+      "source_identity": [
+        "LUHARLI Toll plaza",
+        "Aligarh",
+        "Lucknow - West"
+      ],
+      "nhai_id": "317",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.cubehighwaystrust.com/uploads/CFS_Trust_FY26_Final_22052026.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_Annual_Report_2025.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_HYR_2026_Interactive.pdf"
+      ],
+      "official_name": "Luharali",
+      "official_offices": [
+        "ALIGARH",
+        "LUCKNOW (UP WEST)"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 3,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 6,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Mudhipar TOLL PLAZA",
+        "Bilaspur",
+        "Raipur"
+      ],
+      "nhai_id": "512",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Mudipar",
+      "official_offices": [
+        "BILASPUR",
+        "RAIPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 4,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 8,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "VeeraValli TOLL PLAZA",
+        "Rajahmundry",
+        "Vijayawada"
+      ],
+      "nhai_id": "762",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://nsearchives.nseindia.com/corporate/BHINVIT_03112026215051_Filing_version_HY_Report.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.indusinvit.com/pdf/general-meetings/agm/annual-report-spread-view-v2.0.pdf"
+      ],
+      "official_name": "Veeravalli",
+      "official_offices": [
+        "RAJAMAHENDRAVARAM",
+        "VIJAYAWADA"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 6,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 15,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Bhadarabad TOLL PLAZA",
+        "Roorkee",
+        "Dehradun"
+      ],
+      "nhai_id": "666",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Bahadrabad",
+      "official_offices": [
+        "ROORKEE",
+        "DEHRADOON"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 1,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 13,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Khandi Obri Toll Plaza",
+        "Udaipur",
+        "Jaipur"
+      ],
+      "nhai_id": "104",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/index.php/projects/",
+        "https://www.irbinfratrust.co.in/home/index.php/udaipur-rajasthan/",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/06/IRB-Trust-AR-2022-23_Final-for-web-upload_300623.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Khandi Obari",
+      "official_offices": [
+        "UDAIPUR",
+        "JAIPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 3,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 11,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Salaipudur",
+        "Nagercoil",
+        "Madurai"
+      ],
+      "nhai_id": "85",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.cubehighwaystrust.com/uploads/CFS_Trust_FY26_Final_22052026.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_Annual_Report_2025.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_HYR_2026_Interactive.pdf"
+      ],
+      "official_name": "Salaipudhur",
+      "official_offices": [
+        "NAGERCOIL",
+        "MADURAI"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 5,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 9,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Ludhwai Toll Plaza",
+        "Dausa",
+        "Jaipur"
+      ],
+      "nhai_id": "82",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.cubehighwaystrust.com/uploads/CFS_Trust_FY26_Final_22052026.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_Annual_Report_2025.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_HYR_2026_Interactive.pdf"
+      ],
+      "official_name": "Ludhawai",
+      "official_offices": [
+        "DAUSA",
+        "JAIPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 4,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 4,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Daroada",
+        "Nagpur",
+        "Nagpur"
+      ],
+      "nhai_id": "47",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Daroda",
+      "official_offices": [
+        "NAGPUR",
+        "NAGPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 2,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 4,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Yedashi Toll Plaza",
+        "Solapur",
+        "Mumbai"
+      ],
+      "nhai_id": "412",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/06/IRB-Trust-AR-2022-23_Final-for-web-upload_300623.pdf",
+        "https://www.irbinvit.co.in/projects/",
+        "https://www.irbinvit.co.in/wp-content/uploads/2026/07/ValuationOMTraffic-Report_IRBInvITFund.pdf",
+        "https://www.irbinvit.co.in/wp-content/uploads/2026/09/Update-on-Closing-IRB-InvIT-Fund.pdf"
+      ],
+      "official_name": "Yedshi**",
+      "official_offices": [
+        "SOLAPUR",
+        "MUMBAI"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 6,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 7,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Padalshingi TP",
+        "Aurangabad",
+        "Nagpur"
+      ],
+      "nhai_id": "479",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/index.php/projects/",
+        "https://www.irbinfratrust.co.in/home/index.php/yedeshi-aurangabad-3/",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/06/IRB-Trust-AR-2022-23_Final-for-web-upload_300623.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Padalshingi",
+      "official_offices": [
+        "AURANGABAD",
+        "NAGPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 4,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 7,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Pargaon TP",
+        "Aurangabad",
+        "Nagpur"
+      ],
+      "nhai_id": "478",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/index.php/projects/",
+        "https://www.irbinfratrust.co.in/home/index.php/yedeshi-aurangabad-3/",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/06/IRB-Trust-AR-2022-23_Final-for-web-upload_300623.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Pargaon",
+      "official_offices": [
+        "AURANGABAD",
+        "NAGPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 5,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 7,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Vanagiri",
+        "Hospet",
+        "Bangalore"
+      ],
+      "nhai_id": "251",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://orientalinfratrust.com/contact-us/",
+        "https://orientalinfratrust.org/wp-content/uploads/2025/06/annual-report-oriental-infratrust-2025-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Vanagari",
+      "official_offices": [
+        "HOSPET",
+        "BANGALORE"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 6,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 1,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Chaudhrivyas",
+        "Hisar",
+        "Chandigarh"
+      ],
+      "nhai_id": "403",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/06/IRB-Trust-AR-2022-23_Final-for-web-upload_300623.pdf",
+        "https://www.irbinvit.co.in/projects/",
+        "https://www.irbinvit.co.in/wp-content/uploads/2025/05/Valuation-report-for-acquistion-of-three-project-Spvs.pdf",
+        "https://www.irbinvit.co.in/wp-content/uploads/2025/11/Update_on_Closing_IRB_InvIT_Fund_SD.pdf",
+        "https://www.irbinvit.co.in/wp-content/uploads/2026/06/Annual-Report-%E2%80%93-2025-26.pdf"
+      ],
+      "official_name": "Chaudhriwas",
+      "official_offices": [
+        "HISAR",
+        "CHANDIGARH"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 1,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 13,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Gurau (Formerly Semra Atikabad) Toll Plaza",
+        "Agra",
+        "Lucknow - West"
+      ],
+      "nhai_id": "66",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/index.php/agra-etawah-2/",
+        "https://www.irbinfratrust.co.in/home/index.php/projects/",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/06/IRB-Trust-AR-2022-23_Final-for-web-upload_300623.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Gurau (Semra Atikabad)",
+      "official_offices": [
+        "AGRA",
+        "LUCKNOW (UP WEST)"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 2,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 5,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Nandgaon Toll Plaza",
+        "Amravati - NGP",
+        "Nagpur"
+      ],
+      "nhai_id": "50",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinvit.co.in/projects/",
+        "https://www.irbinvit.co.in/wp-content/uploads/2022/06/AGM-Intimation-Annual-report-of-InvIT.pdf"
+      ],
+      "official_name": "Nandgaon Peth",
+      "official_offices": [
+        "AMRAVATI",
+        "NAGPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 4,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 2,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Dakhina Shekpur Toll Plaza",
+        "Lucknow",
+        "Lucknow - West"
+      ],
+      "nhai_id": "295",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.cubehighwaystrust.com/uploads/CFS_Trust_FY26_Final_22052026.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_Annual_Report_2025.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_HYR_2026_Interactive.pdf"
+      ],
+      "official_name": "Dakhina Sekhpur",
+      "official_offices": [
+        "LUCKNOW",
+        "LUCKNOW (UP WEST)"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 2,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 6,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Odaki Pipkhar",
+        "Jabalpur",
+        "Bhopal"
+      ],
+      "nhai_id": "489",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-05",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/08/May-2026.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Odaki Pipkhar Toll Plaza",
+      "official_offices": [
+        "REWA",
+        "BHOPAL"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 4,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-05",
+          "source_page": 7,
+          "source_pdf_sha256": "b5d7cf9515e4480cfba6cdc82422c3886020c2cd9ab06c90d69f74f78ce4c64c",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/08/May-2026.pdf",
+          "local_pdf": "data/traffic/2026-05/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Kherwasani",
+        "Jabalpur",
+        "Bhopal"
+      ],
+      "nhai_id": "466",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-01",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/02/Jan-2026.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Kherwasani Toll Plaza",
+      "official_offices": [
+        "REWA",
+        "BHOPAL"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 3,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-01",
+          "source_page": 5,
+          "source_pdf_sha256": "d16af3a6bba459057357ae6c0cd154fe7317abe660eb7600e11e35d312768f75",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/02/Jan-2026.pdf",
+          "local_pdf": "data/traffic/2026-01/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Bahoripar Fee Plaza",
+        "Jabalpur",
+        "Bhopal"
+      ],
+      "nhai_id": "880",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-01",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/02/Jan-2026.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Boharipar/Bahoripar (Khursi)  Fee Plaza",
+      "official_offices": [
+        "JABALPUR",
+        "BHOPAL"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 1,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-01",
+          "source_page": 1,
+          "source_pdf_sha256": "d16af3a6bba459057357ae6c0cd154fe7317abe660eb7600e11e35d312768f75",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/02/Jan-2026.pdf",
+          "local_pdf": "data/traffic/2026-01/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Makhel Toll Plaza",
+        "Palanpur",
+        "Gandhinagar"
+      ],
+      "nhai_id": "69",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2025-12",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/Dec-2025.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/index.php/samakhiyali-santalpur/",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/12/UpdateApptDateSTPLPvtInvIT.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Makhel*",
+      "official_offices": [
+        "GANDHIDHAM",
+        "GANDHINAGAR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 4,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2025-12",
+          "source_page": 6,
+          "source_pdf_sha256": "b390be1251dea38fa15aac079cca2896079bbc3083a20f890c82b1c652bda39c",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/Dec-2025.pdf",
+          "local_pdf": "data/traffic/2025-12/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Aroli",
+        "Chittorgarh",
+        "Jaipur"
+      ],
+      "nhai_id": "10",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2025-08",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Aroli",
+      "official_offices": [
+        "UDAIPUR",
+        "JAIPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 1,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2025-08",
+          "source_page": 1,
+          "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-08/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Bassi",
+        "Chittorgarh",
+        "Jaipur"
+      ],
+      "nhai_id": "9",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2025-08",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Bassi",
+      "official_offices": [
+        "UDAIPUR",
+        "JAIPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 1,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2025-08",
+          "source_page": 2,
+          "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-08/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Chamari Toll Plaza",
+        "Kanpur",
+        "Lucknow - West"
+      ],
+      "nhai_id": "28",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2025-08",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Usaka ( Chamari)",
+      "official_offices": [
+        "JHANSI",
+        "LUCKNOW (UP WEST)"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 1,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2025-08",
+          "source_page": 2,
+          "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-08/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Dhaneshwar",
+        "Chittorgarh",
+        "Jaipur"
+      ],
+      "nhai_id": "11",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2025-08",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Dhaneshwar",
+      "official_offices": [
+        "UDAIPUR",
+        "JAIPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 2,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2025-08",
+          "source_page": 3,
+          "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-08/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Jojro Ka Kheda Toll Plaza",
+        "Chittorgarh",
+        "Jaipur"
+      ],
+      "nhai_id": "102",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2025-08",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/06/IRB-Trust-AR-2022-23_Final-for-web-upload_300623.pdf",
+        "https://www.irbinvit.co.in/projects/",
+        "https://www.irbinvit.co.in/wp-content/uploads/2026/07/ValuationOMTraffic-Report_IRBInvITFund.pdf",
+        "https://www.irbinvit.co.in/wp-content/uploads/2026/09/Update-on-Closing-IRB-InvIT-Fund.pdf"
+      ],
+      "official_name": "Jojro Ka Kheda",
+      "official_offices": [
+        "UDAIPUR",
+        "JAIPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 3,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2025-08",
+          "source_page": 5,
+          "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-08/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Khaniwade Toll Plaza",
+        "Thane",
+        "Gandhinagar"
+      ],
+      "nhai_id": "242",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2025-08",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinvit.co.in/projects/",
+        "https://www.irbinvit.co.in/wp-content/uploads/2022/05/Update-on-IRBSD_IRB-InvIT-Fund.pdf",
+        "https://www.irbinvit.co.in/wp-content/uploads/2022/06/AGM-Intimation-Annual-report-of-InvIT.pdf"
+      ],
+      "official_name": "Khaniwade",
+      "official_offices": [
+        "THANE",
+        "MUMBAI"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 3,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2025-08",
+          "source_page": 5,
+          "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-08/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Lambiya Kalan",
+        "Chittorgarh",
+        "Jaipur"
+      ],
+      "nhai_id": "152",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2025-08",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/06/IRB-Trust-AR-2022-23_Final-for-web-upload_300623.pdf",
+        "https://www.irbinvit.co.in/projects/",
+        "https://www.irbinvit.co.in/wp-content/uploads/2026/07/ValuationOMTraffic-Report_IRBInvITFund.pdf",
+        "https://www.irbinvit.co.in/wp-content/uploads/2026/09/Update-on-Closing-IRB-InvIT-Fund.pdf"
+      ],
+      "official_name": "Lambia Kalan",
+      "official_offices": [
+        "UDAIPUR",
+        "JAIPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 3,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2025-08",
+          "source_page": 6,
+          "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-08/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Parsoni Khem",
+        "Darbhanga",
+        "Patna"
+      ],
+      "nhai_id": "94",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2025-08",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.cubehighwaystrust.com/uploads/CFS_Trust_FY26_Final_22052026.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_Annual_Report_2025.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_HYR_2026_Interactive.pdf"
+      ],
+      "official_name": "Parsoni Khem",
+      "official_offices": [
+        "MUZAFFARPUR",
+        "PATNA"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 5,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2025-08",
+          "source_page": 8,
+          "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-08/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Sivaya Toll Plaza",
+        "Meerut",
+        "Lucknow - West"
+      ],
+      "nhai_id": "30",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2025-08",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.cubehighwaystrust.com/uploads/CFS_Trust_FY26_Final_22052026.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_Annual_Report_2025.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_HYR_2026_Interactive.pdf"
+      ],
+      "official_name": "Siwaya",
+      "official_offices": [
+        "MEERUT",
+        "DELHI"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 5,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2025-08",
+          "source_page": 9,
+          "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-08/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Taroda-Kasba Toll Plaza",
+        "Amravati - NGP",
+        "Nagpur"
+      ],
+      "nhai_id": "895",
+      "valid_from_month": "2023-04",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Taroda Kasba",
+      "official_offices": [
+        "AMRAVATI",
+        "NAGPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2023-04",
+          "source_page": 7,
+          "source_pdf_sha256": "fae30e4a52a3b934ef55d33f9b32b6ab0f1887cb4e62c2532dc988e986976099",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+          "local_pdf": "data/traffic/2023-04/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 18,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Belekeri",
+        "Honanvar",
+        "Bangalore"
+      ],
+      "nhai_id": "505",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/index.php/goa-karnataka-border-kundapura-2/",
+        "https://www.irbinfratrust.co.in/home/index.php/projects/",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/06/IRB-Trust-AR-2022-23_Final-for-web-upload_300623.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Belekeri",
+      "official_offices": [
+        "HONNAVAR",
+        "BANGALORE"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 1,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 10,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Shirur",
+        "Honanvar",
+        "Bangalore"
+      ],
+      "nhai_id": "507",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/index.php/goa-karnataka-border-kundapura-2/",
+        "https://www.irbinfratrust.co.in/home/index.php/projects/",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/06/IRB-Trust-AR-2022-23_Final-for-web-upload_300623.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Shirur Toll Plaza",
+      "official_offices": [
+        "HONNAVAR",
+        "BANGALORE"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 5,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 10,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Kurankhed Toll Plaza",
+        "Amravati - NGP",
+        "Nagpur"
+      ],
+      "nhai_id": "950",
+      "valid_from_month": "2024-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Kurankhed Toll Plaza",
+      "official_offices": [
+        "AMRAVATI",
+        "NAGPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2024-01",
+          "source_page": 5,
+          "source_pdf_sha256": "7a2ad6aecf1ae48a3c52caede331f7ea84dddb1e1f5baf9ec209867fdcc05946",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe.zip",
+          "local_pdf": "data/traffic/2024-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 20,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Holegadde",
+        "Honanvar",
+        "Bangalore"
+      ],
+      "nhai_id": "506",
+      "valid_from_month": "2022-01",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/index.php/goa-karnataka-border-kundapura-2/",
+        "https://www.irbinfratrust.co.in/home/index.php/projects/",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/06/IRB-Trust-AR-2022-23_Final-for-web-upload_300623.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Holegadde Toll Plaza",
+      "official_offices": [
+        "HONNAVAR",
+        "BANGALORE"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-01",
+          "source_page": 2,
+          "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-01/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 10,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Dasarkhed Toll Plaza",
+        "Amravati - NGP",
+        "Nagpur"
+      ],
+      "nhai_id": "1018",
+      "valid_from_month": "2023-09",
+      "valid_to_month": "2025-08",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Dasarkhed Toll Plaza",
+      "official_offices": [
+        "JALGAON",
+        "NAGPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2023-09",
+          "source_page": 2,
+          "source_pdf_sha256": "331b3373047647717c03eb1b1b3a26ab2997f8328dfa30ec186dd586a756cc04",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+          "local_pdf": "data/traffic/2023-09/source.pdf"
+        },
+        {
+          "month": "2025-08",
+          "source_page": 3,
+          "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-08/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Belekeri",
+        "Mangalore",
+        "Bangalore"
+      ],
+      "nhai_id": "505",
+      "valid_from_month": "2023-08",
+      "valid_to_month": "2025-03",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/Mar-2025.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/index.php/goa-karnataka-border-kundapura-2/",
+        "https://www.irbinfratrust.co.in/home/index.php/projects/",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/06/IRB-Trust-AR-2022-23_Final-for-web-upload_300623.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Belekeri",
+      "official_offices": [
+        "HONNAVAR",
+        "BANGALORE"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2023-08",
+          "source_page": 1,
+          "source_pdf_sha256": "06845899557fb3cd367679bad3948396a4d3df7f0c5bf46d3cb6cb557976c5d6",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+          "local_pdf": "data/traffic/2023-08/source.pdf"
+        },
+        {
+          "month": "2025-03",
+          "source_page": 2,
+          "source_pdf_sha256": "3e52f036ca1661e6ebc115dbd671b6520c50ffd5dde3cc9149004017e4637e01",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/Mar-2025.pdf",
+          "local_pdf": "data/traffic/2025-03/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Shirur",
+        "Mangalore",
+        "Bangalore"
+      ],
+      "nhai_id": "507",
+      "valid_from_month": "2023-08",
+      "valid_to_month": "2025-03",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/Mar-2025.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/index.php/goa-karnataka-border-kundapura-2/",
+        "https://www.irbinfratrust.co.in/home/index.php/projects/",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/06/IRB-Trust-AR-2022-23_Final-for-web-upload_300623.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Shirur Toll Plaza",
+      "official_offices": [
+        "HONNAVAR",
+        "BANGALORE"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2023-08",
+          "source_page": 8,
+          "source_pdf_sha256": "06845899557fb3cd367679bad3948396a4d3df7f0c5bf46d3cb6cb557976c5d6",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+          "local_pdf": "data/traffic/2023-08/source.pdf"
+        },
+        {
+          "month": "2025-03",
+          "source_page": 9,
+          "source_pdf_sha256": "3e52f036ca1661e6ebc115dbd671b6520c50ffd5dde3cc9149004017e4637e01",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/Mar-2025.pdf",
+          "local_pdf": "data/traffic/2025-03/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Holgegadde",
+        "Mangalore",
+        "Bangalore"
+      ],
+      "nhai_id": "506",
+      "valid_from_month": "2023-08",
+      "valid_to_month": "2025-03",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/Mar-2025.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/index.php/goa-karnataka-border-kundapura-2/",
+        "https://www.irbinfratrust.co.in/home/index.php/projects/",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/06/IRB-Trust-AR-2022-23_Final-for-web-upload_300623.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Holegadde Toll Plaza",
+      "official_offices": [
+        "HONNAVAR",
+        "BANGALORE"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2023-08",
+          "source_page": 4,
+          "source_pdf_sha256": "06845899557fb3cd367679bad3948396a4d3df7f0c5bf46d3cb6cb557976c5d6",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+          "local_pdf": "data/traffic/2023-08/source.pdf"
+        },
+        {
+          "month": "2025-03",
+          "source_page": 4,
+          "source_pdf_sha256": "3e52f036ca1661e6ebc115dbd671b6520c50ffd5dde3cc9149004017e4637e01",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/Mar-2025.pdf",
+          "local_pdf": "data/traffic/2025-03/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Chaukadi Toll Plaza",
+        "Gorakhpur",
+        "varanasi"
+      ],
+      "nhai_id": "132",
+      "valid_from_month": "2022-03",
+      "valid_to_month": "2025-08",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/01/UpdateAppointedDateTOT17.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Chaukadi",
+      "official_offices": [
+        "AYODHYA",
+        "VARANASI (UP EAST)"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-03",
+          "source_page": 2,
+          "source_pdf_sha256": "0496b52763b2980c64c030f439bd172a906ca7015221f68ef7f1bfe706aaafc0",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-03/source.pdf"
+        },
+        {
+          "month": "2025-08",
+          "source_page": 2,
+          "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-08/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Mandawnagar Toll Plaza",
+        "Gorakhpur",
+        "varanasi"
+      ],
+      "nhai_id": "56",
+      "valid_from_month": "2022-03",
+      "valid_to_month": "2025-08",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/01/UpdateAppointedDateTOT17.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Mandawnagar",
+      "official_offices": [
+        "AYODHYA",
+        "VARANASI (UP EAST)"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2022-03",
+          "source_page": 4,
+          "source_pdf_sha256": "0496b52763b2980c64c030f439bd172a906ca7015221f68ef7f1bfe706aaafc0",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/01/vcwisemonthlyetcfastagreportandannualpass-2022.zip",
+          "local_pdf": "data/traffic/2022-03/source.pdf"
+        },
+        {
+          "month": "2025-08",
+          "source_page": 6,
+          "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-08/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Bhagada Narayanpur Toll Plaza",
+        "Balasore",
+        "Bhubaneswar"
+      ],
+      "nhai_id": "789",
+      "valid_from_month": "2023-08",
+      "valid_to_month": "2025-01",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/Jan-2025.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/04/UpdateIRBITAppointedDateTOT18sd.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Bhagada Narayanpur",
+      "official_offices": [
+        "CHANDIKHOLE",
+        "BHUBANESWAR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2023-08",
+          "source_page": 1,
+          "source_pdf_sha256": "06845899557fb3cd367679bad3948396a4d3df7f0c5bf46d3cb6cb557976c5d6",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+          "local_pdf": "data/traffic/2023-08/source.pdf"
+        },
+        {
+          "month": "2025-01",
+          "source_page": 2,
+          "source_pdf_sha256": "d76bfd0b1570a473a7c4da24ec254324c5aab05cdc0026b56c640d210d6a9205",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/Jan-2025.pdf",
+          "local_pdf": "data/traffic/2025-01/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Holgegadde",
+        "Honanvar",
+        "Bangalore"
+      ],
+      "nhai_id": "506",
+      "valid_from_month": "2023-01",
+      "valid_to_month": "2025-08",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/index.php/goa-karnataka-border-kundapura-2/",
+        "https://www.irbinfratrust.co.in/home/index.php/projects/",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/06/IRB-Trust-AR-2022-23_Final-for-web-upload_300623.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Holegadde Toll Plaza",
+      "official_offices": [
+        "HONNAVAR",
+        "BANGALORE"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2023-01",
+          "source_page": 3,
+          "source_pdf_sha256": "1fd05f4d836148ace8d048e7895a7a6a4444461ffcf8d1380152532b2926c7ff",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+          "local_pdf": "data/traffic/2023-01/source.pdf"
+        },
+        {
+          "month": "2025-08",
+          "source_page": 4,
+          "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-08/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Kelapur",
+        "Chandrapur",
+        "Nagpur"
+      ],
+      "nhai_id": "49",
+      "valid_from_month": "2025-08",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Kelapur",
+      "official_offices": [
+        "YAVATMAL",
+        "NAGPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2025-08",
+          "source_page": 5,
+          "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-08/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 10,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Lambiya Kalan",
+        "Udaipur",
+        "Jaipur"
+      ],
+      "nhai_id": "152",
+      "valid_from_month": "2025-08",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2023/06/IRB-Trust-AR-2022-23_Final-for-web-upload_300623.pdf",
+        "https://www.irbinvit.co.in/projects/",
+        "https://www.irbinvit.co.in/wp-content/uploads/2026/07/ValuationOMTraffic-Report_IRBInvITFund.pdf",
+        "https://www.irbinvit.co.in/wp-content/uploads/2026/09/Update-on-Closing-IRB-InvIT-Fund.pdf"
+      ],
+      "official_name": "Lambia Kalan",
+      "official_offices": [
+        "UDAIPUR",
+        "JAIPUR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2025-08",
+          "source_page": 6,
+          "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-08/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 7,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Sivaya Toll Plaza",
+        "Meerut",
+        "Delhi"
+      ],
+      "nhai_id": "30",
+      "valid_from_month": "2025-08",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.cubehighwaystrust.com/uploads/CFS_Trust_FY26_Final_22052026.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_Annual_Report_2025.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_HYR_2026_Interactive.pdf"
+      ],
+      "official_name": "Siwaya",
+      "official_offices": [
+        "MEERUT",
+        "DELHI"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2025-08",
+          "source_page": 9,
+          "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/09/Aug-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-08/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 5,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Mokha Toll Plaza",
+        "Gandhidham",
+        "Gandhinagar"
+      ],
+      "nhai_id": "333",
+      "valid_from_month": "2025-09",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/10/Sept-2025-ETC-Data.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Mokha",
+      "official_offices": [
+        "PALANPUR",
+        "GANDHINAGAR"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2025-09",
+          "source_page": 7,
+          "source_pdf_sha256": "f41772397a2dc75b3a0073a2053eab40891c0d7d6615c37453b298d75fb72d00",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/10/Sept-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-09/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 6,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Pullur Toll Plaza",
+        "Mahabubnagar",
+        "Hyderabad"
+      ],
+      "nhai_id": "182",
+      "valid_from_month": "2025-09",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/10/Sept-2025-ETC-Data.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.cubehighwaystrust.com/uploads/CFS_Trust_FY26_Final_22052026.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_Annual_Report_2025.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_HYR_2026_Interactive.pdf"
+      ],
+      "official_name": "Pullur",
+      "official_offices": [
+        "HYDERABAD",
+        "HYDERABAD"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2025-09",
+          "source_page": 8,
+          "source_pdf_sha256": "f41772397a2dc75b3a0073a2053eab40891c0d7d6615c37453b298d75fb72d00",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/10/Sept-2025-ETC-Data.pdf",
+          "local_pdf": "data/traffic/2025-09/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 3,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Rojwas",
+        "Ujjain",
+        "Bhopal"
+      ],
+      "nhai_id": "473",
+      "valid_from_month": "2025-11",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/12/Nov-2025.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://orientalinfratrust.com/contact-us/",
+        "https://orientalinfratrust.org/wp-content/uploads/2025/06/annual-report-oriental-infratrust-2025-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Rojwas Toll Plaza",
+      "official_offices": [
+        "INDORE",
+        "BHOPAL"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2025-11",
+          "source_page": 8,
+          "source_pdf_sha256": "7de331a18498584e8242e8bc787f4c308136a53dfd6c90e99687b14d890a16c4",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/12/Nov-2025.pdf",
+          "local_pdf": "data/traffic/2025-11/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 8,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Bahoripar TOLL PLAZA",
+        "Jabalpur",
+        "Bhopal"
+      ],
+      "nhai_id": "880",
+      "valid_from_month": "2026-02",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/03/Feb-2026.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Boharipar/Bahoripar (Khursi)  Fee Plaza",
+      "official_offices": [
+        "JABALPUR",
+        "BHOPAL"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2026-02",
+          "source_page": 1,
+          "source_pdf_sha256": "b17f5bc0407b566b7f55053228fd2ec0686621d9777d153a1b7a53e9bb04d91b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/03/Feb-2026.pdf",
+          "local_pdf": "data/traffic/2026-02/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 10,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Chapra",
+        "Ujjain",
+        "Bhopal"
+      ],
+      "nhai_id": "472",
+      "valid_from_month": "2026-03",
+      "valid_to_month": "2026-10",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/04/Mar-2026.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+        "https://orientalinfratrust.com/contact-us/",
+        "https://orientalinfratrust.org/wp-content/uploads/2025/06/annual-report-oriental-infratrust-2025-2026.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Chapra (Bioara - Dewas)",
+      "official_offices": [
+        "INDORE",
+        "BHOPAL"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2026-03",
+          "source_page": 2,
+          "source_pdf_sha256": "fd53242bb0add3fd6aa74bb78c2855811577397f89802eaa73880c5d70d512e7",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/04/Mar-2026.pdf",
+          "local_pdf": "data/traffic/2026-03/source.pdf"
+        },
+        {
+          "month": "2026-10",
+          "source_page": 8,
+          "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+          "local_pdf": "data/traffic/2026-10/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Ahmadpur Toll Plaza",
+        "Lucknow",
+        "Lucknow - East"
+      ],
+      "nhai_id": "173",
+      "valid_from_month": "2023-08",
+      "valid_to_month": "2024-02",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe.zip",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/01/UpdateAppointedDateTOT17.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Ahmadpur(Ahamadpur)",
+      "official_offices": [
+        "LUCKNOW",
+        "LUCKNOW (UP WEST)"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2023-08",
+          "source_page": 1,
+          "source_pdf_sha256": "06845899557fb3cd367679bad3948396a4d3df7f0c5bf46d3cb6cb557976c5d6",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+          "local_pdf": "data/traffic/2023-08/source.pdf"
+        },
+        {
+          "month": "2024-02",
+          "source_page": 1,
+          "source_pdf_sha256": "652a8cf32d2ce6e424aeba7d62f1896cdc8aed9bc8208fa866c6f91a675e3718",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe.zip",
+          "local_pdf": "data/traffic/2024-02/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Asroga Toll Plaza",
+        "Lucknow",
+        "Lucknow - East"
+      ],
+      "nhai_id": "465",
+      "valid_from_month": "2023-08",
+      "valid_to_month": "2024-02",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe.zip",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/01/UpdateAppointedDateTOT17.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Asroga",
+      "official_offices": [
+        "LUCKNOW",
+        "LUCKNOW (UP WEST)"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2023-08",
+          "source_page": 1,
+          "source_pdf_sha256": "06845899557fb3cd367679bad3948396a4d3df7f0c5bf46d3cb6cb557976c5d6",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+          "local_pdf": "data/traffic/2023-08/source.pdf"
+        },
+        {
+          "month": "2024-02",
+          "source_page": 1,
+          "source_pdf_sha256": "652a8cf32d2ce6e424aeba7d62f1896cdc8aed9bc8208fa866c6f91a675e3718",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe.zip",
+          "local_pdf": "data/traffic/2024-02/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Bara Toll Plaza",
+        "Lucknow",
+        "Lucknow - East"
+      ],
+      "nhai_id": "464",
+      "valid_from_month": "2023-08",
+      "valid_to_month": "2024-02",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe.zip",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/01/UpdateAppointedDateTOT17.pdf",
+        "https://www.irbinfratrust.co.in/home/wp-content/uploads/2026/06/IRB-Infra_AR_2025-26.pdf"
+      ],
+      "official_name": "Bara",
+      "official_offices": [
+        "LUCKNOW",
+        "LUCKNOW (UP WEST)"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2023-08",
+          "source_page": 1,
+          "source_pdf_sha256": "06845899557fb3cd367679bad3948396a4d3df7f0c5bf46d3cb6cb557976c5d6",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+          "local_pdf": "data/traffic/2023-08/source.pdf"
+        },
+        {
+          "month": "2024-02",
+          "source_page": 1,
+          "source_pdf_sha256": "652a8cf32d2ce6e424aeba7d62f1896cdc8aed9bc8208fa866c6f91a675e3718",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe.zip",
+          "local_pdf": "data/traffic/2024-02/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Dakhina Shekpur Toll Plaza",
+        "Lucknow",
+        "Lucknow - East"
+      ],
+      "nhai_id": "295",
+      "valid_from_month": "2023-08",
+      "valid_to_month": "2024-02",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+        "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe.zip",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+        "https://www.cubehighwaystrust.com/uploads/CFS_Trust_FY26_Final_22052026.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_Annual_Report_2025.pdf",
+        "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_HYR_2026_Interactive.pdf"
+      ],
+      "official_name": "Dakhina Sekhpur",
+      "official_offices": [
+        "LUCKNOW",
+        "LUCKNOW (UP WEST)"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2023-08",
+          "source_page": 2,
+          "source_pdf_sha256": "06845899557fb3cd367679bad3948396a4d3df7f0c5bf46d3cb6cb557976c5d6",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe-2.zip",
+          "local_pdf": "data/traffic/2023-08/source.pdf"
+        },
+        {
+          "month": "2024-02",
+          "source_page": 2,
+          "source_pdf_sha256": "652a8cf32d2ce6e424aeba7d62f1896cdc8aed9bc8208fa866c6f91a675e3718",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2025/07/reuploadthevcwisemonthlyetcfastagreportonihmclwe.zip",
+          "local_pdf": "data/traffic/2024-02/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Kherwasani TOLL PLAZA",
+        "Jabalpur",
+        "Bhopal"
+      ],
+      "nhai_id": "466",
+      "valid_from_month": "2026-02",
+      "valid_to_month": "2026-05",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/03/Feb-2026.pdf",
+        "https://ihmcl.co.in/wp-content/uploads/2026/08/May-2026.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Kherwasani Toll Plaza",
+      "official_offices": [
+        "REWA",
+        "BHOPAL"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2026-02",
+          "source_page": 5,
+          "source_pdf_sha256": "b17f5bc0407b566b7f55053228fd2ec0686621d9777d153a1b7a53e9bb04d91b",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/03/Feb-2026.pdf",
+          "local_pdf": "data/traffic/2026-02/source.pdf"
+        },
+        {
+          "month": "2026-05",
+          "source_page": 5,
+          "source_pdf_sha256": "b5d7cf9515e4480cfba6cdc82422c3886020c2cd9ab06c90d69f74f78ce4c64c",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/08/May-2026.pdf",
+          "local_pdf": "data/traffic/2026-05/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Kherwasani TOLL PLAZA",
+        "Satna",
+        "Bhopal"
+      ],
+      "nhai_id": "466",
+      "valid_from_month": "2026-05",
+      "valid_to_month": "2026-05",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/08/May-2026.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Kherwasani Toll Plaza",
+      "official_offices": [
+        "REWA",
+        "BHOPAL"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2026-05",
+          "source_page": 5,
+          "source_pdf_sha256": "b5d7cf9515e4480cfba6cdc82422c3886020c2cd9ab06c90d69f74f78ce4c64c",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/08/May-2026.pdf",
+          "local_pdf": "data/traffic/2026-05/source.pdf"
+        },
+        {
+          "month": "2026-05",
+          "source_page": 5,
+          "source_pdf_sha256": "b5d7cf9515e4480cfba6cdc82422c3886020c2cd9ab06c90d69f74f78ce4c64c",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/08/May-2026.pdf",
+          "local_pdf": "data/traffic/2026-05/source.pdf"
+        }
+      ]
+    },
+    {
+      "source_identity": [
+        "Odaki Pipkhar",
+        "Satna",
+        "Bhopal"
+      ],
+      "nhai_id": "489",
+      "valid_from_month": "2026-05",
+      "valid_to_month": "2026-05",
+      "reviewed_on": "2026-11-29",
+      "evidence_urls": [
+        "https://ihmcl.co.in/wp-content/uploads/2026/08/May-2026.pdf",
+        "https://nhit.co.in/pdf/valuation-report/Valuation%20Report%20F_07_11_26_1226.pdf",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ],
+      "official_name": "Odaki Pipkhar Toll Plaza",
+      "official_offices": [
+        "REWA",
+        "BHOPAL"
+      ],
+      "note": "Reviewed named-plaza identity against the official portfolio, NHAI project section and IHMCL source labels. Spelling and historical office-label differences are retained; this does not establish an office-transfer date or historic ownership.",
+      "source_observations": [
+        {
+          "month": "2026-05",
+          "source_page": 7,
+          "source_pdf_sha256": "b5d7cf9515e4480cfba6cdc82422c3886020c2cd9ab06c90d69f74f78ce4c64c",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/08/May-2026.pdf",
+          "local_pdf": "data/traffic/2026-05/source.pdf"
+        },
+        {
+          "month": "2026-05",
+          "source_page": 7,
+          "source_pdf_sha256": "b5d7cf9515e4480cfba6cdc82422c3886020c2cd9ab06c90d69f74f78ce4c64c",
+          "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/08/May-2026.pdf",
+          "local_pdf": "data/traffic/2026-05/source.pdf"
+        }
+      ]
+    }
+  ],
+  "verified_equivalent_ids": [],
+  "excluded_similar_name_candidates": [
+    {
+      "source_identity": [
+        "Mudiyapara Fee Plaza",
+        "Raipur 1",
+        "Raipur"
+      ],
+      "candidate_nhai_id": "512",
+      "reason": "Similarity alone is insufficient; different labels/administrative context or reporting channel require additional evidence."
+    },
+    {
+      "source_identity": [
+        "Cholasamundram Toll Plaza",
+        "Anantpur",
+        "Vijayawada"
+      ],
+      "candidate_nhai_id": "533",
+      "reason": "Similarity alone is insufficient; different labels/administrative context or reporting channel require additional evidence."
+    },
+    {
+      "source_identity": [
+        "Darwha Toll plaza",
+        "Chandrapur",
+        "Nagpur"
+      ],
+      "candidate_nhai_id": "47",
+      "reason": "Similarity alone is insufficient; different labels/administrative context or reporting channel require additional evidence."
+    },
+    {
+      "source_identity": [
+        "Mahanadpur toll plaza",
+        "Bareilly",
+        "Lucknow - West"
+      ],
+      "candidate_nhai_id": "173",
+      "reason": "Similarity alone is insufficient; different labels/administrative context or reporting channel require additional evidence."
+    },
+    {
+      "source_identity": [
+        "Choryasi toll plaza MLFF",
+        "Surat",
+        "Gandhinagar"
+      ],
+      "candidate_nhai_id": "39",
+      "reason": "Similarity alone is insufficient; different labels/administrative context or reporting channel require additional evidence."
+    }
+  ]
+}
