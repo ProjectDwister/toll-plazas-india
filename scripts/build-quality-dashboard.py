@@ -36,7 +36,7 @@ def structured(value):
 
 
 def safe_cell(value):
-    val = str(value or "")
+    val = "" if value is None else str(value)
     return "'" + val if val.lstrip().startswith(("=", "+", "-", "@")) else val
 
 
