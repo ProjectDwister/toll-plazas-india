@@ -1,0 +1,9 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-11-29T04:04:33.163Z",
+  "snapshot_path": "snapshots/2026-11-29T04-04-33.163Z",
+  "record_count": 1707,
+  "quality_status": "warnings",
+  "official_live_records": 1240,
+  "content_sha256": "a0e608a84e51d631349f3be6a00b184f3b8c317e0ac32a8bb84e0e315b2b9fd3"
+}
