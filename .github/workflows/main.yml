@@ -65,11 +65,16 @@ jobs:
           echo '::warning::IHMCL import needs attention; previously imported reports are retained. Check the traffic step log.'
           echo '### IHMCL monthly report' >> "$GITHUB_STEP_SUMMARY"
           echo 'Import needs attention. Previously imported files were retained; see the traffic step log for download, schema or source-revision details.' >> "$GITHUB_STEP_SUMMARY"
-      - name: Commit validated data
+      - name: Build and independently validate asset and InvIT history
+        run: |
+          python scripts/compile-asset-registry.py
+          python scripts/build-asset-analytics.py
+          python scripts/validate-asset-analytics.py --report data/asset-analytics/validation.json
+      - name: Commit validated data and asset analytics
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data/
+          git add config/asset-registry.json data/
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh official toll data and quality reports'
             git push

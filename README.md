@@ -5,6 +5,8 @@ An auditable toll-plaza register with direct NHAI collection, tariff comparisons
 ## Open the data
 
 - **[Latest plaza register, CSV and quality summary](data/README.md)**
+- **[Expanded asset/InvIT registry, crosswalk and monthly series](data/asset-analytics/README.md)**
+- [Plaza register with analytical asset associations](data/asset-analytics/plaza-register.csv)
 - **[Monthly IHMCL traffic/collections files, January 2022–October 2026](data/traffic/README.md)**
 - [Monthly ETC coverage and totals, CSV](data/traffic/coverage.csv)
 - [Asset/InvIT mapping evidence](docs/asset-mapping.md)
@@ -14,6 +16,8 @@ This is a dataset and collection pipeline. The current scope does not include a 
 
 The monthly IHMCL archive contains **58 consecutive report months and 57,440 plaza-month rows**, with original PDFs and checksums. There are no missing months between January 2022 and October 2026. Some source values are missing: 26 monthly collection totals remain unknown, with known subtotals and missing-row counts retained in each report's metadata. This history covers ETC transactions and collections; it does not fill gaps in the separate historical tariff snapshots.
 
+The analytical registry covers **119 distinct concession assets, 94 SPVs and seven researched InvITs**. It adds a corroborated IHMCL-to-NHAI identity crosswalk, canonical entity IDs, dated ownership and toll rights, and separate monthly asset/InvIT series. The fixed [SPV identity registry](config/spv-identities.json) preserves assigned IDs through future legal name changes; canonical names and aliases can be updated after evidence review without creating new identities. [Coverage](data/asset-analytics/coverage.csv) and the [mapping review queue](data/asset-analytics/mapping-review.csv) show what has been resolved and what remains uncertain. The scope does not represent every Indian road InvIT, and matched collections are not automatically complete portfolio totals.
+
 ## Sources and what is verified
 
 | Dataset | Source | Meaning |
@@ -21,7 +25,7 @@ The monthly IHMCL archive contains **58 consecutive report months and 57,440 pla
 | NHAI plaza details and rates | Public Rajmargyatra APIs: [plaza master](https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaName), [plaza details](https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails) | Master and each plaza's details are fetched directly. Source retrieval time is preserved; the API currently supplies no publisher last-updated timestamp. |
 | State-plaza register | [ForceGT/india-toll-plazas](https://github.com/ForceGT/india-toll-plazas) | Third-party records remain clearly labelled as unverified against individual state authorities. A new download does not refresh their underlying processing dates. |
 | Monthly ETC transactions and collections | [IHMCL vehicle-class reports](https://ihmcl.co.in/etc-transaction-reports/) | Six vehicle-class count/amount pairs per source row, with printed totals where supplied. All 58 linked months from January 2022–October 2026 are imported; missing values, source discrepancies, original PDFs and archive provenance are retained. |
-| Selected road/InvIT ownership | Official disclosures recorded in [the mapping registry](config/asset-mappings.csv) | Manual, dated evidence. Seven initial plaza mappings cover four operational IRB InvIT Fund assets. Unknown ownership stays blank. |
+| Road assets, SPVs and InvIT interests | Official portfolios, annual reports, closing disclosures and traffic studies retained in [the compiled registry](config/asset-registry.json) and [research inputs](config/research/) | Seven researched trusts with separate entity identities, ownership periods, toll rights and observation limits. Pending transactions, uncertain dates and incomplete plaza inventories remain qualified. |
 
 A source-specific ID is the register key (`nhai:223`, for example). Record totals are not guaranteed counts of distinct physical toll locations: the legacy NHAI/state sources can overlap.
 
@@ -74,6 +78,29 @@ npm run validate:traffic
 
 See [traffic/revenue documentation](docs/traffic-revenue.md) for local PDF/ZIP-member imports, source and calculated totals, missing-value rules, the unit interpretation and validation. A revised source PDF requires individual review and explicit `--overwrite`; bulk imports never replace history. The original October 2026 import remains unchanged alongside the 57 added months.
 
+### Build the asset and InvIT series
+
+After the plaza register and monthly traffic bundles are present:
+
+```bash
+python scripts/compile-asset-registry.py
+python scripts/build-asset-analytics.py
+python scripts/validate-asset-analytics.py
+```
+
+These commands compile the research registry, build the derived outputs in `data/asset-analytics`, and independently reconcile source rows, entity references, monthly attribution and totals. They leave imported traffic files and archived plaza snapshots unchanged. The builder and validator also accept `--register <path>` when using an explicit captured-register projection; use the same input for both.
+
+| Output | Start here |
+|---|---|
+| Stable plaza identities | [Plaza crosswalk](data/asset-analytics/plaza-crosswalk.csv) and [all enriched source rows](data/asset-analytics/plaza-month.csv) |
+| Asset/SPV/trust relationships | [Asset master](data/asset-analytics/asset-master.csv), [SPV master](data/asset-analytics/spv-master.csv), [InvIT master](data/asset-analytics/invit-master.csv), [plaza-to-asset links](data/asset-analytics/plaza-asset-links.csv) |
+| Historical ownership and toll entitlement | [Ownership periods](data/asset-analytics/ownership-periods.csv) |
+| Monthly activity and qualified attribution | [Asset series](data/asset-analytics/asset-month.csv), [InvIT series](data/asset-analytics/invit-month.csv), [coverage and provenance](data/asset-analytics/coverage.json), [validation](data/asset-analytics/validation.json) |
+
+InvIT allocation requires verified ownership and toll entitlement throughout the calendar month. Acquisition, disposal, commencement and handback months are not prorated. HAM/annuity interests receive no toll-income allocation. Uncertain names or office changes remain unresolved until corroborated; a present-day contractor match does not establish historical ownership.
+
+The operating IRB toll portfolios are observed through October 2026; Cube, NHIT, Capital and all seven Oriental assets are bounded by **30 September 2026** evidence. Indus/Bharat retains one trust identity across its rename, with HAM holdings and a separately evidenced October acquisition. Later filing or retrieval dates do not extend those observations. Complete portfolio totals require independently evidenced portfolio and plaza coverage, every required source total, and valid monthly rights; **blank complete totals mean unknown, not zero**. Amounts retain the original unscaled source units. See [the mapping methodology](docs/asset-mapping.md) for the precise limits and maintenance rules.
+
 ### Reprocess an old source without contacting NHAI
 
 Offline conversions require an explicit destination so they cannot accidentally replace the main live pointer.
@@ -89,6 +116,8 @@ Offline output is labelled `unverified_import`. The lower-level `scripts/process
 ## Output and history
 
 New plaza runs are immutable directories under `data/snapshots/<UTC timestamp>/`. The older `data/DD-MM-YYYY/` archives are preserved. `data/latest.json` points to the latest completed register; it is updated only after validation and all snapshot files have been written.
+
+The earlier published snapshot retains the seven seed asset annotations available when it was built. The broader [analytical plaza register](data/asset-analytics/plaza-register.csv) and dated monthly series are derived separately; they do not rewrite historical snapshot labels. Their own [coverage metadata](data/asset-analytics/coverage.json) identifies the captured register and research inputs used.
 
 | File | Contents |
 |---|---|
@@ -114,7 +143,8 @@ Rate-change percentages are calculated only when both values are present and the
 - IHMCL ETC counts are transactions, not unique vehicles, total road traffic or PCUs. All 58 imported reports retain unscaled amounts and `amount_unit: "unspecified"`; the working INR interpretation is provisional. They do not populate cumulative-revenue fields.
 - IHMCL printed row totals take precedence where supplied; complete class sums and any disagreement are recorded separately. Source dashes/blanks remain unknown, and a missing row total makes the corresponding monthly total unknown. Known subtotals and missing-row counts remain available. Source names and repeated rows do not establish stable plaza identities or ownership.
 - IHMCL warns that settlement, reconciliation and allocation adjustments can revise reported figures. Annual-pass and MLFF series are separate; this importer selects the vehicle-class ETC report.
-- Asset mappings retain their verification date. Code/contractor mismatches, absence from the official master, or evidence older than 180 days require review and leave ownership fields blank.
+- Analytical ownership uses explicit effective periods, separate toll rights and `verified_through` observation limits. Missing later evidence leaves attribution unknown; it does not establish a disposal. Known matched subtotals remain distinct from complete asset/portfolio totals.
+- The original [seven-plaza seed registry](config/asset-mappings.csv) still governs legacy snapshot annotations. Its code/contractor mismatch, absent-master and 180-day review checks are distinct from the broader analytical registry's dated evidence.
 
 The historical scraper originated with [geohacker/toll-plazas-india](https://github.com/geohacker/toll-plazas-india). Historical archives and the state source are preserved with attribution; the README's earlier claim of 468 current plazas and direct legacy TIS scraping no longer describes this pipeline.
 
