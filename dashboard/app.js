@@ -93,7 +93,8 @@ function downloadCsv(filename,records,headers){
 }
 function csvCell(value){
   let text=String(value??"");
-  if(/^\s*[=+\-@]/.test(text))text="'"+text;
+  // Keep signed numerical growth rates numeric; guard spreadsheet formulas.
+  if(/^\s*[=+@]/.test(text)||/^\s*-(?!\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\s*$)/.test(text))text="'"+text;
   return '"'+text.replaceAll('"','""')+'"';
 }
 function head(pre,title,subtitle,extra=""){
