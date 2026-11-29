@@ -194,6 +194,10 @@ def run(root):
 
     accepted={}
     by_month=defaultdict(dict)
+    # Source-reported identity survives even when the crosswalk cannot assert
+    # an official physical NHAI ID. Duplicate source labels per month are
+    # excluded from provisional comparisons.
+    by_reported_identity=defaultdict(lambda:defaultdict(list))
     agg_state=defaultdict(aggregate_default)
     class_national=defaultdict(new_class_agg)
     class_state=defaultdict(new_class_agg)
@@ -243,6 +247,10 @@ def run(root):
         for key,_ in CLASSES:
             update_class(class_national[(m,key)],source,key)
 
+        reported_uid=r.get("source_identity_id")
+        if not reported_uid:
+            raise ValueError("Source row missing stable reported identity")
+        by_reported_identity[m][reported_uid].append((r,source))
         uid=r.get("plaza_uid") or ""
         if r["identity_status"]!="accepted":
             continue
@@ -327,6 +335,52 @@ def run(root):
                 if out is not None:
                     alerts.append(out)
 
+
+    # Catch threshold deviations at IHMCL names not independently resolved to
+    # a physical NHAI UID. This DOES NOT assert that similar source names are
+    # the same toll plaza if a duplicate exists within either month.
+    source_only_alerts=0
+    for m in months:
+        for period,months_back in (("mom",-1),("yoy",-12)):
+            previous=shift_month(m,months_back)
+            now_by_name=by_reported_identity[m]
+            past_by_name=by_reported_identity.get(previous,{})
+            for reported_uid,items in now_by_name.items():
+                past_items=past_by_name.get(reported_uid,[])
+                if len(items)!=1 or len(past_items)!=1:
+                    if len(items)>1 or len(past_items)>1:
+                        excluded[(m,period,"ambiguous_reported_source_identity")]+=1
+                    continue
+                r_now,s_now=items[0]
+                r_old,s_old=past_items[0]
+                both_physical=(r_now["identity_status"]=="accepted"
+                    and r_old["identity_status"]=="accepted"
+                    and str(r_now["duplicate_plaza_month"]).lower()!="true"
+                    and str(r_old["duplicate_plaza_month"]).lower()!="true"
+                    and r_now.get("plaza_uid")==r_old.get("plaza_uid")
+                    and r_now.get("plaza_uid"))
+                if both_physical:
+                    continue # Already checked using a verified physical plaza UID
+                current_amount=money(s_now["total_collection_amount_reported"])
+                prior_amount=money(s_old["total_collection_amount_reported"])
+                if current_amount is None or prior_amount is None:
+                    excluded[(m,period,"unresolved_source_missing_amount")]+=1
+                    continue
+                if prior_amount<=0:
+                    excluded[(m,period,"unresolved_source_nonpositive_baseline")]+=1
+                    continue
+                label=(r_now.get("plaza_name_reported") or "Unidentified source plaza").lstrip("'")
+                office=(r_now.get("piu_reported") or "").lstrip("'")
+                ro=(r_now.get("ro_reported") or "").lstrip("'")
+                out=make_alert(period,"source",reported_uid,label,
+                    current_amount,prior_amount,m,previous,
+                    metadata={"state":None,"invitId":None,"assetId":None,
+                              "sourcePiu":office,"sourceRo":ro,
+                              "qualification":"unverified_ihmcl_reported_identity",
+                              "comparisonPlazas":None,"matchedPanelComplete":False})
+                if out is not None:
+                    alerts.append(out)
+                    source_only_alerts+=1
     entity_names={
         "invit":{t["id"]:t["name"] for t in trusts["trusts"]},
         "asset":{a["id"]:a["name"] for a in assets["assets"]},
@@ -382,11 +436,13 @@ def run(root):
         "schemaVersion":1, "thresholdPct":"10", "strictGreaterThan":True,
         "currency":"INR","displayUnit":"INR crore",
         "asOfMonth":as_of,"availableMonths":months,"alerts":alerts,"reviewExclusions":review,
+        "provisionalSourceOnlyAlertCount":source_only_alerts,
         "latestTotals":{"count":len(latest),"byEntityType":dict(by_type),
                         "yoy":sum(r["period"]=="yoy" for r in latest),
                         "mom":sum(r["period"]=="mom" for r in latest)},
         "policy":{
          "plaza":"Same corroborated physical NHAI UID in both months, non-duplicate accepted source rows and known collection amounts. Toll ownership is NOT inferred when legal status differs or is unknown.",
+         "source":"A separately marked provisional comparison of the same IHMCL source-reported plaza name plus PIU/RO identifier across both months when at least one month lacks corroborated matching physical NHAI identity. Duplicate source labels within either month are excluded. It is NOT a verified physical plaza identity or owner.",
          "asset_invit":"Same verified physical plaza panel under unchanged asset/InvIT toll rights in both periods, inherited from independent performance audit. Partial panels are separately labelled.",
          "national":"Only source-complete monthly network totals; network membership can vary.",
          "threshold":"Only deviations with |(current/prior - 1)*100| strictly GREATER THAN 10% are stored. Exact 10% is not an alert.",
@@ -427,6 +483,7 @@ def run(root):
     })
     result={"status":"built","sourceRows":total_rows,"acceptedRows":accepted_rows,"excludedDuplicates":duplicate_rows,
             "alerts":len(alerts),"latestAlerts":len(latest),
+            "provisionalSourceOnlyAlerts":source_only_alerts,
             "nationalVehicleRows":len(national_class),"invitVehicleRows":len(trust_class),
             "assetVehicleRows":len(asset_class),"stateVehicleRows":len(state_class),
             "stateMonthRows":len(state_summary),"unpositionedStates":unknown_states}
