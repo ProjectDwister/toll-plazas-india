@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "timezone": "Asia/Kolkata",
+  "expectedReportMonth": "2026-10",
+  "latestImportedMonth": "2026-10",
+  "reportingLagMonths": 0,
+  "status": "current",
+  "importOutcome": "success",
+  "sourceCatalogCheckedAt": "2026-11-29T04:56:40.042749+00:00",
+  "sourceInventoryStatus": "complete",
+  "importedMonthCount": 58,
+  "newlyImportedMonths": [],
+  "missingMonths": [],
+  "sourceErrorCount": 0,
+  "sourceErrors": [],
+  "policy": {
+    "expected": "Previous calendar month relative to Asia/Kolkata, not a claim that its IHMCL report has been published.",
+    "overdue": "If the prior-month source is absent on/after the 15th IST, or the archive lags by at least two months.",
+    "import_failure": "An import error is retained as a warning even when previously imported valid months remain intact.",
+    "staleness": "The browser also checks live calendar age and last source-check age, so an inactive scheduler does not look healthy indefinitely."
+  },
+  "checkedAt": "2026-11-29T07:50:57.137211+00:00"
+}
