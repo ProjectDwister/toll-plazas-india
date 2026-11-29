@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "research_as_of": "2026-11-29",
+  "months": 58,
+  "range": [
+    "2022-01",
+    "2026-10"
+  ],
+  "source_rows": 57440,
+  "corroborated_nhai_source_rows": 32372,
+  "asset_linked_source_rows": 7106,
+  "dated_invit_attributed_source_rows": 4551,
+  "assets_researched": 119,
+  "spvs_researched": 94,
+  "invits_researched": 7,
+  "unresolved_ihmcl_source_identities": 1132,
+  "unresolved_researched_portfolio_plazas": 5,
+  "confirmed_netc_codes_in_six_priorities": 6,
+  "confirmed_netc_state_plazas": 3,
+  "netc_mappings_still_needing_nhai_resolution": [
+    "Madapam",
+    "KKBP"
+  ],
+  "portfolio_plazas_now_with_accepted_nhai_id": [
+    "NBP"
+  ],
+  "missing_source_collection_total_rows": 172,
+  "source_total_class_sum_disagreement_rows": 86,
+  "source_units": [
+    "unspecified"
+  ],
+  "source_units_proven": false,
+  "ownership_observation_gaps_latest_month": [
+    {
+      "invit_id": "national-highways-infra-trust",
+      "invit_name": "National Highways Infra Trust",
+      "month": "2026-10",
+      "assets_with_unverified_ownership_observations": 28,
+      "data_status": "ownership_observation_gap",
+      "note": "Do not infer legal ownership for the whole calendar month from earlier quarter-end documents."
+    },
+    {
+      "invit_id": "cube-highways-trust",
+      "invit_name": "Cube Highways Trust",
+      "month": "2026-10",
+      "assets_with_unverified_ownership_observations": 17,
+      "data_status": "ownership_observation_gap",
+      "note": "Do not infer legal ownership for the whole calendar month from earlier quarter-end documents."
+    },
+    {
+      "invit_id": "oriental-infratrust",
+      "invit_name": "Oriental InfraTrust",
+      "month": "2026-10",
+      "assets_with_unverified_ownership_observations": 4,
+      "data_status": "ownership_observation_gap",
+      "note": "Do not infer legal ownership for the whole calendar month from earlier quarter-end documents."
+    }
+  ],
+  "review_priority_counts": {
+    "P0": 2,
+    "P1": 14,
+    "P2": 375,
+    "P3": 746
+  },
+  "source_sha256": {
+    "data/traffic/coverage.csv": "7155de8f251ded24e3c0238488d52d86e1f322e154ed8805b3349c848806b355",
+    "data/asset-analytics/coverage.json": "a11d8e13390589e45f352197d6e56b7a45e513f4b7af7ca9050e1ce6f5c9fed4",
+    "data/asset-analytics/coverage.csv": "d667e7856b7dd6c7d9c81999f95dc52248d1ed45ca52eee1461b16c9bf903cd4",
+    "data/asset-analytics/invit-month.csv": "9ad46a2f6716f77d393af80632421fa89adce12bfae2f4484f7dd162ed725249",
+    "data/asset-analytics/asset-month.csv": "9bf5dad31e82ea105181b2c762b99920eba790b5af78bf16824355a52a0e3202",
+    "data/asset-analytics/mapping-review.csv": "8a6644f4cbc31d1d2b3a6efb3e1e87704f55cc21d8c6175574e350c03cca1d93",
+    "data/asset-analytics/plaza-crosswalk.csv": "e7742d86575ff726464d68c8a2e47f97a6e37714af09c73b5b52a35c7e0e6d31",
+    "data/asset-analytics/plaza-asset-links.csv": "bb0a0a54741527ffea703925c2bf39055a34647d93c252137542a95edc24fa9b",
+    "config/research/netc-plaza-identities.json": "7d6a9431194f258fa3fac92add038b31e73d9ede038a2d3bda0c157a7f869d98"
+  },
+  "warnings": [
+    "The VC-wise IHMCL source amount scale remains unspecified by the original PDF headings. An external NETC aggregator may describe rupees, but this is not independently verified by a matching official unit declaration for every month.",
+    "Financial-year IHMCL all-mode ETC aggregates do not establish monthly VC-wise subtotal completeness or a legal InvIT revenue figure.",
+    "NETC codes and NHAI IDs are separate namespaces; a shared or inconsistent code cannot prove one-to-one physical identity.",
+    "Three N.A.M. Expressway plazas have verified STATE NETC identities, not missing NHAI IDs. Monthly VC-wise coverage and individual source links remain to be established.",
+    "The source PDF's missing collection amounts are retained as unknown, never zero-filled; discrepancies are not silently corrected."
+  ]
+}

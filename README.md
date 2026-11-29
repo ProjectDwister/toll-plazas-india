@@ -148,3 +148,10 @@ Rate-change percentages are calculated only when both values are present and the
 
 The historical scraper originated with [geohacker/toll-plazas-india](https://github.com/geohacker/toll-plazas-india). Historical archives and the state source are preserved with attribution; the README's earlier claim of 468 current plazas and direct legacy TIS scraping no longer describes this pipeline.
 
+
+
+### Static InvIT toll intelligence dashboard and review
+
+[Dashboard](dashboard/index.html) · [Asset/InvIT summary data](data/asset-analytics/README.md) · [Priority mapping queue](data/asset-analytics/priority-review.csv) · [Missing-amount and discrepancy report](data/asset-analytics/source-financial-quality.csv).
+
+To preview this private-repository dashboard locally, run `python -m http.server 8000` at the repository root and open `http://localhost:8000/dashboard/`. Its source collections remain unscaled (`unspecified` unit); charted observations and partial portfolio subtotals are not audited road-InvIT toll revenue. NETC codes are not interchangeably treated as NHAI plaza IDs.

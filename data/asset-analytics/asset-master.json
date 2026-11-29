@@ -3858,7 +3858,8 @@
             "https://raw.githubusercontent.com/ForceGT/india-toll-plazas/main/data/latest.json",
             "https://www.cubehighwaystrust.com/uploads/CFS_Trust_FY26_Final_22052026.pdf",
             "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_Annual_Report_2025.pdf",
-            "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_HYR_2026_Interactive.pdf"
+            "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_HYR_2026_Interactive.pdf",
+            "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf"
           ],
           "evidence": [
             {
@@ -3875,11 +3876,17 @@
               "source_date": "2026-11-29",
               "fact": "Register identifies Madugulapally Toll Plaza as state:4564 on corridor not supplied; identity evidence only, not InvIT ownership evidence.",
               "verification_status": "state_upstream_only"
+            },
+            {
+              "url": "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf",
+              "title": "NPCI NETC Plaza Master December 2024",
+              "source_date": "2024-12",
+              "fact": "Records NETC plaza code 550023 under STATE with N.A.M. Expressway as concessionaire; a state toll plaza need not have an NHAI ID. Does not prove presence in IHMCL monthly VC-wise reports."
             }
           ],
           "aggregation_allowed": false,
-          "identity_status": "official_plaza_name_but_nonofficial_registry_id",
-          "note": "Official Cube portfolio verifies the plaza-to-project association. The state registry identifier is an upstream third-party identifier, not a verified NHAI ID; excluded from NHAI-based aggregation until independently resolved.",
+          "identity_status": "verified_netc_state_plaza_pending_report_crosswalk",
+          "note": "Official Cube portfolio verifies the plaza-to-project association. The state registry identifier is an upstream third-party identifier, not a verified NHAI ID; excluded from NHAI-based aggregation until independently resolved. Verified stable NETC state-plaza code; no NHAI ID required. Historical VC-wise source identity not yet established.",
           "current_register_identity": {
             "id": "4564",
             "plaza_key": "state:4564",
@@ -3894,7 +3901,9 @@
             "source_url": "https://raw.githubusercontent.com/ForceGT/india-toll-plazas/main/data/latest.json",
             "source_retrieved_at": "2026-11-29T04:04:33.163Z",
             "verification_status": "state_upstream_only"
-          }
+          },
+          "netc_plaza_code": "550023",
+          "netc_sub_type": "STATE"
         },
         {
           "name": "Tummala Cheruvu",
@@ -3909,7 +3918,8 @@
             "https://raw.githubusercontent.com/ForceGT/india-toll-plazas/main/data/latest.json",
             "https://www.cubehighwaystrust.com/uploads/CFS_Trust_FY26_Final_22052026.pdf",
             "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_Annual_Report_2025.pdf",
-            "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_HYR_2026_Interactive.pdf"
+            "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_HYR_2026_Interactive.pdf",
+            "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf"
           ],
           "evidence": [
             {
@@ -3926,11 +3936,17 @@
               "source_date": "2026-11-29",
               "fact": "Register identifies Thummalacheruvu Toll Plaza as state:3599 on corridor not supplied; identity evidence only, not InvIT ownership evidence.",
               "verification_status": "state_upstream_only"
+            },
+            {
+              "url": "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf",
+              "title": "NPCI NETC Plaza Master December 2024",
+              "source_date": "2024-12",
+              "fact": "Records NETC plaza code 552001 under STATE with N.A.M. Expressway as concessionaire; a state toll plaza need not have an NHAI ID. Does not prove presence in IHMCL monthly VC-wise reports."
             }
           ],
           "aggregation_allowed": false,
-          "identity_status": "official_plaza_name_but_nonofficial_registry_id",
-          "note": "Official Cube portfolio verifies the plaza-to-project association. The state registry identifier is an upstream third-party identifier, not a verified NHAI ID; excluded from NHAI-based aggregation until independently resolved.",
+          "identity_status": "verified_netc_state_plaza_pending_report_crosswalk",
+          "note": "Official Cube portfolio verifies the plaza-to-project association. The state registry identifier is an upstream third-party identifier, not a verified NHAI ID; excluded from NHAI-based aggregation until independently resolved. Verified stable NETC state-plaza code; no NHAI ID required. Historical VC-wise source identity not yet established.",
           "current_register_identity": {
             "id": "3599",
             "plaza_key": "state:3599",
@@ -3945,7 +3961,9 @@
             "source_url": "https://raw.githubusercontent.com/ForceGT/india-toll-plazas/main/data/latest.json",
             "source_retrieved_at": "2026-11-29T04:04:33.163Z",
             "verification_status": "state_upstream_only"
-          }
+          },
+          "netc_plaza_code": "552001",
+          "netc_sub_type": "STATE"
         },
         {
           "name": "Elchuru",
@@ -3958,7 +3976,8 @@
             "https://raw.githubusercontent.com/ForceGT/india-toll-plazas/main/data/latest.json",
             "https://www.cubehighwaystrust.com/uploads/CFS_Trust_FY26_Final_22052026.pdf",
             "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_Annual_Report_2025.pdf",
-            "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_HYR_2026_Interactive.pdf"
+            "https://www.cubehighwaystrust.com/uploads/Cube_Highways_Trust_HYR_2026_Interactive.pdf",
+            "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf"
           ],
           "evidence": [
             {
@@ -3975,11 +3994,17 @@
               "source_date": "2026-11-29",
               "fact": "Register identifies Elchuru Toll Plaza as state:3600 on corridor not supplied; identity evidence only, not InvIT ownership evidence.",
               "verification_status": "state_upstream_only"
+            },
+            {
+              "url": "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf",
+              "title": "NPCI NETC Plaza Master December 2024",
+              "source_date": "2024-12",
+              "fact": "Records NETC plaza code 552002 under STATE with N.A.M. Expressway as concessionaire; a state toll plaza need not have an NHAI ID. Does not prove presence in IHMCL monthly VC-wise reports."
             }
           ],
           "aggregation_allowed": false,
-          "identity_status": "official_plaza_name_but_nonofficial_registry_id",
-          "note": "Official Cube portfolio verifies the plaza-to-project association. The state registry identifier is an upstream third-party identifier, not a verified NHAI ID; excluded from NHAI-based aggregation until independently resolved.",
+          "identity_status": "verified_netc_state_plaza_pending_report_crosswalk",
+          "note": "Official Cube portfolio verifies the plaza-to-project association. The state registry identifier is an upstream third-party identifier, not a verified NHAI ID; excluded from NHAI-based aggregation until independently resolved. Verified stable NETC state-plaza code; no NHAI ID required. Historical VC-wise source identity not yet established.",
           "current_register_identity": {
             "id": "3600",
             "plaza_key": "state:3600",
@@ -3994,7 +4019,9 @@
             "source_url": "https://raw.githubusercontent.com/ForceGT/india-toll-plazas/main/data/latest.json",
             "source_retrieved_at": "2026-11-29T04:04:33.163Z",
             "verification_status": "state_upstream_only"
-          }
+          },
+          "netc_plaza_code": "552002",
+          "netc_sub_type": "STATE"
         }
       ],
       "expected_toll_plaza_count": 3,
@@ -26288,8 +26315,10 @@
           "source_keys": [],
           "evidence_urls": [
             "https://orientalinfratrust.com/contact-us/",
+            "https://orientalinfratrust.org/wp-content/uploads/2022/02/Valuation_Report_Dec_2021.pdf",
             "https://orientalinfratrust.org/wp-content/uploads/2025/06/annual-report-oriental-infratrust-2025-2026.pdf",
-            "https://orientalinfratrust.org/wp-content/uploads/2026/11/Intimation-of-Operations-Report_Sep-2026.pdf"
+            "https://orientalinfratrust.org/wp-content/uploads/2026/11/Intimation-of-Operations-Report_Sep-2026.pdf",
+            "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf"
           ],
           "evidence": [
             {
@@ -26299,21 +26328,43 @@
               "observed_on": "2026-11-29",
               "pdf_page": null,
               "fact": "The official SPV contact table lists Khumari, KKBP, NBP, Borkhedi for this project."
+            },
+            {
+              "url": "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf",
+              "title": "NPCI NETC Plaza Master December 2024",
+              "source_date": "2024-12",
+              "fact": "NETC 24002 is Kamptee-Kanhan Bypass Check Toll Plaza, but NHAI's contemporaneous register labels 24002 Khumari (nhai:160). Treat this as an identity collision; do not allocate KKBP as another physical plaza until independently reconciled."
+            },
+            {
+              "url": "https://orientalinfratrust.org/wp-content/uploads/2022/02/Valuation_Report_Dec_2021.pdf",
+              "title": "Oriental InfraTrust valuation, December 2021",
+              "source_date": "2021-12",
+              "fact": "ONBPCPL identifies KKBP (TP-3) at km 707+450, separate from the then reported Khumari / former Mansar location. Same NETC code in a differing register name is not proof of equivalence."
             }
           ],
           "aggregation_allowed": true,
-          "identity_status": "unresolved",
-          "note": "Named plaza is assigned by the official portfolio; the register corroborates the name or recorded alias and project corridor. The current contractor field is not treated as historical ownership."
+          "identity_status": "netc_identified_nhai_collision_unresolved",
+          "note": "NPCI confirms NETC 24002, but NHAI currently associates this code with nhai:160 named Khumari; this could reflect a coding/relabeling change and is not proof of one physical plaza or two. Remains excluded pending official reconciliation.",
+          "netc_plaza_code": "24002"
         },
         {
           "name": "NBP",
-          "aliases": [],
-          "nhai_ids": [],
-          "source_keys": [],
+          "aliases": [
+            "NAGPUR BYPASS CHECK TOLL PLAZA"
+          ],
+          "nhai_ids": [
+            "1119"
+          ],
+          "source_keys": [
+            "nhai:1119"
+          ],
           "evidence_urls": [
             "https://orientalinfratrust.com/contact-us/",
+            "https://orientalinfratrust.org/wp-content/uploads/2022/02/Valuation_Report_Dec_2021.pdf",
             "https://orientalinfratrust.org/wp-content/uploads/2025/06/annual-report-oriental-infratrust-2025-2026.pdf",
-            "https://orientalinfratrust.org/wp-content/uploads/2026/11/Intimation-of-Operations-Report_Sep-2026.pdf"
+            "https://orientalinfratrust.org/wp-content/uploads/2026/11/Intimation-of-Operations-Report_Sep-2026.pdf",
+            "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+            "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf"
           ],
           "evidence": [
             {
@@ -26323,11 +26374,30 @@
               "observed_on": "2026-11-29",
               "pdf_page": null,
               "fact": "The official SPV contact table lists Khumari, KKBP, NBP, Borkhedi for this project."
+            },
+            {
+              "url": "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf",
+              "title": "NPCI NETC Plaza Master December 2024",
+              "source_date": "2024-12",
+              "fact": "NETC 24003 is Nagpur Bypass Check Toll Plaza (NBP); the IHMCL name/PIU/RO resolves independently to current NHAI 1119."
+            },
+            {
+              "url": "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+              "title": "Official current NHAI plaza register as captured on 2026-11-29",
+              "source_date": "2026-11-29",
+              "fact": "NHAI plaza 1119 named NAGPUR BYPASS CHECK TOLL PLAZA, with Nagpur PIU and RO, independently accepted in the source-to-NHAI crosswalk. The register establishes physical identity, not historical InvIT ownership."
+            },
+            {
+              "url": "https://orientalinfratrust.org/wp-content/uploads/2022/02/Valuation_Report_Dec_2021.pdf",
+              "title": "Oriental InfraTrust valuation, December 2021",
+              "source_date": "2021-12",
+              "fact": "Nagpur Bypass concession ONBPCPL identifies NBP as TP-2 at km 745+070; project/SPV assignment corroborated separately from the NETC code."
             }
           ],
           "aggregation_allowed": true,
-          "identity_status": "unresolved",
-          "note": "Named plaza is assigned by the official portfolio; the register corroborates the name or recorded alias and project corridor. The current contractor field is not treated as historical ownership."
+          "identity_status": "reviewed_primary_portfolio_and_register",
+          "note": "Official Oriental inventory identifies NBP under ONBPCPL. NPCI NETC 24003 and the current official NHAI record 1119 match Nagpur Bypass Check Toll Plaza, so the existing accepted IHMCL identity may be linked. Historical InvIT ownership remains constrained by dated evidence.",
+          "netc_plaza_code": "24003"
         },
         {
           "name": "Borkhedi",

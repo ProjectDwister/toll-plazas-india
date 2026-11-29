@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>India Toll Intelligence</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#1a334a;background:#f3f7fb}
+*{box-sizing:border-box}body{margin:0}header{background:#102a40;color:#fff;padding:30px max(20px,calc((100vw - 1140px)/2))}header small{font-size:11px;letter-spacing:2px;color:#5cd6cf;font-weight:800}header h1{font-size:clamp(25px,3.5vw,37px);letter-spacing:-1px;margin:6px 0}header p{color:#bfd0dd;font-size:13px;max-width:720px;margin:0}
+main{max-width:1180px;margin:auto;padding:22px 18px 60px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card,.panel{border:1px solid #e1eaf0;background:#fff;border-radius:14px;box-shadow:0 2px 6px #183b5409}.card{padding:17px}.card small{display:block;color:#64748b;font-size:12px}.card strong{font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.panel{margin-top:16px;padding:22px}h2{font-size:17px;margin:0 0 7px}p{line-height:1.55}.muted{font-size:13px;color:#62758a;margin:4px 0 12px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.controls label{font-size:12px;font-weight:650;color:#566a7b;display:flex;flex-direction:column;gap:6px}
+select{background:white;border:1px solid #d8e2eb;border-radius:9px;min-width:130px;max-width:330px;padding:9px 11px;font:inherit;font-size:13px;color:#17334d}
+select:focus-visible,a:focus-visible{outline:2px solid #0a9c9d;outline-offset:2px}.chart{min-height:275px}.chart svg{display:block;width:100%;height:auto;max-height:300px}
+.caption{font-size:12px;color:#546b7d;padding-top:9px}.note{font-size:13px;line-height:1.55;padding:12px 14px;border:1px solid #deeadf;border-radius:9px;background:#f8fcfa;margin-top:10px}
+.warning{background:#fff9ec;border:1px solid #f1dfb8;border-radius:9px;padding:13px 15px;color:#815b21;font-size:13px}
+.tablewrap{overflow:auto;border:1px solid #e3eaf0;border-radius:10px;margin-top:16px}table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}th,td{padding:11px 12px;border-bottom:1px solid #e7ebef;text-align:left}th{text-transform:uppercase;font-size:11px;letter-spacing:.04em;color:#6d7a89;background:#f8fafc}td{font-variant-numeric:tabular-nums}
+tr:hover td{background:#fafcfe}.status{font-weight:650;color:#876725}a{color:#077582;text-underline-offset:2px}footer{color:#6c8090;font-size:12px;margin-top:20px}
+@media(max-width:720px){header{padding:22px 18px}.stats{grid-template-columns:repeat(2,1fr)}main{padding:14px}.panel{padding:15px}.controls label{width:100%}select{max-width:none}.card strong{font-size:22px}}
+</style></head><body>
+<header><small>PROJECTDWISTER / SOURCE-QUALIFIED ANALYTICS</small><h1>India Toll Intelligence</h1><p>Historical ETC traffic, road assets, SPVs and InvITs. Verified matches, attribution dates and source-data limitations stay visible.</p></header>
+<main>
+<div class="stats"><div class="card"><small>Imported months</small><strong id="kMonths">—</strong></div><div class="card"><small>Source plaza-months</small><strong id="kRows">—</strong></div><div class="card"><small>Researched assets</small><strong id="kAssets">—</strong></div><div class="card"><small>Researched InvITs</small><strong id="kInvits">—</strong></div></div>
+<section class="panel"><h2>Traffic and collection trends</h2><p class="muted">Observed matched subtotals only. A change in the portfolio or matching coverage can alter the trend even if underlying traffic is unchanged.</p>
+<div class="controls"><label>View<select id="mode"><option value="portfolio">InvIT / Trust</option><option value="assets">Road asset</option></select></label><label>Entity<select id="entity"></select></label><label>Period<select id="period"><option value="all">All months</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option></select></label><label>Series<select id="metric"><option value="collection">Collection (source units)</option><option value="transactions">FASTag transactions</option></select></label></div>
+<div id="chart" class="chart" aria-label="Monthly source observation chart"></div><p class="caption" id="caption"></p><p class="note" id="interpretation"></p></section>
+<section class="panel"><h2>Latest published month: <span id="last">—</span></h2><p class="muted">A missing total is not zero. These columns show the matched scope rather than all-mode portfolio revenue.</p>
+<div class="tablewrap"><table><thead><tr><th>InvIT</th><th>Eligible toll assets</th><th>Matched plazas</th><th>Rows</th><th>Known amount subtotal</th><th>Status</th></tr></thead><tbody id="trustRows"></tbody></table></div><p class="note" id="coverageNote"></p></section>
+<section class="panel"><h2>Mapping and collection quality</h2><div class="stats"><div class="card"><small>Rows with NHAI identity</small><strong id="kLinked">—</strong></div><div class="card"><small>InvIT-attributed rows</small><strong id="kAttributed">—</strong></div><div class="card"><small>Unresolved source identities</small><strong id="kUnresolved">—</strong></div><div class="card"><small>Missing collection rows</small><strong id="kMissing">—</strong></div></div>
+<p class="warning"><strong>Important:</strong> Collections are unscaled published source values. Unit confirmation remains provisional. IHMCL ETC collections are not audited InvIT revenue or investor cash flows. Historical ownership gaps, duplicate physical plazas, HAM/annuity rights and incomplete source amounts are not silently imputed.</p>
+<div class="tablewrap"><table><thead><tr><th>Portfolio plaza</th><th>Research asset ID</th><th>Official NETC code</th><th>Mapping status</th></tr></thead><tbody id="netcRows"></tbody></table></div></section>
+<footer><a href="../data/traffic/README.md">Original monthly IHMCL reports</a> · <a href="../data/asset-analytics/invit-month.csv">InvIT CSV</a> · <a href="../data/asset-analytics/asset-month.csv">Asset CSV</a> · <a href="../data/asset-analytics/priority-review.csv">Prioritised exceptions</a> · <a href="../docs/asset-mapping.md">Methodology</a><br>
+This dashboard only reads derived repository files. To preview locally, run <code>python -m http.server 8000</code> at the repository root and open <code>http://localhost:8000/dashboard/</code>. It does not upload anything to an external service.</footer>
+</main>
+<script>
+"use strict";
+var data;
+function $(s){return document.getElementById(s)}
+function fmt(v){return v===null||v===undefined||v===""?"—":Number(v).toLocaleString("en-IN",{maximumFractionDigits:2})}
+function compact(v){if(v>=1e9)return (v/1e9).toFixed(1)+"bn";if(v>=1e6)return(v/1e6).toFixed(1)+"m";if(v>=1e3)return(v/1e3).toFixed(0)+"k";return v.toFixed(0)}
+function el(t,txt){var e=document.createElement(t);e.textContent=txt===undefined?"":txt;return e}
+function rows(){return $("mode").value==="assets"?data.assets:data.portfolio}
+function setEntities(){var k=$("mode").value==="assets"?"asset_id":"invit_id",n=$("mode").value==="assets"?"asset_name":"invit_name";var dict=new Map(rows().map(r=>[r[k],r[n]]));$("entity").replaceChildren(...Array.from(dict).sort((a,b)=>a[1].localeCompare(b[1])).map(p=>{var o=el("option",p[1]);o.value=p[0];return o}));if(dict.has("irb-invit-fund"))$("entity").value="irb-invit-fund";render()}
+function draw(points){var box=$("chart");box.replaceChildren();var found=points.filter(p=>p.v!==null);
+if(found.length===0){box.appendChild(el("p","No matched observations for the selected entity and period. Missing is not zero."));return}
+var w=960,h=270,left=68,right=24,top=18,bottom=35,wd=w-left-right,ht=h-top-bottom,max=Math.max(1,...found.map(x=>x.v))*1.07;
+var ns="http://www.w3.org/2000/svg",s=document.createElementNS(ns,"svg");s.setAttribute("viewBox","0 0 "+w+" "+h);
+function make(tag,attrs,txt){var a=document.createElementNS(ns,tag);for(var q in attrs)a.setAttribute(q,attrs[q]);if(txt!==undefined)a.textContent=txt;s.appendChild(a);return a}
+function xp(i){return left+(points.length===1?wd/2:wd*i/(points.length-1))}
+function yp(v){return top+ht*(1-v/max)}
+for(var i=0;i<=4;i++){var y=top+ht*i/4;make("line",{x1:left,x2:w-right,y1:y,y2:y,stroke:"#e4eaf0","stroke-dasharray":"4 5"});make("text",{x:left-8,y:y+4,"font-size":12,"text-anchor":"end",fill:"#697d8e"},compact(max*(1-i/4)))}
+var part=[];function flush(){if(part.length>1)make("path",{d:part.map((q,i)=>(i?"L":"M")+xp(q.i)+" "+yp(q.v)).join(" "),stroke:"#087c83","stroke-width":"3",fill:"none","stroke-linecap":"round","stroke-linejoin":"round"});part=[]}
+points.forEach((q,i)=>{if(q.v===null)flush();else part.push({i:i,v:q.v})});flush();
+found.forEach(q=>{var c=make("circle",{cx:xp(q.i),cy:yp(q.v),r:3,fill:"#087c83"});var title=document.createElementNS(ns,"title");title.textContent=q.m+": "+fmt(q.v);c.appendChild(title)});
+var step=Math.max(1,Math.ceil(points.length/9));points.forEach((q,i)=>{if(i%step===0||i===points.length-1)make("text",{x:xp(i),y:h-8,fill:"#6c8090","text-anchor":"middle","font-size":11},q.m.slice(2))});box.appendChild(s)}
+function render(){if(!data)return;var mode=$("mode").value,id=$("entity").value,period=$("period").value,coll=$("metric").value==="collection",k=mode==="assets"?"asset_id":"invit_id";
+var arr=rows().filter(r=>r[k]===id&&(period==="all"||r.month.startsWith(period))).sort((a,b)=>a.month.localeCompare(b.month));
+var total=coll?"matched_collection_total":"matched_transaction_total",partial=coll?"collection_amount_known_subtotal":"transaction_count_known_subtotal";
+var points=arr.map((r,i)=>({i:i,m:r.month,v:Number(r.matched_source_rows)>0?(r[total]!==""?Number(r[total]):r[partial]!==""?Number(r[partial]):null):null}));
+draw(points);var yes=arr.filter(r=>Number(r.matched_source_rows)>0).length,complete=arr.filter(r=>r[mode==="assets"?"complete_asset_collection_total":"complete_portfolio_etc_collection_total"]!=="").length;
+$("caption").textContent=(coll?"Known matched ETC collection subtotal (unverified source units)":"Known matched FASTag transactions")+" — "+yes+" / "+arr.length+" months have observations.";
+$("interpretation").textContent=complete+" of the selected months contain a complete "+(mode==="assets"?"asset":"portfolio")+" ETC collection total. A matched subtotal alone cannot be treated as complete portfolio revenue. Asset traffic may predate InvIT acquisition."}
+function init(){var map=[["kMonths","months"],["kRows","source_rows"],["kAssets","assets_researched"],["kInvits","invits_researched"],["kLinked","corroborated_nhai_source_rows"],["kAttributed","dated_invit_attributed_source_rows"],["kUnresolved","unresolved_ihmcl_source_identities"],["kMissing","missing_source_collection_total_rows"]];map.forEach(p=>$(p[0]).textContent=fmt(data.summary[p[1]]));$("last").textContent=data.data_range[1];
+data.portfolio.filter(r=>r.month===data.data_range[1]).sort((a,b)=>a.invit_name.localeCompare(b.invit_name)).forEach(r=>{var tr=el("tr");[r.invit_name,fmt(r.verified_full_month_toll_assets),fmt(r.matched_plazas),fmt(r.matched_source_rows),Number(r.matched_source_rows)>0?fmt(r.collection_amount_known_subtotal):"—",r.data_status.replaceAll("_"," ")].forEach(v=>tr.appendChild(el("td",v)));$("trustRows").appendChild(tr)});
+var c=data.coverage.find(r=>r.month===data.data_range[1]);$("coverageNote").textContent="Latest month: "+fmt(c.source_rows)+" source rows; "+fmt(c.identity_linked_rows)+" ("+c.identity_linked_percent+"%) corroborated against NHAI; "+fmt(c.full_month_invit_attributed_rows)+" assigned to fully verified monthly InvIT toll rights. These are row counts, not revenue shares.";
+data.netc_research.forEach(p=>{var tr=el("tr");[p.plaza,p.asset_id,p.netc_code,p.status.replaceAll("_"," ")].forEach(v=>tr.appendChild(el("td",v)));$("netcRows").appendChild(tr)});
+$("mode").addEventListener("change",setEntities);["entity","period","metric"].forEach(id=>$(id).addEventListener("change",render));setEntities()}
+fetch("./data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(v=>{data=v;init()}).catch(e=>{$("chart").appendChild(el("p","Dashboard data unavailable. Use a local HTTP server and verify dashboard/data.json exists. "+e.message))});
+</script></body></html>

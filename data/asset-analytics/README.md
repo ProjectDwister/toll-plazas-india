@@ -6,8 +6,8 @@ Reporting period: **2022-01–2026-10**. Registry evidence checked through **202
 | --- | ---: |
 | Source plaza-month rows | 57,440 |
 | Rows linked to a corroborated NHAI identity | 32,372 |
-| Rows linked to a researched concession asset | 7,048 |
-| Rows attributed to verified full-month InvIT toll rights | 4,494 |
+| Rows linked to a researched concession asset | 7,106 |
+| Rows attributed to verified full-month InvIT toll rights | 4,551 |
 | Concession assets / SPVs / InvITs | 119 / 94 / 7 |
 
 ## Data
