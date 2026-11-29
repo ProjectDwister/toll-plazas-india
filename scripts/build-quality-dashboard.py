@@ -11,6 +11,7 @@ import csv
 import hashlib
 import json
 from collections import Counter
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 
@@ -25,6 +26,39 @@ def integer(value):
 
 def number_string(value):
     return "" if value is None else str(value)
+
+
+def currency_value(value, multiplier):
+    """Convert an observed source amount exactly; unknown remains unknown."""
+    if value is None or value == "":
+        return ""
+    try:
+        return format(Decimal(str(value)) * Decimal(str(multiplier)), "f")
+    except (InvalidOperation, ValueError, TypeError) as error:
+        raise ValueError("Invalid numeric source collection amount") from error
+
+
+def analytical_rows(rows, completed_field, multiplier, crore_divisor, config):
+    """Add rupee and crore columns without replacing any original source value."""
+    output = []
+    conversion = multiplier / crore_divisor
+    amount_fields = (
+        "collection_amount_known_subtotal", "matched_collection_total", completed_field
+    )
+    for row in rows:
+        if row.get("amount_unit") not in ("unspecified", "INR"):
+            raise ValueError("Unexpected IHMCL source amount unit: " + str(row.get("amount_unit")))
+        values = dict(row)
+        values["analysis_currency"] = config["analysis_currency"]
+        values["analysis_currency_basis"] = config["confirmation"]["basis"]
+        for field in amount_fields:
+            original = row.get(field, "")
+            if field == "collection_amount_known_subtotal" and not integer(row.get("matched_source_rows")):
+                original = ""  # No matched observation: not a measured monetary zero
+            values[field + "_inr"] = currency_value(original, multiplier)
+            values[field + "_crore"] = currency_value(original, conversion)
+        output.append(values)
+    return output
 
 
 def structured(value):
@@ -74,6 +108,16 @@ def build(root):
     portfolios = read_csv(out / "invit-month.csv")
     assets = read_csv(out / "asset-month.csv")
     netc = json.loads((root / "config/research/netc-plaza-identities.json").read_text(encoding="utf-8"))
+    config = json.loads((root / "config/analysis-currency.json").read_text(encoding="utf-8"))
+    if (config.get("analysis_currency") != "INR"
+            or config.get("confirmation", {}).get("basis") != "project_owner_explicit_confirmation"
+            or config.get("raw_source_amount_unit") != "unspecified"
+            or config.get("raw_report_heading_explicit_currency") is not False):
+        raise ValueError("Unsupported analytical currency provenance; review configuration")
+    currency_multiplier = Decimal(config["one_source_amount_unit_equals_inr"])
+    crore_divisor = Decimal(config["inr_per_crore"])
+    if currency_multiplier != 1 or crore_divisor != 10000000:
+        raise ValueError("Unsupported INR/crore scale; reject unverified currency conversion")
     base_coverage = json.loads((out / "coverage.json").read_text(encoding="utf-8"))
     latest = base_coverage["coverage_end"]
 
@@ -145,6 +189,17 @@ def build(root):
                 "Published amount/class-sum disagreement retained without adjustment." if diff else ""),
         })
     source_finance.sort(key=lambda r: r["month"])
+    for row in source_finance:
+        if row["amount_unit"] not in ("unspecified", "INR"):
+            raise ValueError("An unexpected source amount unit requires re-review before INR conversion")
+        amount = row["known_collection_subtotal_unscaled"]
+        row["analysis_currency"] = config["analysis_currency"]
+        row["analysis_currency_basis"] = config["confirmation"]["basis"]
+        row["known_collection_subtotal_inr"] = currency_value(amount, currency_multiplier)
+        row["known_collection_subtotal_crore"] = currency_value(amount, currency_multiplier / crore_divisor)
+        complete = row["collection_total_complete"] == "yes"
+        row["complete_month_collection_total_inr"] = row["known_collection_subtotal_inr"] if complete else ""
+        row["complete_month_collection_total_crore"] = row["known_collection_subtotal_crore"] if complete else ""
     financial_fields = list(source_finance[0])
     write_csv(out / "source-financial-quality.csv", source_finance, financial_fields)
 
@@ -160,6 +215,13 @@ def build(root):
         raise ValueError("Duplicate InvIT/month in dashboard source")
     if len(assets) != len({(r["month"], r["asset_id"]) for r in assets}):
         raise ValueError("Duplicate asset/month in dashboard source")
+
+    converted_portfolios = analytical_rows(portfolios, "complete_portfolio_etc_collection_total",
+                                           currency_multiplier, crore_divisor, config)
+    converted_assets = analytical_rows(assets, "complete_asset_collection_total",
+                                       currency_multiplier, crore_divisor, config)
+    write_csv(out / "invit-month-inr.csv", converted_portfolios, list(converted_portfolios[0]))
+    write_csv(out / "asset-month-inr.csv", converted_assets, list(converted_assets[0]))
 
     latest_portfolio = [r for r in portfolios if r["month"] == latest]
     gaps = [{
@@ -178,6 +240,7 @@ def build(root):
         "data/asset-analytics/asset-month.csv", "data/asset-analytics/mapping-review.csv",
         "data/asset-analytics/plaza-crosswalk.csv", "data/asset-analytics/plaza-asset-links.csv",
         "config/research/netc-plaza-identities.json",
+        "config/analysis-currency.json",
     ]
     source_hashes = {p: hashlib.sha256((root/p).read_bytes()).hexdigest() for p in inputs}
     summary = {
@@ -201,12 +264,17 @@ def build(root):
         "missing_source_collection_total_rows": missing_cells,
         "source_total_class_sum_disagreement_rows": source_disagreements,
         "source_units": sorted(set(row["amount_unit"] for row in source_finance)),
-        "source_units_proven": False,
+        "source_units_proven": False,  # The source PDF headings do not state INR
+        "analysis_currency": config["analysis_currency"],
+        "analysis_currency_basis": config["confirmation"]["basis"],
+        "analysis_currency_confirmed_on": config["confirmation"]["confirmed_on"],
+        "analysis_currency_source_to_inr_multiplier": config["one_source_amount_unit_equals_inr"],
+        "analysis_inr_per_crore": config["inr_per_crore"],
         "ownership_observation_gaps_latest_month": gaps,
         "review_priority_counts": dict(sorted(Counter(r["priority"] for r in triage).items())),
         "source_sha256": source_hashes,
         "warnings": [
-            "The VC-wise IHMCL source amount scale remains unspecified by the original PDF headings. An external NETC aggregator may describe rupees, but this is not independently verified by a matching official unit declaration for every month.",
+            "Original IHMCL VC-wise PDF headings do not explicitly label the amount currency. INR (1 source unit = 1 rupee) is the analysis assumption explicitly confirmed by the project owner on 2026-11-29; this is not independent printed-PDF currency verification.",
             "Financial-year IHMCL all-mode ETC aggregates do not establish monthly VC-wise subtotal completeness or a legal InvIT revenue figure.",
             "NETC codes and NHAI IDs are separate namespaces; a shared or inconsistent code cannot prove one-to-one physical identity.",
             "Three N.A.M. Expressway plazas have verified STATE NETC identities, not missing NHAI IDs. Monthly VC-wise coverage and individual source links remain to be established.",
@@ -215,34 +283,44 @@ def build(root):
     }
     (out/"data-quality-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
-    # The static dashboard is a derived presentation of coverage-qualified
-    # figures only. No rupee or crore conversion is performed.
+    # The static dashboard presents coverage-qualified figures in INR crores,
+    # retaining raw amount values and the project-owner confirmation provenance.
     def slim(rows, fields):
         return [{k: r.get(k) or "" for k in fields} for r in rows]
     data = {
         "schema_version": 1,
         "research_as_of": summary["research_as_of"],
         "data_range": summary["range"],
-        "unit": "unspecified",
-        "unit_warning": "Amounts are unscaled IHMCL source figures, not verified INR or audited InvIT revenue.",
+        "unit": "INR",
+        "display_currency": "INR crore",
+        "currency_basis": config["confirmation"]["basis"],
+        "inr_per_crore": config["inr_per_crore"],
+        "raw_source_pdf_unit_label": "unspecified",
+        "unit_warning": "INR is confirmed by the project owner for analytical use; source PDF headings do not explicitly state the currency. ETC collections are not audited InvIT revenue.",
         "summary": {k: summary[k] for k in [
             "months", "source_rows", "corroborated_nhai_source_rows", "asset_linked_source_rows",
             "dated_invit_attributed_source_rows", "assets_researched", "invits_researched",
             "unresolved_ihmcl_source_identities", "missing_source_collection_total_rows"]},
-        "portfolio": slim(portfolios, [
+        "portfolio": slim(converted_portfolios, [
             "month", "invit_id", "invit_name", "data_status", "verified_full_month_toll_assets",
             "matched_plazas", "matched_source_rows", "ownership_observation_gap_assets",
             "assets_with_complete_collections", "matched_collection_total",
             "matched_transaction_total", "collection_amount_known_subtotal",
             "transaction_count_known_subtotal", "complete_portfolio_etc_collection_total",
             "complete_portfolio_etc_transaction_total",
+            "collection_amount_known_subtotal_inr", "collection_amount_known_subtotal_crore",
+            "matched_collection_total_inr", "matched_collection_total_crore",
+            "complete_portfolio_etc_collection_total_inr", "complete_portfolio_etc_collection_total_crore",
         ]),
-        "assets": slim(assets, [
+        "assets": slim(converted_assets, [
             "month","asset_id","asset_name","spv_name","project_mode","toll_collection_entitlement",
             "expected_toll_plazas","linked_plazas","observed_plazas","data_status",
             "matched_source_rows","matched_collection_total","matched_transaction_total",
             "collection_amount_known_subtotal","transaction_count_known_subtotal",
             "complete_asset_collection_total","complete_asset_transaction_total",
+            "collection_amount_known_subtotal_inr","collection_amount_known_subtotal_crore",
+            "matched_collection_total_inr","matched_collection_total_crore",
+            "complete_asset_collection_total_inr","complete_asset_collection_total_crore",
         ]),
         "coverage": slim(coverage, [
             "month","source_rows","identity_linked_rows","identity_linked_percent",
@@ -252,7 +330,7 @@ def build(root):
         "netc_research": [{"plaza": p["plaza"],"asset_id":p["asset_id"],"netc_code":p["netc_code"],
                            "status":p["status"]} for p in netc["entries"]],
         "latest_ownership_evidence_gaps": gaps,
-        "caveat": "Trend lines are observed matched ETC subtotals and may change solely because matching or ownership coverage changes. Only explicitly populated complete-total fields are complete portfolio/asset ETC totals. HAM/annuity assets have no InvIT toll-income allocation.",
+        "caveat": "Currency is INR based on the project owner's direct confirmation; PDF headings remain unlabeled. ₹ crore values are divided by 10,000,000. Trend lines are observed matched ETC subtotals and may change solely because matching or ownership coverage changes. Only explicitly populated complete-total fields are complete portfolio/asset ETC totals. HAM/annuity assets have no InvIT toll-income allocation.",
     }
     (dashboard/"data.json").write_text(json.dumps(data,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     print(json.dumps({k: summary[k] for k in [

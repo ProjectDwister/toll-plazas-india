@@ -30,6 +30,11 @@
     "unspecified"
   ],
   "source_units_proven": false,
+  "analysis_currency": "INR",
+  "analysis_currency_basis": "project_owner_explicit_confirmation",
+  "analysis_currency_confirmed_on": "2026-11-29",
+  "analysis_currency_source_to_inr_multiplier": "1",
+  "analysis_inr_per_crore": "10000000",
   "ownership_observation_gaps_latest_month": [
     {
       "invit_id": "national-highways-infra-trust",
@@ -64,17 +69,18 @@
   },
   "source_sha256": {
     "data/traffic/coverage.csv": "7155de8f251ded24e3c0238488d52d86e1f322e154ed8805b3349c848806b355",
-    "data/asset-analytics/coverage.json": "a11d8e13390589e45f352197d6e56b7a45e513f4b7af7ca9050e1ce6f5c9fed4",
+    "data/asset-analytics/coverage.json": "412ffa07190e108696b166ca8d73bb9cf3d2e7ddb754fb1ff4d34b9f4ee2b8a9",
     "data/asset-analytics/coverage.csv": "d667e7856b7dd6c7d9c81999f95dc52248d1ed45ca52eee1461b16c9bf903cd4",
     "data/asset-analytics/invit-month.csv": "9ad46a2f6716f77d393af80632421fa89adce12bfae2f4484f7dd162ed725249",
     "data/asset-analytics/asset-month.csv": "9bf5dad31e82ea105181b2c762b99920eba790b5af78bf16824355a52a0e3202",
     "data/asset-analytics/mapping-review.csv": "8a6644f4cbc31d1d2b3a6efb3e1e87704f55cc21d8c6175574e350c03cca1d93",
     "data/asset-analytics/plaza-crosswalk.csv": "e7742d86575ff726464d68c8a2e47f97a6e37714af09c73b5b52a35c7e0e6d31",
     "data/asset-analytics/plaza-asset-links.csv": "bb0a0a54741527ffea703925c2bf39055a34647d93c252137542a95edc24fa9b",
-    "config/research/netc-plaza-identities.json": "7d6a9431194f258fa3fac92add038b31e73d9ede038a2d3bda0c157a7f869d98"
+    "config/research/netc-plaza-identities.json": "7d6a9431194f258fa3fac92add038b31e73d9ede038a2d3bda0c157a7f869d98",
+    "config/analysis-currency.json": "31b1e35a84098fb666342b382da713f7b141a2f8a5bceaf61b6cc5a05caaca4d"
   },
   "warnings": [
-    "The VC-wise IHMCL source amount scale remains unspecified by the original PDF headings. An external NETC aggregator may describe rupees, but this is not independently verified by a matching official unit declaration for every month.",
+    "Original IHMCL VC-wise PDF headings do not explicitly label the amount currency. INR (1 source unit = 1 rupee) is the analysis assumption explicitly confirmed by the project owner on 2026-11-29; this is not independent printed-PDF currency verification.",
     "Financial-year IHMCL all-mode ETC aggregates do not establish monthly VC-wise subtotal completeness or a legal InvIT revenue figure.",
     "NETC codes and NHAI IDs are separate namespaces; a shared or inconsistent code cannot prove one-to-one physical identity.",
     "Three N.A.M. Expressway plazas have verified STATE NETC identities, not missing NHAI IDs. Monthly VC-wise coverage and individual source links remain to be established.",

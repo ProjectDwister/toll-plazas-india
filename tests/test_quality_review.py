@@ -44,6 +44,44 @@ class ReviewQualityTest(unittest.TestCase):
         self.assertEqual(plaza["KKBP"]["netc_plaza_code"], "24002")
         self.assertEqual(plaza["Khumari"]["nhai_ids"], ["160"])
 
+    def test_owner_confirmed_inr_and_crore_scale(self):
+        from decimal import Decimal
+        config = json.loads((ROOT / "config/analysis-currency.json").read_text())
+        self.assertEqual(config["analysis_currency"], "INR")
+        self.assertEqual(config["confirmation"]["basis"], "project_owner_explicit_confirmation")
+        self.assertFalse(config["raw_report_heading_explicit_currency"])
+        self.assertEqual(Decimal(config["inr_per_crore"]), Decimal("10000000"))
+        self.assertEqual(MODULE.currency_value("10000000", Decimal("0.0000001")), "1.0000000")
+        self.assertEqual(MODULE.currency_value("21052610", Decimal("0.0000001")), "2.1052610")
+        self.assertEqual(MODULE.currency_value(None, Decimal("1")), "")
+        self.assertEqual(MODULE.currency_value("0", Decimal("1")), "0")
+
+    def test_unknown_amounts_and_unmatched_rows_remain_null(self):
+        from decimal import Decimal
+        config = json.loads((ROOT / "config/analysis-currency.json").read_text())
+        missing = {"month": "2026-10", "amount_unit": "unspecified",
+                   "matched_source_rows": "0",
+                   "collection_amount_known_subtotal": "0",
+                   "matched_collection_total": "",
+                   "complete_portfolio_etc_collection_total": ""}
+        converted = MODULE.analytical_rows(
+            [missing], "complete_portfolio_etc_collection_total", Decimal("1"),
+            Decimal("10000000"), config)[0]
+        self.assertEqual(converted["collection_amount_known_subtotal_inr"], "")
+        self.assertEqual(converted["collection_amount_known_subtotal_crore"], "")
+        self.assertEqual(converted["matched_collection_total_crore"], "")
+        present = dict(missing, matched_source_rows="1",
+                       collection_amount_known_subtotal="12000000")
+        converted = MODULE.analytical_rows(
+            [present], "complete_portfolio_etc_collection_total", Decimal("1"),
+            Decimal("10000000"), config)[0]
+        self.assertEqual(converted["collection_amount_known_subtotal_crore"], "1.2000000")
+        self.assertEqual(converted["matched_collection_total_crore"], "")
+        with self.assertRaises(ValueError):
+            MODULE.analytical_rows(
+                [dict(missing, amount_unit="thousands")], "complete_portfolio_etc_collection_total",
+                Decimal("1"), Decimal("10000000"), config)
+
     def test_source_value_cannot_be_normalized_by_presentation(self):
         self.assertEqual(MODULE.number_string(None), "")
         self.assertEqual(MODULE.number_string("100.5"), "100.5")

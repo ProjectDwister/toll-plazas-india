@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "scope": "IHMCL VC Wise Monthly ETC FASTag reports, for the months imported into this repository",
+  "raw_source_amount_unit": "unspecified",
+  "raw_report_heading_explicit_currency": false,
+  "analysis_currency": "INR",
+  "one_source_amount_unit_equals_inr": "1",
+  "inr_per_crore": "10000000",
+  "confirmation": {
+    "basis": "project_owner_explicit_confirmation",
+    "confirmed_on": "2026-11-29",
+    "statement": "The source amount is in Rupees only. Let's work with that.",
+    "documentation": "Direct confirmation by the repository owner in the project discussion; not a currency declaration printed in every source PDF."
+  },
+  "scope_rule": "Applies to the imported vehicle-class reports, including future imports of the same report series if the source format does not contradict the assumption. Unexpected source units must fail the analytic build for review.",
+  "immutability": "Original source PDFs, CSV/JSON amounts and their source metadata are never changed by this analytical currency choice.",
+  "missing_values": "Keep missing amounts null/blank. Known subtotals and certified complete totals remain separate.",
+  "crore_display": "Derived ₹ crore is calculated from INR using Decimal arithmetic; raw source figures retain their original scale."
+}

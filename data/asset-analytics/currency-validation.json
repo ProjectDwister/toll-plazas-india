@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "validated_at": "2026-11-29T06:47:24.442790+00:00",
+  "analysis_currency": "INR",
+  "currency_basis": "project_owner_explicit_confirmation",
+  "source_pdf_heading_currency": "unspecified",
+  "raw_to_inr_multiplier": "1",
+  "inr_per_crore": "10000000",
+  "months": 58,
+  "missing_source_amount_rows": 172,
+  "source_amount_discrepancy_rows": 86,
+  "invit_months": 406,
+  "asset_months": 6902,
+  "checks": "Decimal-perfect INR and crore conversion; no source-value changes; missing amounts remain missing; dashboard, companion tables and source month checksums reconcile"
+}

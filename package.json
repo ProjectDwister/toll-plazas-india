@@ -11,7 +11,8 @@
     "validate:traffic": "python scripts/validate-traffic.py --root data/traffic",
     "data:assets": "python scripts/compile-asset-registry.py && python scripts/build-asset-analytics.py",
     "validate:assets": "python scripts/validate-asset-analytics.py --report data/asset-analytics/validation.json",
-    "data:quality": "python scripts/build-quality-dashboard.py"
+    "data:quality": "python scripts/build-quality-dashboard.py",
+    "validate:currency": "python scripts/validate-analysis-currency.py"
   },
   "author": "",
   "license": "ISC",
