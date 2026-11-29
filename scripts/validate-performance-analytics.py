@@ -45,6 +45,8 @@ def check_panel(row, now, before, mode):
     shared = set(now) & set(before)
     if mode == "trust":
         shared = {p for p in shared if now[p]["asset"] == before[p]["asset"]}
+    elif mode == "asset":
+        shared = {p for p in shared if now[p]["trust"] == before[p]["trust"]}
     good = {p for p in shared if all(now[p][field] is not None and before[p][field] is not None for field in ("a","t"))}
     assert_ok(row["currentPlazas"] == len(now) and row["previousPlazas"] == len(before),f"wrong denominator {key}")
     assert_ok(row["sharedPhysicalPlazas"] == len(shared),f"wrong source intersection {key}")
@@ -139,6 +141,7 @@ def audit(root):
             "a":dec(row["total_collection_amount_reported"]),
             "t":int(row["total_etc_transaction_count"]) if row["total_etc_transaction_count"] else None,
             "asset":asset,
+            "trust":owner,
         }
         for pool,key in ((pool_trust,owner),(pool_asset,asset)):
             existing=pool[key][month]
