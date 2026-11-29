@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "passed",
-  "checked_at": "2026-11-29T06:47:23.500902+00:00",
+  "checked_at": "2026-11-29T06:54:52.771909+00:00",
   "independent_algorithm": "No builder/resolver imports; source JSON values, official-ID corroboration, every calendar day of ownership/rights, Decimal arithmetic and independent allocation coverage.",
   "root": "/home/runner/work/toll-plazas-india/toll-plazas-india",
   "output": "/home/runner/work/toll-plazas-india/toll-plazas-india/data/asset-analytics",
