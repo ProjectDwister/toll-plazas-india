@@ -34,3 +34,13 @@ Exact source names must be corroborated by PIU and RO. Reviewed aliases retain e
 End dates in ownership-periods.csv are exclusive. Current ownership is never projected backward before its supported start. Trust name changes use one stable InvIT ID.
 
 See [methodology and limitations](../../docs/asset-mapping.md) for research scope and maintenance.
+
+## Supplemental review and interactive dashboard
+
+- [Prioritized identity review](priority-review.csv) flags unresolved source identities and portfolio-plaza evidence, with NETC codes in their own namespace.
+- [Source financial QA](source-financial-quality.csv) makes incomplete monthly collection totals and source class-sum disagreements explicit.
+- [Data-quality summary](data-quality-summary.json) records check totals, provenance checksums and dated ownership-evidence gaps.
+- [Research NETC master](../../config/research/netc-plaza-identities.json) documents the six previously blocked plazas. Confirmed NETC state-plaza codes are **not** NHAI IDs; IHMCL monthly observations are not asserted for unverified state plazas.
+- [Local static dashboard](../../dashboard/index.html) displays source-qualified monthly InvIT and road-asset trends. Serve the repository root using `python -m http.server 8000` and visit `http://localhost:8000/dashboard/`. It is not a publicly deployed application.
+
+The supplemental quality build runs after the independently validated mapping engine. It does not alter original ETC report values or ownership periods. Unknown source amount units remain explicitly unspecified; income figures are ETC observations, not audited InvIT revenues.

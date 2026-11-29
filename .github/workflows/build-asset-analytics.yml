@@ -3,7 +3,7 @@ name: Build verified asset and InvIT analytics
 on:
   workflow_dispatch:
   push:
-    branches: ['work/asset-invit-mapping']
+    branches: ['work/asset-invit-mapping', 'work/quality-identity-dashboard-20261129']
     paths:
       - 'config/**'
       - 'scripts/**'
@@ -50,6 +50,8 @@ jobs:
           python scripts/build-asset-analytics.py
       - name: Independently verify every attributed source row and summary
         run: python scripts/validate-asset-analytics.py --report data/asset-analytics/validation.json
+      - name: Prepare financial QA, NETC review and static dashboard
+        run: python scripts/build-quality-dashboard.py
       - name: Verify that original traffic files are unchanged
         run: |
           python scripts/validate-traffic.py --root data/traffic --baseline "$RUNNER_TEMP/traffic-baseline.json"
@@ -57,7 +59,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add config/asset-registry.json data/asset-analytics/
+          git add config/asset-registry.json data/asset-analytics/ dashboard/data.json
           if ! git diff --cached --quiet; then
             git commit -m 'Publish verified asset and dated InvIT collection analytics'
             git push

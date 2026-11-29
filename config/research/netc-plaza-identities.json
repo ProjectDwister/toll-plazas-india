@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "source_date": "2024-12",
+  "reviewed_on": "2026-11-29",
+  "scope": "Six portfolio plazas previously lacking accepted NHAI mapping; NETC identifiers are a separate namespace and must not be substituted for NHAI identifiers.",
+  "netc_master_url": "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf",
+  "source_limit": "NPCI December 2024 master validates historical codes and highway type, not 2026 operation, current owner, IHMCL report-row membership, or a one-to-one NHAI ID.",
+  "code_collision_note": "NETC 24002 is named Kamptee Kanhan Bypass Check in the NPCI master while current NHAI:160 uses code 24002 and a Khumari label. This is NOT evidence of two physical plazas or a safe identity merge.",
+  "entries": [
+    {
+      "plaza": "Madgulapally",
+      "asset_id": "cube-namepl",
+      "netc_code": "550023",
+      "netc_category": "STATE",
+      "netc_name": "Madugulapally Toll Plaza",
+      "status": "netc_verified_state_highway",
+      "next_action": "Find matching NETC-code-bearing historical transaction report or verified IHMCL plaza identity; NHAI ID is not applicable to this state-highway plaza.",
+      "source_rows_expected_in_vc_report": "not_established",
+      "evidence": [
+        "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf",
+        "https://www.cubehighwaystrust.com/portfolio/NAM-Expressway-Limited"
+      ]
+    },
+    {
+      "plaza": "Tummala Cheruvu",
+      "asset_id": "cube-namepl",
+      "netc_code": "552001",
+      "netc_category": "STATE",
+      "netc_name": "Thummalacheruvu Toll Plaza",
+      "status": "netc_verified_state_highway",
+      "next_action": "Locate a primary NETC-code-bearing monthly source; do not invent NHAI ID or assume IHMCL VC-wise inclusion.",
+      "source_rows_expected_in_vc_report": "not_established",
+      "evidence": [
+        "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf",
+        "https://www.cubehighwaystrust.com/portfolio/NAM-Expressway-Limited"
+      ]
+    },
+    {
+      "plaza": "Elchuru",
+      "asset_id": "cube-namepl",
+      "netc_code": "552002",
+      "netc_category": "STATE",
+      "netc_name": "Elchuru Toll Plaza",
+      "status": "netc_verified_state_highway",
+      "next_action": "Locate primary monthly NETC data; state-highway identity is established without NHAI ID.",
+      "source_rows_expected_in_vc_report": "not_established",
+      "evidence": [
+        "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf",
+        "https://www.cubehighwaystrust.com/portfolio/NAM-Expressway-Limited"
+      ]
+    },
+    {
+      "plaza": "Madapam",
+      "asset_id": "nhit-narasannapeta-ranasthalam",
+      "netc_code": "352030",
+      "netc_category": "NATIONAL",
+      "netc_name": "Madapam Toll Plaza",
+      "status": "netc_verified_nhai_duplicate_id_unresolved",
+      "nhai_candidates": [
+        "196",
+        "627"
+      ],
+      "source_identity": "Madapam Toll Plaza|Vishakhapatnam|Vijayawada",
+      "next_action": "Obtain a specific official NHAI ID correction or equivalent-ID notice for the two contradictory register entries; do not choose an ID or sum duplicate physical plaza rows.",
+      "evidence": [
+        "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf",
+        "https://nhit.co.in/procurment/2025-2026/RFP%20PPEs%20and%20CPEs%20-%20NSPPL%2012.08.2025.pdf"
+      ]
+    },
+    {
+      "plaza": "KKBP",
+      "asset_id": "oriental-onbcpl",
+      "netc_code": "24002",
+      "netc_category": "NATIONAL",
+      "netc_name": "Kamptee Kanhan Bypass Check Toll Plaza",
+      "status": "netc_verified_current_nhai_code_collision",
+      "conflicting_current_nhai_id": "160",
+      "source_identity": "Kamptee Kanhan Bypass Check Toll Plaza|Nagpur|Nagpur",
+      "next_action": "Clarify whether NHAI:160 (labelled Khumari with code 24002) represents this checkpoint, a relocated plaza, or a mismapped code; require source-backed dates before any identity merge or attribution.",
+      "evidence": [
+        "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf",
+        "https://orientalinfratrust.com/contact-us/",
+        "https://orientalinfratrust.org/wp-content/uploads/2022/02/Valuation_Report_Dec_2021.pdf"
+      ]
+    },
+    {
+      "plaza": "NBP",
+      "asset_id": "oriental-onbcpl",
+      "netc_code": "24003",
+      "netc_category": "NATIONAL",
+      "netc_name": "Nagpur Bypass Check Toll Plaza",
+      "status": "nhai_linked",
+      "verified_nhai_id": "1119",
+      "source_identity": "NAGPUR BYPASS CHECK TOLL PLAZA|Nagpur|Nagpur",
+      "next_action": "No identity action; validate source coverage and historical toll rights separately.",
+      "evidence": [
+        "https://www.npci.org.in/PDF/netc/Plaza-Master-December-2024.pdf",
+        "https://orientalinfratrust.com/contact-us/",
+        "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails"
+      ]
+    }
+  ]
+}

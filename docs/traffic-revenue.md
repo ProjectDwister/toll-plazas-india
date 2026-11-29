@@ -287,3 +287,7 @@ python scripts/validate-traffic.py --root data/traffic
 
 For an isolated output without an index, supply an explicit interval, for
 example `--start 2026-10 --end 2026-10`.
+
+## Financial quality follow-up, November 29, 2026
+
+The additional [source financial QA index](../data/asset-analytics/source-financial-quality.csv) tracks, for every imported month, the number of missing collection totals, known subtotal, total-versus-vehicle-class disagreements, original report URL and its stated amount unit. The [quality summary](../data/asset-analytics/data-quality-summary.json) aggregates exceptions and input checksums. Neither process edits original PDFs or historical CSV/JSON amounts; missing values remain unknown rather than zero. All analytics continue to use original, **unscaled** IHMCL amount fields with `amount_unit: unspecified`, despite the plausible rupee interpretation. A monthly VC-wise PDF explicitly declaring the units or direct official confirmation is needed before promoting an assumption to a verified unit.
