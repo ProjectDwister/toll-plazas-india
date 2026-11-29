@@ -2,8 +2,12 @@ name: Monthly Toll Plaza Data Fetch
 
 on:
   schedule:
-    # 1st day of each month, nominally 06:00 IST.
+    # Normal monthly import: 1st day, nominally 06:00 IST (Actions cron is UTC).
     - cron: '30 0 1 * *'
+    # Retry every 3-5 days for delayed IHMCL publications; 07:15 IST.
+    # GitHub schedules can be delayed under load, so dashboard freshness is
+    # independently evaluated at the browser's current IST date.
+    - cron: '45 1 5,10,15,20,25,28 * *'
   workflow_dispatch:
 
 permissions:
@@ -78,6 +82,12 @@ jobs:
           python scripts/validate-performance-analytics.py
           python scripts/build-monitor-analytics.py
           python scripts/validate-monitor-analytics.py
+      - name: Build and validate the published report-freshness heartbeat
+        env:
+          IMPORT_OUTCOME: ${{ steps.traffic.outcome }}
+        run: |
+          python scripts/build-freshness.py --import-outcome "$IMPORT_OUTCOME"
+          python scripts/validate-freshness.py
       - name: Commit validated data and asset analytics
         run: |
           git config user.name 'github-actions[bot]'
@@ -103,3 +113,35 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/deploy-pages.yml
+
+  notify-source-health:
+    name: Issue / email alerts for new months, overdue reports and failed imports
+    needs: fetch-toll-data
+    if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Check out latest validated outputs (even if source import failed)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Publish deduplicated GitHub notifications and optional SMTP email
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          FETCH_STATUS: ${{ needs.fetch-toll-data.result }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_EMAIL_FROM: ${{ secrets.ALERT_EMAIL_FROM }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: python scripts/notify-monitor.py --workflow-result "$FETCH_STATUS"

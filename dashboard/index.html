@@ -15,6 +15,7 @@
 <script src="./vehicles.js" defer></script>
 <script src="./geography.js" defer></script>
 <script src="./performance.js" defer></script>
+<script src="./health.js" defer></script>
 <script src="./app.js" defer></script>
 </head>
 <body>
@@ -48,6 +49,7 @@
       <div class="topbar-left"><span class="eyebrow">ROAD INFRASTRUCTURE / INDIA</span><span class="top-separator">/</span><span id="breadcrumb" class="crumb">Overview</span></div>
       <div class="topbar-right"><span id="coverageRange" class="top-coverage">Loading data…</span><span class="data-pill"><span class="live-dot"></span> OFFICIAL SOURCES</span></div>
     </header>
+    <section id="freshnessBanner" class="freshness-banner pending" role="status" aria-live="polite" hidden></section>
     <main id="main" tabindex="-1" aria-live="polite" aria-busy="true">
       <div class="loading-screen"><div class="loading-ring" aria-hidden="true"></div><h1>India Toll Intelligence</h1><p>Preparing the source-verified dashboards…</p></div>
     </main>

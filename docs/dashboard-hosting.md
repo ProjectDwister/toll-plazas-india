@@ -1,6 +1,6 @@
 # India Toll Intelligence — hosted dashboard suite
 
-This repository contains a static, interactive, **source-qualified** dashboard at [dashboard/](../dashboard/). The publishing workflow packages only its curated HTML, CSS, JavaScript and nine JSON bundles.
+This repository contains a static, interactive, **source-qualified** dashboard at [dashboard/](../dashboard/). The publishing workflow packages only its curated HTML, CSS, JavaScript and ten JSON bundles.
 
 ## Pages site
 
@@ -67,6 +67,10 @@ The site generator writes these **curated** files to \`dashboard/data/\`:
 - \`quality.json\`: exceptions, ownership gaps and review queue (loads only when visiting Data quality)
 
 \`dashboard/data.json\` is retained for backwards compatibility but is **not included** in the Pages artifact. That older file is not an additional exported source of truth.
+
+## Freshness and automatic notifications
+
+The site now publishes an independently validated **`freshness.json`** bundle and a persistent browser-side freshness banner. It tracks the source check date, expected previous IHMCL reporting month and any import delay. Monthly import on the 1st is supplemented by retries on the **5th, 10th, 15th, 20th, 25th and 28th**. A separate post-run monitor creates one issue per newly imported report with significant ±10% collection movements, plus persistent overdue/failure issues that automatically close when recovered. Optional direct SMTP email requires repository secrets; otherwise enable **GitHub issue notifications by email** in account settings. See [automated-monitoring.md](automated-monitoring.md).
 
 ## Automatic refresh
 

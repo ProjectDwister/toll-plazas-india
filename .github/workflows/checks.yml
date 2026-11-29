@@ -29,6 +29,7 @@ jobs:
       - name: Validate hosted dashboard JavaScript syntax
         run: |
           node --check dashboard/app.js
+          node --check dashboard/health.js
           node --check dashboard/performance.js
           node --check dashboard/alerts.js
           node --check dashboard/benchmark.js

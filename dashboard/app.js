@@ -407,6 +407,9 @@ async function navigate(){
   ROOT.setAttribute("aria-busy","true");
   ROOT.innerHTML='<div class="loading-screen"><div class="loading-ring" aria-hidden="true"></div><p>Loading '+escapeHTML(TITLES[route].toLowerCase())+'…</p></div>';
   try{
+    // Source freshness is independent of the selected analytics route.
+    // A network/validation failure must not break older, verified dashboards.
+    const heartbeat=get("freshness").catch(()=>null);
     const needed=route==="overview"?["overview","invits"]:
       route==="alerts"?["alerts"]:
       route==="benchmark"?["overview","invits","performance"]:
@@ -422,6 +425,9 @@ async function navigate(){
     const meta=content.overview?.manifest||(await get("overview")).manifest;
     if(token!==VIEW_TOKEN)return;
     document.getElementById("coverageRange").textContent=meta.start+" → "+meta.end;
+    // The browser independently recomputes freshness against today's IST calendar,
+    // even when a broken scheduler stopped publishing new heartbeat JSON.
+    if(token===VIEW_TOKEN)renderFreshness(await heartbeat);
     if(route==="overview")renderOverview(content.overview,content.invits);
     if(route==="alerts")renderAlerts(content.alerts);
     if(route==="benchmark")renderBenchmark(content.invits,content.performance,content.overview);
