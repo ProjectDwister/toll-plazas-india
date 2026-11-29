@@ -72,6 +72,34 @@ This declaration and its evidence URL are recorded; the importer does not
 claim to verify that evidence automatically. No conversion or scale factor is
 applied. Existing output requires `--overwrite` to change this declaration.
 
+### Unit review: 29 November 2026
+
+**Working interpretation: the raw amounts are Indian rupees (INR). This is
+corroborated by IHMCL's historical reporting convention, but the October 2026
+vehicle-class PDF does not explicitly confirm its scale.**
+
+[IHMCL's Corrigendum 10, dated 11 November 2020](https://ihmcl.co.in/wp-content/uploads/2020/11/Corrigendum10.pdf),
+page 3, describes monthly ETC value/amount for each fee plaza as "in Rs." and
+refers to CCH/NPCI reports. Page 4 gives unscaled monthly ETC amounts for its
+operating zones. This is primary evidence for the historical convention, not
+a unit declaration for the October 2026 report.
+
+As a numerical check, the
+[October 2026 vehicle-class report](https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf),
+page 1, records 372,452 car/jeep transactions and a raw collection amount of
+21,052,610 for Charoti Toll Plaza. Interpreting that amount as INR gives
+Rs. 56.52 per reported transaction and Rs. 2.105261 crore for the month.
+The average is a plausibility check, not an advertised toll tariff or
+independent proof of the unit.
+
+The imported files therefore retain `amount_unit: "unspecified"` and the
+original amounts. Any calculation using the working INR interpretation must
+be identified as provisional; conversion to crore is
+`raw_amount / 10,000,000`. This review does not label the October dataset, or
+future reports, as having a verified monetary unit.
+
+### Scope of the reported metrics
+
 - Counts are monthly ETC/FASTag transactions, not distinct vehicles, PCU,
   average daily traffic or all traffic crossing the road.
 - The amounts cover reported ETC collections, not every payment mode or total
