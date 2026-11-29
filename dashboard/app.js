@@ -396,6 +396,10 @@ async function navigate(){
     const alertMonth=params.get("month");
     if(/^\d{4}-\d{2}$/.test(alertMonth||""))STATE.alertMonth=alertMonth;
   }
+  if(route==="quality"&&params.has("search")){
+    const term=params.get("search");
+    if(term&&term.length<150)STATE.reviewSearch=term;
+  }
   const token=++VIEW_TOKEN;
   document.querySelectorAll("[data-route]").forEach(el=>{const active=el.dataset.route===route;el.classList.toggle("is-active",active);if(active)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current")});
   document.getElementById("breadcrumb").textContent=TITLES[route];
