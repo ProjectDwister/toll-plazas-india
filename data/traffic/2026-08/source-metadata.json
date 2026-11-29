@@ -1,0 +1,254 @@
+{
+  "schema_version": 2,
+  "month": "2026-08",
+  "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/09/Aug-2026.pdf",
+  "source_index_url": "https://ihmcl.co.in/etc-transaction-reports/",
+  "source_pdf_sha256": "910de5b771e5d23b7d692f8889a39fccb40963040be27aa184bb9be3b6d7a51e",
+  "source_downloaded_at": "2026-11-29T04:55:40.436715+00:00",
+  "imported_at": "2026-11-29T04:55:41.528419+00:00",
+  "page_count": 10,
+  "plaza_rows": 1247,
+  "vehicle_classes": [
+    "CAR_JEEP",
+    "LCV",
+    "BUS_TRUCK",
+    "3_AXLE",
+    "4-6_AXLE",
+    "OSV"
+  ],
+  "amount_unit": "unspecified",
+  "unit_status": "not_labelled_in_report",
+  "unit_source_url": null,
+  "layout": "vc_class_totals",
+  "total_basis": "source_reported",
+  "total_etc_transaction_count": 337147012,
+  "total_collection_amount_reported": null,
+  "total_etc_transaction_count_known_subtotal": 337147012,
+  "total_collection_amount_reported_known_subtotal": "56671263540",
+  "missing_total_etc_transaction_count_rows": 0,
+  "missing_total_collection_amount_reported_rows": 7,
+  "validation": {
+    "all_ruled_rows_accounted_for": true,
+    "all_table_words_accounted_for": true,
+    "independent_numeric_baselines_checked": true,
+    "pages": [
+      {
+        "source_page": 1,
+        "ruled_rows": 132,
+        "column_count": 17,
+        "table_word_count": 2502,
+        "assigned_word_count": 2502,
+        "outside_word_count": 0,
+        "grid_bbox": [
+          78.9,
+          54.54,
+          525.06,
+          720.3
+        ],
+        "independent_numeric_rows": 130,
+        "independent_numeric_cells_compared": 1820,
+        "data_rows": 130,
+        "title_rows": 1,
+        "header_rows": 1
+      },
+      {
+        "source_page": 2,
+        "ruled_rows": 132,
+        "column_count": 17,
+        "table_word_count": 2482,
+        "assigned_word_count": 2482,
+        "outside_word_count": 0,
+        "grid_bbox": [
+          78.9,
+          54.54,
+          525.06,
+          719.82
+        ],
+        "independent_numeric_rows": 132,
+        "independent_numeric_cells_compared": 1848,
+        "data_rows": 132,
+        "title_rows": 0,
+        "header_rows": 0
+      },
+      {
+        "source_page": 3,
+        "ruled_rows": 132,
+        "column_count": 17,
+        "table_word_count": 2475,
+        "assigned_word_count": 2475,
+        "outside_word_count": 0,
+        "grid_bbox": [
+          78.9,
+          54.54,
+          525.06,
+          719.82
+        ],
+        "independent_numeric_rows": 132,
+        "independent_numeric_cells_compared": 1848,
+        "data_rows": 132,
+        "title_rows": 0,
+        "header_rows": 0
+      },
+      {
+        "source_page": 4,
+        "ruled_rows": 132,
+        "column_count": 17,
+        "table_word_count": 2488,
+        "assigned_word_count": 2488,
+        "outside_word_count": 0,
+        "grid_bbox": [
+          78.9,
+          54.54,
+          525.06,
+          719.82
+        ],
+        "independent_numeric_rows": 132,
+        "independent_numeric_cells_compared": 1848,
+        "data_rows": 132,
+        "title_rows": 0,
+        "header_rows": 0
+      },
+      {
+        "source_page": 5,
+        "ruled_rows": 132,
+        "column_count": 17,
+        "table_word_count": 2498,
+        "assigned_word_count": 2498,
+        "outside_word_count": 0,
+        "grid_bbox": [
+          78.9,
+          54.54,
+          525.06,
+          719.82
+        ],
+        "independent_numeric_rows": 132,
+        "independent_numeric_cells_compared": 1848,
+        "data_rows": 132,
+        "title_rows": 0,
+        "header_rows": 0
+      },
+      {
+        "source_page": 6,
+        "ruled_rows": 132,
+        "column_count": 17,
+        "table_word_count": 2466,
+        "assigned_word_count": 2466,
+        "outside_word_count": 0,
+        "grid_bbox": [
+          78.9,
+          54.54,
+          525.06,
+          719.82
+        ],
+        "independent_numeric_rows": 132,
+        "independent_numeric_cells_compared": 1848,
+        "data_rows": 132,
+        "title_rows": 0,
+        "header_rows": 0
+      },
+      {
+        "source_page": 7,
+        "ruled_rows": 132,
+        "column_count": 17,
+        "table_word_count": 2479,
+        "assigned_word_count": 2479,
+        "outside_word_count": 0,
+        "grid_bbox": [
+          78.9,
+          54.54,
+          525.06,
+          719.82
+        ],
+        "independent_numeric_rows": 132,
+        "independent_numeric_cells_compared": 1848,
+        "data_rows": 132,
+        "title_rows": 0,
+        "header_rows": 0
+      },
+      {
+        "source_page": 8,
+        "ruled_rows": 132,
+        "column_count": 17,
+        "table_word_count": 2468,
+        "assigned_word_count": 2468,
+        "outside_word_count": 0,
+        "grid_bbox": [
+          78.9,
+          54.54,
+          525.06,
+          719.82
+        ],
+        "independent_numeric_rows": 132,
+        "independent_numeric_cells_compared": 1848,
+        "data_rows": 132,
+        "title_rows": 0,
+        "header_rows": 0
+      },
+      {
+        "source_page": 9,
+        "ruled_rows": 132,
+        "column_count": 17,
+        "table_word_count": 2469,
+        "assigned_word_count": 2469,
+        "outside_word_count": 0,
+        "grid_bbox": [
+          78.9,
+          54.54,
+          525.06,
+          719.82
+        ],
+        "independent_numeric_rows": 132,
+        "independent_numeric_cells_compared": 1848,
+        "data_rows": 132,
+        "title_rows": 0,
+        "header_rows": 0
+      },
+      {
+        "source_page": 10,
+        "ruled_rows": 61,
+        "column_count": 17,
+        "table_word_count": 1123,
+        "assigned_word_count": 1123,
+        "outside_word_count": 0,
+        "grid_bbox": [
+          78.9,
+          54.54,
+          525.06,
+          361.98
+        ],
+        "independent_numeric_rows": 61,
+        "independent_numeric_cells_compared": 854,
+        "data_rows": 61,
+        "title_rows": 0,
+        "header_rows": 0
+      }
+    ],
+    "total_discrepancies": [],
+    "total_discrepancy_rows": 0,
+    "source_dash_numeric_cell_count": 341,
+    "source_blank_numeric_cell_count": 0,
+    "missing_identity_rows": 10,
+    "duplicate_source_identities": [],
+    "duplicate_rows_preserved": true
+  },
+  "warnings": [
+    "Counts are monthly ETC/FASTag transactions, not unique vehicles, PCU or all road traffic.",
+    "Amounts are raw source ETC collections, not all-mode or audited concessionaire revenue.",
+    "An unspecified monetary unit is not a verified INR declaration; amounts are not rescaled.",
+    "Source dashes and blanks remain null, with their affected fields recorded; they are not assumed zero.",
+    "Published row totals are retained where supplied; class sums are separately reconciled.",
+    "Plaza labels do not establish stable NHAI IDs, road ownership or InvIT membership.",
+    "IHMCL may revise figures after settlement, reconciliation or allocation adjustments."
+  ],
+  "period_evidence": {
+    "expected_month": "2026-08",
+    "filename_month": "2026-08",
+    "title_months": [
+      "2026-08"
+    ],
+    "row_month_checked": false
+  },
+  "extraction_engine": "pymupdf_ruled_grid",
+  "printed_amount_unit": null,
+  "printed_unit_evidence": []
+}

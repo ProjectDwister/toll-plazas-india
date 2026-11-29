@@ -1,0 +1,1129 @@
+{
+  "status": "passed",
+  "allow_missing": false,
+  "start_month": "2022-01",
+  "end_month": "2026-10",
+  "expected_months": 58,
+  "valid_months": 58,
+  "plaza_month_rows": 57440,
+  "additional_validated_months": [],
+  "missing_months": [],
+  "unavailable_source_months": [],
+  "source_errors": [],
+  "errors": [],
+  "inventory": {
+    "status": "complete",
+    "coverage_start": "2022-01",
+    "coverage_end": "2026-10",
+    "expected_month_count": 58,
+    "imported_month_count": 58,
+    "plaza_month_rows": 57440,
+    "missing_months": [],
+    "unavailable_source_months": [],
+    "source_errors": []
+  },
+  "months": [
+    {
+      "month": "2022-01",
+      "plaza_rows": 729,
+      "page_count": 6,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b",
+      "total_etc_transaction_count": 196748168,
+      "total_collection_amount_reported": "31518410716",
+      "missing_class_count_cells": 16,
+      "missing_class_amount_cells": 16,
+      "source_total_disagreement_rows": 1,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "de858d6b09693c2139844c1a6b44400eb4328626b2eaa13c474c2b15dad6101c",
+        "etc-traffic.json": "4f98559073c556774a4cbd9c5e7139d9abb4e41bc9da918c191b799be8a2a73c",
+        "source-metadata.json": "1586df872aa037305927e6ac969e85ff1f22b9114f080de6b262bf595968c0e7",
+        "source.pdf": "e94b8ab322165d6412a926cca9e2aa7474d3a94e8df3f30e21ba19b25c0c087b"
+      }
+    },
+    {
+      "month": "2022-02",
+      "plaza_rows": 736,
+      "page_count": 7,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "9e33c303cbb19743f2b63b679e1c72fa7404a9a4a005c24228ffda8c5ee1db60",
+      "total_etc_transaction_count": 204897319,
+      "total_collection_amount_reported": "31523183919",
+      "missing_class_count_cells": 24,
+      "missing_class_amount_cells": 24,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "71ad50c65e0fb5aae21f0ea5f1690e3bdd4d5c649f19d5c6c44517da273cba68",
+        "etc-traffic.json": "824452fbf00a47e82fd9b521cc6606bb811a18d8946c947ebd0a414aa63658a3",
+        "source-metadata.json": "8ae44e99f8e9c7cdc10521845050f0e2e5a57897fa35d6c3b327ace99dfdf1f0",
+        "source.pdf": "9e33c303cbb19743f2b63b679e1c72fa7404a9a4a005c24228ffda8c5ee1db60"
+      }
+    },
+    {
+      "month": "2022-03",
+      "plaza_rows": 783,
+      "page_count": 7,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "0496b52763b2980c64c030f439bd172a906ca7015221f68ef7f1bfe706aaafc0",
+      "total_etc_transaction_count": 227466307,
+      "total_collection_amount_reported": "35578181739",
+      "missing_class_count_cells": 12,
+      "missing_class_amount_cells": 12,
+      "source_total_disagreement_rows": 1,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "016ca58bfc2c0b64a637e115b406cd27bb58322b0f5f2215cb99f6f99494d1bc",
+        "etc-traffic.json": "78e09dcdfcad3abc47f898ff6dfc633869bb5f3f26681958ddfd0e01fd88e176",
+        "source-metadata.json": "edb59a76556a666e932f9d721a6a3726021de957e1dda2148d0a90cd74938262",
+        "source.pdf": "0496b52763b2980c64c030f439bd172a906ca7015221f68ef7f1bfe706aaafc0"
+      }
+    },
+    {
+      "month": "2022-04",
+      "plaza_rows": 759,
+      "page_count": 7,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "e980025edc950cc6a83ababc170fbf40e3de263431e448b5a102da6459a72a6c",
+      "total_etc_transaction_count": 223295900,
+      "total_collection_amount_reported": "36785198978",
+      "missing_class_count_cells": 21,
+      "missing_class_amount_cells": 21,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "1b6c7f1fd3c0ec0d252df2b96facf0b4a1da5bb04b07b912c6989467aae49772",
+        "etc-traffic.json": "7d23c27d9084eacf7203aa4b7b8ab2237db830c58095c9b852b60968f2dc9a4f",
+        "source-metadata.json": "3327e0b41027f74cd42e0b63194266abda3fb2c541c9f77bbd79f5e6f00c2975",
+        "source.pdf": "e980025edc950cc6a83ababc170fbf40e3de263431e448b5a102da6459a72a6c"
+      }
+    },
+    {
+      "month": "2022-05",
+      "plaza_rows": 772,
+      "page_count": 7,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "679fa889e6a6738c334c4bcdb726c0393aa41b29596dbafc657c14bc14c3e970",
+      "total_etc_transaction_count": 237685918,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 21,
+      "missing_class_amount_cells": 23,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "b54966844e61d9b2a2f47240e64de8a91e18545a023098e2091801698b52292f",
+        "etc-traffic.json": "b7a8fca329a5662f7cf83bea0beb159d9f34131d8a604ff99103316ab8346cc8",
+        "source-metadata.json": "9ff9ae34a4875a7420a6ce9287f219c84f5c7057ecf8e2c8c3e905c8b0473553",
+        "source.pdf": "679fa889e6a6738c334c4bcdb726c0393aa41b29596dbafc657c14bc14c3e970"
+      }
+    },
+    {
+      "month": "2022-06",
+      "plaza_rows": 780,
+      "page_count": 7,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "8e3d1b20ea5ffc0f9e33fbfc9e06c6394c6147c3d3e799cb9a643e549560eb95",
+      "total_etc_transaction_count": 230763056,
+      "total_collection_amount_reported": "37061831829",
+      "missing_class_count_cells": 39,
+      "missing_class_amount_cells": 40,
+      "source_total_disagreement_rows": 1,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "6cd98d9254812f93a98db08365d3923c48a4ec3559271e059ca405592755f6d6",
+        "etc-traffic.json": "e4a220bfd1b040415771c03383d13a0a64bc3fa7af213bc7c7ded8fe049f7f07",
+        "source-metadata.json": "1d7cc74907510b274927da8f709a2f16ae4a5ef3189967e27d0b1384302f2bce",
+        "source.pdf": "8e3d1b20ea5ffc0f9e33fbfc9e06c6394c6147c3d3e799cb9a643e549560eb95"
+      }
+    },
+    {
+      "month": "2022-07",
+      "plaza_rows": 784,
+      "page_count": 7,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "520ddefba6a7d8a976e8a9355f0a94c1aa02e47307ef48390261ae36df22dfc9",
+      "total_etc_transaction_count": 219702772,
+      "total_collection_amount_reported": "35912876135",
+      "missing_class_count_cells": 30,
+      "missing_class_amount_cells": 30,
+      "source_total_disagreement_rows": 1,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "257d0dea1c8d8c8e897cec7cd870bc08259dfb60ebceba15f38ab39a4506a7ce",
+        "etc-traffic.json": "c839829b961f37ae036ec2263c0190c933b40bf4891c71412c3f9cc345f0dd79",
+        "source-metadata.json": "0b8baad384238b31337ec77ec4f500ff9f265645468189f67186162fb8d99f52",
+        "source.pdf": "520ddefba6a7d8a976e8a9355f0a94c1aa02e47307ef48390261ae36df22dfc9"
+      }
+    },
+    {
+      "month": "2022-08",
+      "plaza_rows": 806,
+      "page_count": 7,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "4ab81fa945556672d6da7ac69b76f95e54f4553831a545301725b9a68c943c8d",
+      "total_etc_transaction_count": 224775933,
+      "total_collection_amount_reported": "36562921378",
+      "missing_class_count_cells": 31,
+      "missing_class_amount_cells": 31,
+      "source_total_disagreement_rows": 3,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "f2e8076eac176fca4791abc920787b03ab8e994cd7b00357f17c662eb4e66328",
+        "etc-traffic.json": "3e83c78b7daa8bec04ac63aef90845c8180c7ff33bfd48d9fb865db04d5a68dd",
+        "source-metadata.json": "ee4b1e90844915420a861efe7c65a310e93f58c0dc08287d196183e4e9cee2cf",
+        "source.pdf": "4ab81fa945556672d6da7ac69b76f95e54f4553831a545301725b9a68c943c8d"
+      }
+    },
+    {
+      "month": "2022-09",
+      "plaza_rows": 806,
+      "page_count": 7,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "68d77c271f1d637af8d5d6aa3c326de46dc6cc1a3cf1d01dcae23f51f49343f3",
+      "total_etc_transaction_count": 214215367,
+      "total_collection_amount_reported": "36622928813",
+      "missing_class_count_cells": 33,
+      "missing_class_amount_cells": 33,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "0bf03372cbd1bb293ef06260b2551fae567260b24812bd37c7c6c17e71ab171c",
+        "etc-traffic.json": "d58e81e4e624b53bc8e104314954db16a9bf46cb1a9d917e9d1b96e440c4210a",
+        "source-metadata.json": "58bc815d189b20b49e9de2d7c07bf1b4d09d175321a163ec6644a7ff7d04a575",
+        "source.pdf": "68d77c271f1d637af8d5d6aa3c326de46dc6cc1a3cf1d01dcae23f51f49343f3"
+      }
+    },
+    {
+      "month": "2022-10",
+      "plaza_rows": 815,
+      "page_count": 7,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "c93879fe5bd118a40f114b0f242570a82e1b7607a4e053b975e1fdb5f7d1a3e8",
+      "total_etc_transaction_count": 233359104,
+      "total_collection_amount_reported": "38095456353",
+      "missing_class_count_cells": 30,
+      "missing_class_amount_cells": 30,
+      "source_total_disagreement_rows": 1,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "44ba1d7a186380fdbf8543528fb0bc27831d7791b82796874a3c6f6c1fc271ca",
+        "etc-traffic.json": "c9beb5736df05c09cee30894f7a6a18179d4cecb3175e7e5c2d64063fa9c8df1",
+        "source-metadata.json": "f122095d9f700f255c80b48ab1a9287e1c8ea4851c069d514831361f16f87903",
+        "source.pdf": "c93879fe5bd118a40f114b0f242570a82e1b7607a4e053b975e1fdb5f7d1a3e8"
+      }
+    },
+    {
+      "month": "2022-11",
+      "plaza_rows": 820,
+      "page_count": 7,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "a443a37d59b00ce8f1181bde0bfbc52dd671af06d2669d961ab7d93e5fab0f42",
+      "total_etc_transaction_count": 234736600,
+      "total_collection_amount_reported": "39696946977",
+      "missing_class_count_cells": 23,
+      "missing_class_amount_cells": 23,
+      "source_total_disagreement_rows": 3,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "a1b27dce74f7d469ba64849fea097890fde8b242ab86a744bae70145e5fe7042",
+        "etc-traffic.json": "adfaae5bbcb412bc99f8427a34b21c0717a9877a74bc052ed25a8202dc394b78",
+        "source-metadata.json": "d33817abc7cf7e45cc5c522a6f0ac324a1390633c86d47c3e1346a8641c2f323",
+        "source.pdf": "a443a37d59b00ce8f1181bde0bfbc52dd671af06d2669d961ab7d93e5fab0f42"
+      }
+    },
+    {
+      "month": "2022-12",
+      "plaza_rows": 823,
+      "page_count": 7,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "40e7f28f8d2ee2e183ec4ab6530b2e3f65ef189023545056ad4cf4645e19cce7",
+      "total_etc_transaction_count": 252687667,
+      "total_collection_amount_reported": "41947382236",
+      "missing_class_count_cells": 27,
+      "missing_class_amount_cells": 27,
+      "source_total_disagreement_rows": 1,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "e4d5635391a2eb289909a66f0a3126a253c0ef7db7d520a4efd7ee50b099eb8f",
+        "etc-traffic.json": "81c303e2883740ddd13561e251e7cef65de7131afb5bfe54ddfb15d6c40ca130",
+        "source-metadata.json": "1172d12f304f6c63ec9306e8841571378435c35d59a61013fbe628916ba9d6af",
+        "source.pdf": "40e7f28f8d2ee2e183ec4ab6530b2e3f65ef189023545056ad4cf4645e19cce7"
+      }
+    },
+    {
+      "month": "2023-01",
+      "plaza_rows": 829,
+      "page_count": 7,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "1fd05f4d836148ace8d048e7895a7a6a4444461ffcf8d1380152532b2926c7ff",
+      "total_etc_transaction_count": 245936646,
+      "total_collection_amount_reported": "40774646296",
+      "missing_class_count_cells": 34,
+      "missing_class_amount_cells": 34,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "593fb894a61631ec2a56cf1f06f6b86019130e763ca9e32c79681e2167010b1e",
+        "etc-traffic.json": "fed86e93e787e12e1de795dffa94ad78e53184ba835c83792ac16fb5e809975b",
+        "source-metadata.json": "b581f9923805ccdc521406e429cd615104c320347d4b4c17cb86096e589e521c",
+        "source.pdf": "1fd05f4d836148ace8d048e7895a7a6a4444461ffcf8d1380152532b2926c7ff"
+      }
+    },
+    {
+      "month": "2023-02",
+      "plaza_rows": 845,
+      "page_count": 7,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "c1a17b4440f74aa91bd7946505509b19cbeda3aea57380270ede870720724021",
+      "total_etc_transaction_count": 235791469,
+      "total_collection_amount_reported": "39644307360",
+      "missing_class_count_cells": 24,
+      "missing_class_amount_cells": 24,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "fab546035a7326004bc7a0b42d5babc952fc067e4de0724e8a6f66880524ccdb",
+        "etc-traffic.json": "ff0f94073d289ba42628e45be69e0120fb28b65c57905201f80619b5f84f90da",
+        "source-metadata.json": "30f75a657bc1432df11bbb4ce8812f52b596578b5e43703af7f1bccdf2311e70",
+        "source.pdf": "c1a17b4440f74aa91bd7946505509b19cbeda3aea57380270ede870720724021"
+      }
+    },
+    {
+      "month": "2023-03",
+      "plaza_rows": 853,
+      "page_count": 8,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "385b583a4a99b61aaa6c0296fdc8dff345aecf8ded70757e340524e4361badf9",
+      "total_etc_transaction_count": 249623831,
+      "total_collection_amount_reported": "42858358652",
+      "missing_class_count_cells": 21,
+      "missing_class_amount_cells": 21,
+      "source_total_disagreement_rows": 1,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "608ee4c8ba70141bdf24fabcff2b3dcf644558cbeda0fdf400d06bb8e37eefda",
+        "etc-traffic.json": "cf11772ebc8897b706c467acda7d9efdbc82ef75228eb4b373bd5e683e75667a",
+        "source-metadata.json": "7580ece70bd08b4e056270731244cef8145833d7d563b93a954b8e07d9f403f7",
+        "source.pdf": "385b583a4a99b61aaa6c0296fdc8dff345aecf8ded70757e340524e4361badf9"
+      }
+    },
+    {
+      "month": "2023-04",
+      "plaza_rows": 862,
+      "page_count": 8,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "fae30e4a52a3b934ef55d33f9b32b6ab0f1887cb4e62c2532dc988e986976099",
+      "total_etc_transaction_count": 248225336,
+      "total_collection_amount_reported": "43413580832",
+      "missing_class_count_cells": 27,
+      "missing_class_amount_cells": 27,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "a0f283adbdb35bd5521da9a69fad1e3162fc1220ab06d9ef39c4416771d3b1ed",
+        "etc-traffic.json": "ae6918cde152ed1fb2116ebb783d233a5695ee42abf6c9ad6564ab38289d7a29",
+        "source-metadata.json": "2c6b4cf9ee85239df2e3077168558e38049177bb63ca8bb99b121266757b1860",
+        "source.pdf": "fae30e4a52a3b934ef55d33f9b32b6ab0f1887cb4e62c2532dc988e986976099"
+      }
+    },
+    {
+      "month": "2023-05",
+      "plaza_rows": 865,
+      "page_count": 8,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "207ff3b2dbd64ee463dd5c1f1466ac5ca89f797d5c6fc54ce3964e8205708408",
+      "total_etc_transaction_count": 273042953,
+      "total_collection_amount_reported": "45764468333",
+      "missing_class_count_cells": 29,
+      "missing_class_amount_cells": 29,
+      "source_total_disagreement_rows": 1,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "788166f6e59e3d4d7fd7f083db8f3a657da244e61ae50948529927a81ca88224",
+        "etc-traffic.json": "9a0248cb1caf7f138d39ad7110bda5b49218f07cbc2560d6117bc73892e513a4",
+        "source-metadata.json": "309d070b9073774959e9f32c5a1db125abd4320eb2cb8a1c4a05fe45eac60a51",
+        "source.pdf": "207ff3b2dbd64ee463dd5c1f1466ac5ca89f797d5c6fc54ce3964e8205708408"
+      }
+    },
+    {
+      "month": "2023-06",
+      "plaza_rows": 871,
+      "page_count": 8,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "cf8179b2d8f70b0e9b2233590d44c06b487e4a894ed7df44ae9c8a4a4c3838d8",
+      "total_etc_transaction_count": 257397095,
+      "total_collection_amount_reported": "43768113095",
+      "missing_class_count_cells": 33,
+      "missing_class_amount_cells": 33,
+      "source_total_disagreement_rows": 1,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "ccd3c12b51a8d4c06e819a0b6ae74e15ee31d2eee01b783042c0cee83227a4a8",
+        "etc-traffic.json": "dea2102e8944c43b668f462a0618e83ff70b7037afbe94439e042c56e0fce417",
+        "source-metadata.json": "d3dac6e85a879af0ca37006fabf43ba5d87ff370143571d457281bddd28d5bb9",
+        "source.pdf": "cf8179b2d8f70b0e9b2233590d44c06b487e4a894ed7df44ae9c8a4a4c3838d8"
+      }
+    },
+    {
+      "month": "2023-07",
+      "plaza_rows": 874,
+      "page_count": 8,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "fe7b0870e84fbfe6720775b603b3a8be1f5e05381d1f6eab061762617c30c1e1",
+      "total_etc_transaction_count": 238495358,
+      "total_collection_amount_reported": "41791040572",
+      "missing_class_count_cells": 40,
+      "missing_class_amount_cells": 40,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "b4588eb236088e931f0829165fb8d3af4fad6432cb74bd335be2d79af4244efa",
+        "etc-traffic.json": "35dc87e78c3d08530f3095f1d60492acdcefafe907e95136fe932811d60d8895",
+        "source-metadata.json": "9f54ee4a1112b216965501dadd1fc72a9fd1c52b08b0cabb88ed86a9fde87e18",
+        "source.pdf": "fe7b0870e84fbfe6720775b603b3a8be1f5e05381d1f6eab061762617c30c1e1"
+      }
+    },
+    {
+      "month": "2023-08",
+      "plaza_rows": 991,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "06845899557fb3cd367679bad3948396a4d3df7f0c5bf46d3cb6cb557976c5d6",
+      "total_etc_transaction_count": 247562731,
+      "total_collection_amount_reported": "43149854481",
+      "missing_class_count_cells": 62,
+      "missing_class_amount_cells": 62,
+      "source_total_disagreement_rows": 3,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "2fc5106248f299d7d05258b776a106a67f36c4a6e7ab2832df25007ec63b0a28",
+        "etc-traffic.json": "e16f4350a9b0455c1880f0f9030dc4555ebb4dd89fae4d0e8963fbd1b4f14ca1",
+        "source-metadata.json": "02e7fbadb3263c7a7d67bc5d2e903652b5e857373e6a7e7fc935babf6f090de4",
+        "source.pdf": "06845899557fb3cd367679bad3948396a4d3df7f0c5bf46d3cb6cb557976c5d6"
+      }
+    },
+    {
+      "month": "2023-09",
+      "plaza_rows": 907,
+      "page_count": 8,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "331b3373047647717c03eb1b1b3a26ab2997f8328dfa30ec186dd586a756cc04",
+      "total_etc_transaction_count": 241975337,
+      "total_collection_amount_reported": "42745378999",
+      "missing_class_count_cells": 39,
+      "missing_class_amount_cells": 39,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "0c6574374a86a4c9d4b2d63b0e7da957e0fbd10fb8d74e594b3d2f3333e5c7b4",
+        "etc-traffic.json": "19765afd778ae426f1d08b70efbe24e9b7163a33278f03b8cd7fb1852be1f47f",
+        "source-metadata.json": "440e968b9487ccc1580ec833facadbc8d54e4d6cb5abd36cd7ad9a7fcdac62e9",
+        "source.pdf": "331b3373047647717c03eb1b1b3a26ab2997f8328dfa30ec186dd586a756cc04"
+      }
+    },
+    {
+      "month": "2023-10",
+      "plaza_rows": 911,
+      "page_count": 8,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "d22368d7c313ddb1a06f35d7fa81759019e005146d0cabece18ba47467b00421",
+      "total_etc_transaction_count": 259882141,
+      "total_collection_amount_reported": "46478199367",
+      "missing_class_count_cells": 37,
+      "missing_class_amount_cells": 37,
+      "source_total_disagreement_rows": 1,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "76ca759f94bca749f03740e3c7e69402e67314b022766f8490620cbc09eb2c67",
+        "etc-traffic.json": "4ec2249b681134542ece5652882ba9b9392782f4b4c9a1055ee5facfdd37cb83",
+        "source-metadata.json": "1da8d4b39bf505116937264443924eaa1cb0ad7d56e972e555ebd07e6545954f",
+        "source.pdf": "d22368d7c313ddb1a06f35d7fa81759019e005146d0cabece18ba47467b00421"
+      }
+    },
+    {
+      "month": "2023-11",
+      "plaza_rows": 907,
+      "page_count": 8,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "be5a836c82e25d2472c9e57ec4ef5c112d1042d2b85f84d98ce340131aae26cf",
+      "total_etc_transaction_count": 260768429,
+      "total_collection_amount_reported": "44254865649",
+      "missing_class_count_cells": 34,
+      "missing_class_amount_cells": 34,
+      "source_total_disagreement_rows": 1,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "dcdc1486f816b0055a234ebed9e69593e25f235b9f73afbc505816c04c737fc7",
+        "etc-traffic.json": "d2c16920a8009e26cfd0ca64b8c742f086ad12bae0e51bcc567259aebddc41a5",
+        "source-metadata.json": "8567f89e1229c45ec734228b79100b1b6d2c4b8c3e6faf67e8fbb9af12df1cee",
+        "source.pdf": "be5a836c82e25d2472c9e57ec4ef5c112d1042d2b85f84d98ce340131aae26cf"
+      }
+    },
+    {
+      "month": "2023-12",
+      "plaza_rows": 913,
+      "page_count": 8,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "0fc5b1610df9768c39bba501359ba43b892985995be670c67cf5b3e6f6897c12",
+      "total_etc_transaction_count": 279554471,
+      "total_collection_amount_reported": "48515070664",
+      "missing_class_count_cells": 24,
+      "missing_class_amount_cells": 24,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "6c7e873f9181f9b203bb93b3427cec00800b752366b97b8ec829c933f2612acf",
+        "etc-traffic.json": "b66f53175c8e7fa2897241da34897d343892aef493b6bda0d15f742800bc2421",
+        "source-metadata.json": "181691e0685b826b504945bdd648d969af67e51ef3c283002fdc6aa9829e39de",
+        "source.pdf": "0fc5b1610df9768c39bba501359ba43b892985995be670c67cf5b3e6f6897c12"
+      }
+    },
+    {
+      "month": "2024-01",
+      "plaza_rows": 968,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "7a2ad6aecf1ae48a3c52caede331f7ea84dddb1e1f5baf9ec209867fdcc05946",
+      "total_etc_transaction_count": 267765640,
+      "total_collection_amount_reported": "46265246541",
+      "missing_class_count_cells": 43,
+      "missing_class_amount_cells": 44,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "9b2875564fe4edd193840680b61e49e306dfb9bc4eb2917216bd3b2d804ee488",
+        "etc-traffic.json": "a38ff61f02865badd2cd968e978584d915ce9bb5ffb5a6b85514dc470ae5e619",
+        "source-metadata.json": "a121914840f95282dfb6e740e03c9ee4d8205244561f518100558ec645055edc",
+        "source.pdf": "7a2ad6aecf1ae48a3c52caede331f7ea84dddb1e1f5baf9ec209867fdcc05946"
+      }
+    },
+    {
+      "month": "2024-02",
+      "plaza_rows": 976,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "652a8cf32d2ce6e424aeba7d62f1896cdc8aed9bc8208fa866c6f91a675e3718",
+      "total_etc_transaction_count": 260179875,
+      "total_collection_amount_reported": "46273237805",
+      "missing_class_count_cells": 41,
+      "missing_class_amount_cells": 42,
+      "source_total_disagreement_rows": 1,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "e8f856a4555e6875921c6d62e8df7ce94af93d3f0f97412172df39d6366b0d29",
+        "etc-traffic.json": "538379382991477bb73a52c26ba45afbfc26b7858ee3164d75614aa3d4d06a78",
+        "source-metadata.json": "aaf4f5a6f2d392c01ef346d94655d4ec3722eacb333668096a4470f51202a1e0",
+        "source.pdf": "652a8cf32d2ce6e424aeba7d62f1896cdc8aed9bc8208fa866c6f91a675e3718"
+      }
+    },
+    {
+      "month": "2024-03",
+      "plaza_rows": 950,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "90fd8beb8d9b64d4fb986aed1cb44ac487cc728f2d426158524a7649b1d5991a",
+      "total_etc_transaction_count": 274841857,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 69,
+      "missing_class_amount_cells": 76,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "de75d070790e5034d6cd02275be74f3649cb747454c1f52904b944cd95910c1c",
+        "etc-traffic.json": "dc6121d1180cc8733b2f3acc669e1282ff75d9431c616be7305cf094340db471",
+        "source-metadata.json": "429eb0c2ca8271ca1bd5d89d75e39c6cdfd0d5f0e4efe5d342226a6b45ec414b",
+        "source.pdf": "90fd8beb8d9b64d4fb986aed1cb44ac487cc728f2d426158524a7649b1d5991a"
+      }
+    },
+    {
+      "month": "2024-04",
+      "plaza_rows": 969,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "b426e7cc639dc5abd9e3f83fe8ee19d564b27b3b2a1ba1fd4b9979e77be9e000",
+      "total_etc_transaction_count": 267713535,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 97,
+      "missing_class_amount_cells": 104,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "ac37d25b1097e84372b813e0892c687dd18550b0b5ab345a1707e2c953a01ee8",
+        "etc-traffic.json": "8416a3dd256540408a2db88673bee1f7ca12c13290ef09aa4a24cbc47aa234f6",
+        "source-metadata.json": "d93a066d9208511eed1d11c5eebc5b6eba1fdf83561cf00592ccf97098438cf7",
+        "source.pdf": "b426e7cc639dc5abd9e3f83fe8ee19d564b27b3b2a1ba1fd4b9979e77be9e000"
+      }
+    },
+    {
+      "month": "2024-05",
+      "plaza_rows": 972,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "27c0100d5d4a506ba65d9059e447b621858189440ecd7cf5e185dde065b68887",
+      "total_etc_transaction_count": 280838549,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 103,
+      "missing_class_amount_cells": 111,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "3708be15dd53a65928bbb12fb75730c49f92065bc51d54a1c49d0e54c73010f3",
+        "etc-traffic.json": "1671474d2ecc0d067e45e8791e153028cac5b8fac4347f5eeca4c803bb62109d",
+        "source-metadata.json": "c21f3e6288241488c6d00883fa273c4c2d2c9cdeaa5b9df7e6b6e0fc1ce56040",
+        "source.pdf": "27c0100d5d4a506ba65d9059e447b621858189440ecd7cf5e185dde065b68887"
+      }
+    },
+    {
+      "month": "2024-06",
+      "plaza_rows": 996,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "b2d7e964fda3867a22c53413f6f1d53fb54ccd82af0a5203af6a238a7fce135b",
+      "total_etc_transaction_count": 268993204,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 114,
+      "missing_class_amount_cells": 121,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "1e465ee45a52f2bf8c09cbf09bf10cb53de40285f6afe567f5bff8b4f02b96bd",
+        "etc-traffic.json": "3307ed83771115e9d45b2548aba459688ffbf495f4787cfee0cf848c83df2335",
+        "source-metadata.json": "af03f1c0a2322abdeefe38101a8a5bda01f463119315ae81f82cb3d14045259a",
+        "source.pdf": "b2d7e964fda3867a22c53413f6f1d53fb54ccd82af0a5203af6a238a7fce135b"
+      }
+    },
+    {
+      "month": "2024-07",
+      "plaza_rows": 992,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "ce709cd3ffaed8d4089f372be912f1db9d0295faebcc11cd89736a758d9932ff",
+      "total_etc_transaction_count": 257483681,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 124,
+      "missing_class_amount_cells": 132,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "9d7c2691c9290c730cf909883385345d7b6183fea3423166e6200b53db6271f7",
+        "etc-traffic.json": "fb91f0849dbfd5034c6a6e39cc7697a156ec3fb6be4cb73e0c75ad818c4c4515",
+        "source-metadata.json": "10124cab25f0a0c46c8d135fa5781b810fce5de7c642d093afd64bfa26df6ede",
+        "source.pdf": "ce709cd3ffaed8d4089f372be912f1db9d0295faebcc11cd89736a758d9932ff"
+      }
+    },
+    {
+      "month": "2024-08",
+      "plaza_rows": 1002,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "d4c616f76eb924a504044b1acbba781f96684f24ee9ac02fe6009eb36054a9f6",
+      "total_etc_transaction_count": 261573354,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 124,
+      "missing_class_amount_cells": 132,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "17abc527d48735e94928431874ffdfcbb959247b183114a2419c8f39acd43e67",
+        "etc-traffic.json": "25050ed94405e04593d5b66563551103a154afa45a6c4d282e1e99c281cba3ea",
+        "source-metadata.json": "dc09d3ff8b94bc502d918128acb016029ba2fa782905c2f629e37b8f361056c3",
+        "source.pdf": "d4c616f76eb924a504044b1acbba781f96684f24ee9ac02fe6009eb36054a9f6"
+      }
+    },
+    {
+      "month": "2024-09",
+      "plaza_rows": 1018,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "29f8f2efcc2745c17c48a638b20db61cc0082c96b67b9901426b54e7cc784608",
+      "total_etc_transaction_count": 252651379,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 127,
+      "missing_class_amount_cells": 134,
+      "source_total_disagreement_rows": 1,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "978ae75da0a9d1c273cb2ff55f5088bea817c4cc14fdeade7ebac7a645e983ed",
+        "etc-traffic.json": "bf9da1f7e5247498c3295791ed222a6853adc1789c9f759dc94c81b718bc6879",
+        "source-metadata.json": "aaa0569f192da009513af5f2f344b3a144618d0d63f77364444565a2398dab38",
+        "source.pdf": "29f8f2efcc2745c17c48a638b20db61cc0082c96b67b9901426b54e7cc784608"
+      }
+    },
+    {
+      "month": "2024-10",
+      "plaza_rows": 1016,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "7d53594deced92eee609c0f7d222c4af9bdabbcd48ea0c3ad56f6f9b0abcafe5",
+      "total_etc_transaction_count": 274331761,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 107,
+      "missing_class_amount_cells": 114,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "bc9d7a279d86daae709f09ba52930f32ea9b3dd33d4f7c712b90f7acf601b376",
+        "etc-traffic.json": "4c0e4f201275926b64333d2749eeedc47624402dd991f7ee8b1ff8e0eadb44f7",
+        "source-metadata.json": "83238a431887c9b0a1e88e39cfa57f170123b20c1a983e0efaa7c45b9cfff322",
+        "source.pdf": "7d53594deced92eee609c0f7d222c4af9bdabbcd48ea0c3ad56f6f9b0abcafe5"
+      }
+    },
+    {
+      "month": "2024-11",
+      "plaza_rows": 1029,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "741df0a65d0b2596b0c40f43fe3c6f3fbfef1afcbdfe104eef39ef5afe4a8d9b",
+      "total_etc_transaction_count": 284777121,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 124,
+      "missing_class_amount_cells": 131,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "c7288c003fccff6daf3e007567a167e4709437a65590539120cfb886493997fd",
+        "etc-traffic.json": "adacbdce33b9655f75cf4d038d2ea311dab042011706fa5ed590a9041aa7fb3f",
+        "source-metadata.json": "5235a339e4da840ba1a5a9b99b11ffac889f60ecb1a8f2b9f96d8e7c8859b7dc",
+        "source.pdf": "741df0a65d0b2596b0c40f43fe3c6f3fbfef1afcbdfe104eef39ef5afe4a8d9b"
+      }
+    },
+    {
+      "month": "2024-12",
+      "plaza_rows": 1053,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "aaea46d71a30bb8c7de5f0fcd1e39caf816a553356f37803e67f41b1f938065a",
+      "total_etc_transaction_count": 300368942,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 110,
+      "missing_class_amount_cells": 117,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "a0dd33b9cdb0cb7081bb0891dd7a6d37701711e6c473a000645a2928fb74fc48",
+        "etc-traffic.json": "23fb0fa826e77e52912b089cfb5eb47c7fdf5fa51f4aa88f4d09ef4e6efbf740",
+        "source-metadata.json": "3dc28a2e5232cb42cd1cb1e28a3402877ac91efba2c3202d29efe9af925eef13",
+        "source.pdf": "aaea46d71a30bb8c7de5f0fcd1e39caf816a553356f37803e67f41b1f938065a"
+      }
+    },
+    {
+      "month": "2025-01",
+      "plaza_rows": 1056,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "d76bfd0b1570a473a7c4da24ec254324c5aab05cdc0026b56c640d210d6a9205",
+      "total_etc_transaction_count": 298812946,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 111,
+      "missing_class_amount_cells": 118,
+      "source_total_disagreement_rows": 2,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "47580a5845168d0fdb97cff0e1b2c63dca30f9f92a5327eeab53e630aa583579",
+        "etc-traffic.json": "7c7980a11fd040847073accfeb64dbd1438559feb24c2daf7d4a995cec09b0b9",
+        "source-metadata.json": "50686e0be08912f789c1de6595d2655ce652236c7adca05064cc2112762b4eb4",
+        "source.pdf": "d76bfd0b1570a473a7c4da24ec254324c5aab05cdc0026b56c640d210d6a9205"
+      }
+    },
+    {
+      "month": "2025-02",
+      "plaza_rows": 1061,
+      "page_count": 10,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "c4c00e75fa7844a1e89335aaac9b1705e5de16fce0c7352b8b98fa31951126bf",
+      "total_etc_transaction_count": 302710843,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 125,
+      "missing_class_amount_cells": 139,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "01b5e67ee9a5ebc837168dd240f749f5e5575bcb416a2af09bec19f4db6d3b8d",
+        "etc-traffic.json": "d949cd0f1bffea06ebb2ce19e795c942f4d2c826f3f1aa22113c80aaa96e98d7",
+        "source-metadata.json": "1dfd23c65a55f310daa6cb4d21358f5990a66e4e761114635e55e6e0b48762d1",
+        "source.pdf": "c4c00e75fa7844a1e89335aaac9b1705e5de16fce0c7352b8b98fa31951126bf"
+      }
+    },
+    {
+      "month": "2025-03",
+      "plaza_rows": 1069,
+      "page_count": 10,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "3e52f036ca1661e6ebc115dbd671b6520c50ffd5dde3cc9149004017e4637e01",
+      "total_etc_transaction_count": 298214546,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 85,
+      "missing_class_amount_cells": 92,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "4422b30484d014945475ab2e46f162d404349488856abc8a4bc7f4402ed0c3b6",
+        "etc-traffic.json": "aef2f22f815ff095ff8ca672cf5ea130c75a9e640c70ffbd1beb75087539f9e4",
+        "source-metadata.json": "595696e73351d4a915cc9cf93330fd3ea76dd818900bc065e7ee8524a467d82f",
+        "source.pdf": "3e52f036ca1661e6ebc115dbd671b6520c50ffd5dde3cc9149004017e4637e01"
+      }
+    },
+    {
+      "month": "2025-04",
+      "plaza_rows": 1074,
+      "page_count": 10,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "634ea9a57890b50d2ef7b96f4222dccedbbc821dee1d5519fe1513578446f270",
+      "total_etc_transaction_count": 300223051,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 96,
+      "missing_class_amount_cells": 103,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "03af3d186ba6d37a454124fc1c8538d322114dcb306d2bbe312a9cb15255d312",
+        "etc-traffic.json": "940cb6871e5d3afa4ca8ddc4971b642ccc0a83ff29cad2ef1374a942710987dc",
+        "source-metadata.json": "e68671c65fb3a4cc93fdae8ef6e30cbb98912fc581d5ba8b6090a4342eed944e",
+        "source.pdf": "634ea9a57890b50d2ef7b96f4222dccedbbc821dee1d5519fe1513578446f270"
+      }
+    },
+    {
+      "month": "2025-05",
+      "plaza_rows": 1122,
+      "page_count": 10,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "0c4a6eaff031be61a368d308164b9d655830c8b534ba5a3a15bcab7de3cdb686",
+      "total_etc_transaction_count": 317224825,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 116,
+      "missing_class_amount_cells": 124,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "e4ea28c743a33a3e53f5b4d6ce6fd545f68cc410441d3804726352e6062fe2d4",
+        "etc-traffic.json": "4b688503f2130e9051fbe12745014bbc4bf9390e280928e5de55a351a4e009f4",
+        "source-metadata.json": "934795e3e1736a4b24b0adf91f4bdda6880c9dfd655be8f16b444dd10f84e934",
+        "source.pdf": "0c4a6eaff031be61a368d308164b9d655830c8b534ba5a3a15bcab7de3cdb686"
+      }
+    },
+    {
+      "month": "2025-06",
+      "plaza_rows": 1085,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "371f6e85197619a3e7ea8e2194bafa2bf2678fd0c7b5c57db943517e1e2105f4",
+      "total_etc_transaction_count": 302452718,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 105,
+      "missing_class_amount_cells": 112,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "ca03a519e4560b233b6837f158a4407cc02e164dd93b4f5045e9d56020d104ec",
+        "etc-traffic.json": "72d2fb37ca0ae69eb1cde22be3e4e753231f88e514310c88034e64e923cc83ba",
+        "source-metadata.json": "fe2bb104a1fbed0cc9fca977128ae55ceee68f6d07c3d0aa11a16ff83e4f1994",
+        "source.pdf": "371f6e85197619a3e7ea8e2194bafa2bf2678fd0c7b5c57db943517e1e2105f4"
+      }
+    },
+    {
+      "month": "2025-07",
+      "plaza_rows": 1109,
+      "page_count": 10,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "aa353fbc125b037dc0a112c911d2304c23596d4c2015b39c656469c87695d75a",
+      "total_etc_transaction_count": 286592118,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 109,
+      "missing_class_amount_cells": 120,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "9e5ccce1f59e1983782afa1e5ba290f8703e46817ac7aa46dd68d7285a6a8d63",
+        "etc-traffic.json": "9a5d92f5edde987d1526a0fd825027405c1d89233cf89e164b591e849cc8838a",
+        "source-metadata.json": "be5e43fd59f409aa11bd4fd1377cab7cae0ee60b051e588bd9bdbfc1eb995a1a",
+        "source.pdf": "aa353fbc125b037dc0a112c911d2304c23596d4c2015b39c656469c87695d75a"
+      }
+    },
+    {
+      "month": "2025-08",
+      "plaza_rows": 1171,
+      "page_count": 10,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e",
+      "total_etc_transaction_count": 295081349,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 136,
+      "missing_class_amount_cells": 144,
+      "source_total_disagreement_rows": 3,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "4e28231bf0652ef155fb9677e329613d78949802c53ee2091e2842a74af524cf",
+        "etc-traffic.json": "ff1dc90b635cdfd5ca3486fef7d54274b1ce39d98add139e835d8bf8d120d321",
+        "source-metadata.json": "23468f47c063e7fdefa809931d6b6826362829243823a8756ed9cf55f4780e3f",
+        "source.pdf": "93631a0fc47c4eeb98a9d0c338221544c2ec5898a1855c85b52453c42dd3eb6e"
+      }
+    },
+    {
+      "month": "2025-09",
+      "plaza_rows": 1162,
+      "page_count": 10,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "f41772397a2dc75b3a0073a2053eab40891c0d7d6615c37453b298d75fb72d00",
+      "total_etc_transaction_count": 285093391,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 135,
+      "missing_class_amount_cells": 148,
+      "source_total_disagreement_rows": 4,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "ff35c02abf6f222d3cb021f4aac930d5a50035f00d3e57314e680cba9dfe1420",
+        "etc-traffic.json": "327c6669d3460b0690df240b1190a56222f7be0ed36ea186c98918e866a34d11",
+        "source-metadata.json": "eb7d3f51ae766a45efa9632f43fdca2674f26a0be6396315ffb857970619b16e",
+        "source.pdf": "f41772397a2dc75b3a0073a2053eab40891c0d7d6615c37453b298d75fb72d00"
+      }
+    },
+    {
+      "month": "2025-10",
+      "plaza_rows": 1125,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "ae2c668c1a20a281af6f0e427e86492a63928cbeed46d95d04836d533ea0d199",
+      "total_etc_transaction_count": 320762320,
+      "total_collection_amount_reported": "54253229502",
+      "missing_class_count_cells": 74,
+      "missing_class_amount_cells": 75,
+      "source_total_disagreement_rows": 4,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "2d53b5678eee89066d29d3fa1b212aff0f5b3eaa1efeea09d71ab5677657c8ff",
+        "etc-traffic.json": "760f5413e6f51a1acb92e58c1d855befa90d4eed04f4fd3f33c1cdfa5de4cbe8",
+        "source-metadata.json": "a5b6153ee8b92a0729db43b3beb698e6e19fd67bff0c91729dffb8a7c6ce6f22",
+        "source.pdf": "ae2c668c1a20a281af6f0e427e86492a63928cbeed46d95d04836d533ea0d199"
+      }
+    },
+    {
+      "month": "2025-11",
+      "plaza_rows": 1130,
+      "page_count": 10,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "7de331a18498584e8242e8bc787f4c308136a53dfd6c90e99687b14d890a16c4",
+      "total_etc_transaction_count": 332556072,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 70,
+      "missing_class_amount_cells": 74,
+      "source_total_disagreement_rows": 4,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "2a0c75c37ef0bfe9d9d104dc3d4a0d13aacc7775a7cca9af1fa568fd9bd5652b",
+        "etc-traffic.json": "f06999e352a2423598d4aa80988f2190fe5d0d4080dba2cb497088e290ee8e1d",
+        "source-metadata.json": "3c8f91d30a38db85fc5b81d48477e400000ccaf3855df068ae335029be2a3672",
+        "source.pdf": "7de331a18498584e8242e8bc787f4c308136a53dfd6c90e99687b14d890a16c4"
+      }
+    },
+    {
+      "month": "2025-12",
+      "plaza_rows": 1137,
+      "page_count": 10,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "b390be1251dea38fa15aac079cca2896079bbc3083a20f890c82b1c652bda39c",
+      "total_etc_transaction_count": 350513851,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 90,
+      "missing_class_amount_cells": 98,
+      "source_total_disagreement_rows": 3,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "4231df97fdd451ec5c9765eb59b9b4f636f650defba49c9f7e270998625b06e0",
+        "etc-traffic.json": "a3b097f870669232f0ff61c49a8d9a6bf559c67fa07bcee9c4784713b296db34",
+        "source-metadata.json": "ce23d325ffc51ef2338fa8b0f6b2c0e70f4d2092125702cddd2ce0b06767d0e5",
+        "source.pdf": "b390be1251dea38fa15aac079cca2896079bbc3083a20f890c82b1c652bda39c"
+      }
+    },
+    {
+      "month": "2026-01",
+      "plaza_rows": 1157,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "d16af3a6bba459057357ae6c0cd154fe7317abe660eb7600e11e35d312768f75",
+      "total_etc_transaction_count": 349675595,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 101,
+      "missing_class_amount_cells": 114,
+      "source_total_disagreement_rows": 4,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "a74b9f9ea59c40c3592f03d72736d66a1ef7a053b6aba513b7a8e379323dcf91",
+        "etc-traffic.json": "9728f9ff58de68e78179026a7647731b57bfa6b6ae4c8aa9330a29cb828cfb9b",
+        "source-metadata.json": "e1d1b2a6fe6ea43d2a0b8b8a0c7190eb8ca031ca0483801539d39d29108b4e7b",
+        "source.pdf": "d16af3a6bba459057357ae6c0cd154fe7317abe660eb7600e11e35d312768f75"
+      }
+    },
+    {
+      "month": "2026-02",
+      "plaza_rows": 1185,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "b17f5bc0407b566b7f55053228fd2ec0686621d9777d153a1b7a53e9bb04d91b",
+      "total_etc_transaction_count": 326849631,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 121,
+      "missing_class_amount_cells": 133,
+      "source_total_disagreement_rows": 4,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "452f9518c90d2e215cd65d56fd12d1b924578716300c5a0ee83e2f146337b971",
+        "etc-traffic.json": "654ebe42d14008e614bfb9ff3624b04f608cab988462891a2d07a354a1fb2276",
+        "source-metadata.json": "5451516857e7ba36468246e1358145a728a8ccdfb60e9e0bd6886dcc0d2422c6",
+        "source.pdf": "b17f5bc0407b566b7f55053228fd2ec0686621d9777d153a1b7a53e9bb04d91b"
+      }
+    },
+    {
+      "month": "2026-03",
+      "plaza_rows": 1160,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "fd53242bb0add3fd6aa74bb78c2855811577397f89802eaa73880c5d70d512e7",
+      "total_etc_transaction_count": 340709557,
+      "total_collection_amount_reported": "58431291098",
+      "missing_class_count_cells": 73,
+      "missing_class_amount_cells": 78,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "1b676656e8d50df07ddce7ce70feff581d726313063d312468e8338b7ce5e77e",
+        "etc-traffic.json": "c44612fc455f38b880b3bf2c896f026e76b709a75d936e49a719a05283c5070b",
+        "source-metadata.json": "99f0ea6db0c57eadc704bdc055e0f0d629f4b006d0bd6067ec2cfab13d6a0e79",
+        "source.pdf": "fd53242bb0add3fd6aa74bb78c2855811577397f89802eaa73880c5d70d512e7"
+      }
+    },
+    {
+      "month": "2026-04",
+      "plaza_rows": 1196,
+      "page_count": 10,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "33ff4e3687f0a20d1fbbf2eb6cd4a26bd9e9fbe93de6f30147518c150f0f3dae",
+      "total_etc_transaction_count": 341916710,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 118,
+      "missing_class_amount_cells": 125,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "36b093e563c2ab7b3bb1ccf9f236bfd0a363212cd2d9cb2addeb7f7f57c708e9",
+        "etc-traffic.json": "82fe3391c0f25a2035e9dbd51983e720cf7930fabbd326dc0197ee1ba8633f2d",
+        "source-metadata.json": "eec157b81abe8c03dc8c621690bbe545ecb3159bafabd3756d590e6470fdc1a1",
+        "source.pdf": "33ff4e3687f0a20d1fbbf2eb6cd4a26bd9e9fbe93de6f30147518c150f0f3dae"
+      }
+    },
+    {
+      "month": "2026-05",
+      "plaza_rows": 1223,
+      "page_count": 9,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "b5d7cf9515e4480cfba6cdc82422c3886020c2cd9ab06c90d69f74f78ce4c64c",
+      "total_etc_transaction_count": 361192416,
+      "total_collection_amount_reported": "59125125477",
+      "missing_class_count_cells": 93,
+      "missing_class_amount_cells": 93,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "ac32ba1e8cb5adc9fccbddbfe66360ffe827ace89498616d7efe77e5ff7074f9",
+        "etc-traffic.json": "d0ba28a728b92be77c8742e502bbf50dac3d37321dd0b6ce39caec537722b37d",
+        "source-metadata.json": "f72150f22915179787d321955af47a29d0b482231d7299c91d5188c7cb99be31",
+        "source.pdf": "b5d7cf9515e4480cfba6cdc82422c3886020c2cd9ab06c90d69f74f78ce4c64c"
+      }
+    },
+    {
+      "month": "2026-06",
+      "plaza_rows": 1220,
+      "page_count": 10,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "ecba1ecf78966d7ee4df6e2d3b1bed17881c51653e3eb07298483a151cbf5713",
+      "total_etc_transaction_count": 349873314,
+      "total_collection_amount_reported": "58118062238",
+      "missing_class_count_cells": 102,
+      "missing_class_amount_cells": 104,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "3ee462865ca3236fa57bdaf86287f9922c20d69f259b658c7e19e999218ff439",
+        "etc-traffic.json": "45b87ef862841492bb1e2c07389f2f6446ceadaf3bb923c60c46d39c3aff60dc",
+        "source-metadata.json": "b844c7f1e80bbc6f251b4e41cbf25658bd978e3d27e20e5ef96a34207b4d1a0c",
+        "source.pdf": "ecba1ecf78966d7ee4df6e2d3b1bed17881c51653e3eb07298483a151cbf5713"
+      }
+    },
+    {
+      "month": "2026-07",
+      "plaza_rows": 1235,
+      "page_count": 11,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "b4dfcc7f90c81a7a9a73bc7c9b4aac28d231730928c15eb410860fdf806f30ee",
+      "total_etc_transaction_count": 332933670,
+      "total_collection_amount_reported": "57312436458",
+      "missing_class_count_cells": 130,
+      "missing_class_amount_cells": 130,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "1232c929ccf8eb306d04b8fa0040255eb7cefad099e2b28580347e69a877c838",
+        "etc-traffic.json": "722cd2aada1cf83d6c7552def49690b7a96248d71684c5152b50527617748ec6",
+        "source-metadata.json": "74993fd7454fd8a2816075a576edfe438e747b34058fcc854008d251eadfa9d4",
+        "source.pdf": "b4dfcc7f90c81a7a9a73bc7c9b4aac28d231730928c15eb410860fdf806f30ee"
+      }
+    },
+    {
+      "month": "2026-08",
+      "plaza_rows": 1247,
+      "page_count": 10,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "910de5b771e5d23b7d692f8889a39fccb40963040be27aa184bb9be3b6d7a51e",
+      "total_etc_transaction_count": 337147012,
+      "total_collection_amount_reported": null,
+      "missing_class_count_cells": 163,
+      "missing_class_amount_cells": 171,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "c7672ab4c589f3a5110848245714e77567ccd38e126886f6421cd5c287918bda",
+        "etc-traffic.json": "67ccf55a7e08c1859a997cd163dd1fae3eeba3acb05fb80dc774b5a6c7ae5c5c",
+        "source-metadata.json": "09815b7143c23c1192ce2150b5d0fba1f9eb46b4724bc018f887ba554d08be93",
+        "source.pdf": "910de5b771e5d23b7d692f8889a39fccb40963040be27aa184bb9be3b6d7a51e"
+      }
+    },
+    {
+      "month": "2026-09",
+      "plaza_rows": 1260,
+      "page_count": 21,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "d3d76e2f5f03416ec165490e0bc973efcebf8a8d1fe95ace1940043435668ecc",
+      "total_etc_transaction_count": 336637126,
+      "total_collection_amount_reported": "57032070732",
+      "missing_class_count_cells": 120,
+      "missing_class_amount_cells": 121,
+      "source_total_disagreement_rows": 4,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "0566804e8d726377a0a1d58cb9b7f89e395732d47dfe6bc5d4aa09a9d6bd17dd",
+        "etc-traffic.json": "9ec5eb8066146cc35c21d9b4fb1a2b858e5ce2780c93fb0c584b71cb721a9f55",
+        "source-metadata.json": "ef4d749aa73b28b724da1cb3fd765697cef5770396ff42c78529206fa3850497",
+        "source.pdf": "d3d76e2f5f03416ec165490e0bc973efcebf8a8d1fe95ace1940043435668ecc"
+      }
+    },
+    {
+      "month": "2026-10",
+      "plaza_rows": 1274,
+      "page_count": 27,
+      "amount_unit": "unspecified",
+      "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+      "total_etc_transaction_count": 366695294,
+      "total_collection_amount_reported": "62437304810.5",
+      "missing_class_count_cells": 0,
+      "missing_class_amount_cells": 0,
+      "source_total_disagreement_rows": 0,
+      "repeated_name_identity_rows": 0,
+      "file_sha256": {
+        "etc-traffic.csv": "9dd5c5feac6a012d414dea709ffadbbadf2baf3c5980df00df03d86a3f7e45dc",
+        "etc-traffic.json": "f814f3b78dc5d2891a662331eb81a05e40ad953690041f3c2895bd19e95cea63",
+        "source-metadata.json": "f5712baeb572457a5526f289581a74d961d6cda80722d7e6de2ead8331b379bc",
+        "source.pdf": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1"
+      }
+    }
+  ]
+}
