@@ -70,6 +70,8 @@ class TollMonitorTests(unittest.TestCase):
         frontend=(root/"alerts.js").read_text()
         self.assertIn('>Number(STATE.alertMinChange)',frontend)
         self.assertIn('physical_plaza_only',frontend)
+        self.assertIn('unverified_ihmcl_reported_identity', (ROOT/"scripts/build-monitor-analytics.py").read_text())
+        self.assertIn('entityType==="source"',frontend)
 
 
 if __name__=="__main__":
