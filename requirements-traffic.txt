@@ -1,2 +1,3 @@
-# Version validated against IHMCL's October 2026 report.
+# Versions validated against the January 2022 to October 2026 reports.
 pdfplumber==0.11.9
+PyMuPDF==1.26.6

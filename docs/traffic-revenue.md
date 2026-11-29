@@ -5,20 +5,63 @@ linked on [IHMCL's official report page](https://ihmcl.co.in/etc-transaction-rep
 This is a separate dataset from the plaza/tariff register: reporting months,
 metrics and source identities must remain explicit.
 
+## Coverage
+
+The repository contains **all 58 monthly reports from January 2022 through
+October 2026**, with **57,440 plaza-month rows across 528 PDF pages**. There
+are no missing report months within that interval. The backfill added 57
+months; the previously imported October 2026 CSV, JSON, metadata and original
+PDF were retained unchanged.
+
+Start with the [monthly file directory](../data/traffic/README.md), which links
+each month's CSV, JSON, original PDF and validation metadata. The
+[machine-readable inventory](../data/traffic/index.json) records expected,
+available, imported and missing months; [coverage.csv](../data/traffic/coverage.csv)
+provides monthly row counts, totals, source links and quality flags.
+
+January 2022–December 2024 comes from the three year ZIPs linked in IHMCL's
+vehicle-class report section. January 2025–October 2026 comes from its
+individual PDF links. Coverage starts at the oldest month in those linked
+archives; it is not a claim that IHMCL never published earlier reports. The
+reporting month comes from the source filename and printed report, not the
+date in the upload URL.
+
+Complete month coverage does not mean every cell or plaza is present in every
+month. In this import, **172 rows across 26 months have no usable collection
+total**. Those monthly collection totals remain unknown, with known subtotals
+and missing-row counts recorded separately. All monthly transaction totals
+are available. Plaza coverage and source labels also change over time. This
+backfill adds monthly ETC observations; it does not reconstruct missing
+historical tariff-register snapshots.
+
 ## Run
 
 Use Python 3.10 or later. The PDF parser is an optional dependency; it is not
 needed for the Node.js toll-register pipeline.
 
 ```bash
-python -m pip install 'pdfplumber>=0.11,<0.12'
-python scripts/import-ihmcl.py --latest --output-root data/traffic
+python -m pip install -r requirements-traffic.txt
+python scripts/import-ihmcl.py --missing --output-root data/traffic
 ```
 
-`--latest` reads actual links from the **VC Wise Monthly ETC FASTag Report**
-section. It ignores the separate annual-pass and MLFF reports, determines the
-reporting month from the linked filename, then checks every PDF row against
-that month. It does not construct or probe guessed future URLs.
+`--missing` reads actual PDF and year-ZIP links from the **VC Wise Monthly ETC
+FASTag Report** section, imports absent months and checks existing reports
+without replacing them. Its default interval starts at January 2022 and ends
+at the latest linked report. Every calendar month in that interval appears
+in the coverage inventory, including any unlinked or failed report. An
+incomplete run returns a failure status and retains successfully imported
+months. If a year ZIP cannot be downloaded or its inventory is malformed,
+the affected months are recorded as requiring attention while independent
+reports continue. A malformed archive never contributes a partial inventory.
+The importer ignores the separate annual-pass and MLFF series and does not
+construct or probe guessed future URLs.
+
+Use `--start-month YYYY-MM --end-month YYYY-MM` to select an inclusive interval.
+An optional `--cache-dir /path/to/cache` reuses checksum-checked downloads;
+omit it for a fresh temporary cache. A reused cache is not a fresh check for
+a source revision. `--latest` remains available for a single newest-report
+check; `--missing` is the routine workflow because it also fills older gaps
+and rebuilds the coverage inventory.
 
 To import a file already downloaded from IHMCL:
 
@@ -35,36 +78,95 @@ Downloads use a transparent project user agent, a 30-second timeout and a
 20 MB limit. Source PDFs and redirects must stay on the official HTTPS domain.
 If access fails, download the public PDF normally and use the local-file form.
 
+For an individual PDF extracted from an official ZIP, use `--pdf`, `--month`
+and the ZIP's `--source-url`, together with `--archive-member` for the exact
+member filename and `--archive-sha256` for the original ZIP's SHA-256. Both
+archive-provenance fields are required together. The bulk command records
+these automatically.
+
 ## Outputs
 
 Each report is stored under `data/traffic/YYYY-MM/`:
 
 | File | Contents |
 | --- | --- |
-| `etc-traffic.csv` | One row per reported plaza, PIU and regional office, with six vehicle classes, totals, reporting month, units, source page and source URL. |
-| `etc-traffic.json` | The same records with source metadata; exact text labels are preserved apart from PDF line-wrap whitespace. |
-| `source-metadata.json` | Original PDF SHA-256, import/download timestamps, month, page and row counts, totals, unit evidence and interpretation warnings. |
+| `etc-traffic.csv` | One row per source table row, with vehicle classes, totals, reporting month, source labels, units and provenance. Missing numeric values are empty cells. |
+| `etc-traffic.json` | The same records with source metadata; source labels are preserved apart from PDF whitespace. Missing numeric values are `null`. |
+| `source-metadata.json` | PDF SHA-256, timestamps, reporting month, page and row counts, layout, units, totals, missing-value counts and validation results. ZIP imports also retain the archive URL, member filename and archive SHA-256. |
 | `source.pdf` | The original downloaded report, preserved byte for byte so the import can be reproduced. |
 
-The six source vehicle classes are `CAR_JEEP`, `LCV`, `BUS_TRUCK`, `3_AXLE`,
-`4-6_AXLE` and `OSV`. Numeric fields use the suffixes
+The current reports contain six vehicle classes: `CAR_JEEP`, `LCV`,
+`BUS_TRUCK`, `3_AXLE`, `4_6_AXLE` (also printed `4-6_AXLE`) and `OSV`.
+Schema-2 metadata identifies the layout and source vehicle classes. Numeric
+fields use the suffixes
 `_etc_transaction_count` and `_collection_amount_reported`. Amounts are decimal
 strings in JSON to preserve precision; CSV values remain numeric text. The
-`total_*` columns are sums of the six reported classes for that row, not extra
-source observations.
+57 new imports use metadata schema version 2. October 2026 retains its original
+schema version 1 and class-derived totals because that source has no printed
+total columns. Consumers should inspect each month's schema and layout instead
+of assuming identical columns across the entire archive.
+
+### Row totals and missing values
+
+The source reports through September 2026 supply `TOTAL_CNT` and `TOTAL_AMT`.
+Their values are preserved as `source_total_etc_transaction_count` and
+`source_total_collection_amount_reported`. Common `total_*` fields prefer
+those printed totals. They are not silently replaced when a class sum differs.
+
+`calculated_total_*` contains the sum of a row's six classes only when every
+component for that metric is present. If a printed total is missing, a complete
+class sum can supply the common total; if both are unavailable, it remains
+`null`. The row's `total_count_basis`, `total_amount_basis` and calculation
+status explain the result. Where supplied, `observed_class_*` sums the known
+class cells even when other cells are missing; it is a partial subtotal and
+must not substitute for a complete total.
+
+Source dashes and blank cells both remain unknown. Their distinct origins are
+recorded in `source_dash_numeric_fields` and `source_blank_numeric_fields`;
+literal zero remains zero. A missing PIU or regional office also remains
+`null`, with the affected fields in `source_blank_identity_fields`.
+
+Disagreements between complete class sums and printed totals are retained in
+the row's `source_total_mismatch` and `source_total_discrepancy_fields`, with
+the source and calculated values in metadata's `validation.total_discrepancies`.
+The current archive has 86 such rows, all with collection differences of one
+or two raw source units. The parser flags the difference without assuming its
+cause or adjusting either value.
+
+### Monthly totals
+
+Metadata's `total_etc_transaction_count` and
+`total_collection_amount_reported` aggregate the common row totals only if
+every row has that metric. Otherwise the monthly total is `null`, and
+`*_known_subtotal` plus `missing_*_rows` report the usable portion explicitly.
+For example, [May 2022](../data/traffic/2022-05/source-metadata.json) includes
+three Karman Toll Plaza transactions but dashes for every amount, including
+its printed total. Its monthly collection total is therefore unknown rather
+than a sum that silently excludes that plaza. The coverage CSV leaves an
+unknown total empty and includes its known subtotal and missing-row count.
+The same qualifications are retained in the linked monthly metadata.
+
+### Source identities
 
 No approximate name matching is performed. Two similarly named plazas can be
 different assets; a name in this PDF is not automatically assigned an NHAI ID,
 operator, road asset or InvIT. Use an independently verified mapping and keep
 the reported name, PIU, RO and reporting month for traceability.
 
+Schema-2 rows have a page/row-based `source_row_id`. Repeated source identities
+are preserved and flagged in metadata instead of being merged or discarded.
+For example, the September 2024 source has two Phulwaria Toll Plaza rows, one
+with blank PIU/RO and one with Motihari/Patna. Neither row establishes the
+other's identity. A count of report rows is not a count of distinct physical
+toll locations or stable assets.
+
 ## Units and financial interpretation
 
-The October 2026 PDF's columns say `*_CNT` and `*_AMT`, without explicitly
-labelling the monetary scale. The importer therefore records
-`amount_unit: "unspecified"` and preserves all amounts **without scaling**.
-It does not infer rupees from the magnitudes or apply the crore unit from the
-different aggregate table on the report landing page.
+The imported PDFs' columns say `*_CNT` and `*_AMT`, without explicitly
+labelling the monetary scale. All 58 reports therefore record
+`amount_unit: "unspecified"` and preserve all amounts **without scaling**.
+The importer does not infer rupees from the magnitudes or apply the crore unit
+from the different aggregate table on the report landing page.
 
 If an independent primary source confirms that a particular report uses INR,
 an operator can supply `--amount-unit INR --unit-source-url https://...`.
@@ -113,38 +215,75 @@ future reports, as having a verified monetary unit.
 
 ## Validation and revisions
 
-The importer rejects missing numeric values, shifted headers, unexpected
-column counts, fractional/negative transaction counts, duplicate
-month/name/PIU/RO rows, mixed reporting months and unreadable pages. Blank
-cells are never converted into zero. Per-page extracted row counts must match
-an independent count of month tokens in the PDF text, helping detect silently
-dropped table rows. Unsupported layouts fail before output is written.
+The parsers reject shifted headers, unexpected column counts, malformed
+numbers, fractional/negative transaction counts, conflicting reporting months
+and unreadable pages. They preserve explicit source dashes and blanks as
+unknowns. Supported source layouts are checked against their printed titles
+or per-row reporting months. Unsupported layouts fail before output is written.
+
+For schema-2 imports, table rows are extracted from the PDF's drawn grid.
+Independent numeric text baselines must give the same row count and every
+numeric cell must agree, including dashes and blanks. Page metadata records
+those checks and accounts for table words. The original October 2026 import
+used an independent count of month tokens for its 1,274 rows on 27 pages.
+Its four archived files remain unchanged; the source was also successfully
+parsed by the new extractor during the backfill audit.
+
+Representative source rows were rendered and checked visually, and separately
+extracted with pdfplumber to check a printed-total discrepancy, missing amounts
+and missing identity fields. For example, January 2022's Fekari row prints an
+amount total of 7,739,695 while its six printed amounts sum to 7,739,696. Both
+values are retained, with the disagreement flagged.
+
+The output validator independently checks CSV/JSON agreement, numeric types,
+class sums, source-total discrepancies, monthly totals and known subtotals,
+row counts, source PDF hashes and page numbers. It also checks every calendar
+month in the requested interval and can protect prior files with a checksum
+baseline.
+
+Validation is strict by default: a missing report, unavailable source month
+or recorded inventory error fails the check. Omitted `--start` and `--end`
+bounds are inferred from `index.json`; explicit bounds remain available for
+targeted checks. `npm run validate:traffic` runs this strict saved-data check,
+and complete backfills must pass it before publication.
+
+The scheduled workflow uses `--allow-missing` so an explicitly recorded IHMCL
+outage or missing report can coexist with a successful NHAI register refresh.
+This mode validates every existing monthly bundle, the coverage inventory
+and the prior-file checksum baseline. It can return success for qualified
+source gaps while retaining `needs_attention`, the missing-month list and
+source errors in its result. It still fails on corrupt or partial bundles,
+inconsistent inventory, numerical or CSV/JSON disagreements, changed baseline
+files, and unclassified source errors. It does not turn incomplete coverage
+into a claim of completeness.
 
 A downloaded PDF with the same checksum and unit declaration leaves an
-existing month's files untouched. If its original `source.pdf` archive is
+existing month's files untouched. With an individual report check, if its
+original `source.pdf` archive is
 missing, that same-checksum recheck restores the PDF without rewriting the
 CSV, JSON or metadata. A conflicting archived PDF is never silently replaced.
-A different PDF for an existing month is
-treated as a possible source revision and requires `--overwrite` after review;
-Git then retains the previous version. To compare a revision before replacing
-anything, use `--output-dir /tmp/ihmcl-revision`.
+A different PDF for an existing month is treated as a possible source revision
+and requires an individual import with `--overwrite` after review; Git then
+retains the previous version. Bulk `--missing` never overwrites history,
+including when a newly downloaded source differs. To compare a revision before
+replacing anything, use the individual `--source-url`/`--pdf` command with
+`--output-dir /tmp/ihmcl-revision`. Rerun the coverage workflow after an accepted
+revision so its inventory reflects the reviewed files.
 
-In GitHub Actions, the importer appends the import/check status, reporting
-month, row count, source link and monetary-unit qualification to the job's
-step summary. An unchanged-source check is identified as unchanged; checking
-a file does not advance the reporting period or imply new observations.
+In GitHub Actions, the bulk importer appends month coverage, imported and
+unchanged counts, and reports requiring attention to the job's step summary.
+Individual checks record the reporting month, row count, source link and
+monetary-unit qualification. An unchanged-source check is identified as
+unchanged; checking a file does not advance the reporting period or imply new
+observations.
 
-## Verified example in this repository
-
-The [October 2026 report](https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf)
-was downloaded and imported in this change. It contains **1,274 plaza rows on
-27 pages**, each with six count/amount pairs. All table rows passed the
-per-page text coverage check. Page 1 was rendered and visually checked against
-the extracted headers and first records. The records are stored in
-`data/traffic/2026-10/`; the original report's checksum is in their metadata.
-
-Run the focused parser tests with:
+Run the parser and validation regression tests, followed by the full saved-data
+check, with:
 
 ```bash
-python -m unittest discover -s tests -p 'test_ihmcl.py' -v
+python -m unittest discover -s tests -p 'test_*.py' -v
+python scripts/validate-traffic.py --root data/traffic
 ```
+
+For an isolated output without an index, supply an explicit interval, for
+example `--start 2026-10 --end 2026-10`.
