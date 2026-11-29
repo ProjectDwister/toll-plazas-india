@@ -106,6 +106,11 @@ def compare_panel(current, previous, *, entity_type, entity_id, period, current_
         # The corresponding concession may have been reassigned within its trust,
         # which is why the exact asset identity is checked below as well.
         same_ids = [uid for uid in same_ids if current[uid]["asset"] == previous[uid]["asset"]]
+    elif entity_type == "asset":
+        # Compare physical operation under unchanged, fully verified toll
+        # rights. A transfer between two InvITs is an ownership boundary, not
+        # like-for-like same-owner growth for an underlying road concession.
+        same_ids = [uid for uid in same_ids if current[uid]["trust"] == previous[uid]["trust"]]
     valid = [uid for uid in same_ids
              if all(current[uid][k] is not None and previous[uid][k] is not None
                     for k in ("amount", "transactions"))]
