@@ -48,6 +48,7 @@ class ReviewQualityTest(unittest.TestCase):
         self.assertEqual(MODULE.number_string(None), "")
         self.assertEqual(MODULE.number_string("100.5"), "100.5")
         self.assertEqual(MODULE.safe_cell("=1+1"), "'=1+1")
+        self.assertEqual(MODULE.safe_cell(0), "0")
 
 
 if __name__ == "__main__":
