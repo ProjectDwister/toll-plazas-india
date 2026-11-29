@@ -155,3 +155,12 @@ The historical scraper originated with [geohacker/toll-plazas-india](https://git
 [Dashboard](dashboard/index.html) · [Asset/InvIT summary data](data/asset-analytics/README.md) · [Priority mapping queue](data/asset-analytics/priority-review.csv) · [Missing-amount and discrepancy report](data/asset-analytics/source-financial-quality.csv).
 
 To preview this private-repository dashboard locally, run `python -m http.server 8000` at the repository root and open `http://localhost:8000/dashboard/`. The original imports remain unscaled with their source-PDF unit labels unspecified; the dashboard now displays **owner-confirmed ₹ crore** from derived INR fields. Matched observations and partial portfolio subtotals are not audited road-InvIT toll revenue. NETC codes are not interchangeably treated as NHAI plaza IDs.
+
+
+## Hosted India Toll Intelligence dashboards
+
+**[Dashboard suite (GitHub Pages)](https://projectdwister.github.io/toll-plazas-india/)** · [Interactive frontend in this repository](dashboard/index.html) · [Hosting setup / publication status](docs/dashboard-hosting.md).
+
+Five interactive views cover: national monthly ETC and FASTag collections; InvIT-level history and attribution; road concession asset drill-down; linked NHAI toll plazas and their collections; and source-quality/mapping exceptions. Monetary values are **₹ crore based on the owner's INR confirmation**, not audited InvIT revenues. Coverage and missing amounts stay visible throughout.
+
+Deployment is configured with [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) and the existing monthly refresh workflow. **GitHub Pages must be enabled once** under Settings → Pages → Source: GitHub Actions before the website can publish. This project repository is private; don't change its visibility just to host the dashboard without an explicit decision. The Pages publication contains only curated static assets and JSON—not raw PDFs or the entire repository. See [hosting instructions](docs/dashboard-hosting.md) for details.
