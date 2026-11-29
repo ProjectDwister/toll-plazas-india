@@ -1,6 +1,6 @@
 # India Toll Intelligence — hosted dashboard suite
 
-This repository contains a static, interactive, **source-qualified** dashboard at [dashboard/](../dashboard/). The publishing workflow packages only its curated HTML, CSS, JavaScript and five JSON bundles.
+This repository contains a static, interactive, **source-qualified** dashboard at [dashboard/](../dashboard/). The publishing workflow packages only its curated HTML, CSS, JavaScript and six JSON bundles.
 
 ## Pages site
 
@@ -14,11 +14,12 @@ This is the expected conventional address, not proof that hosting is currently a
 
 **Visibility:** A conventional GitHub Pages site is typically publicly viewable even when its source repository is private. This workflow publishes **only curated derived dashboard JSON**—not the repository's original PDFs, original CSVs, source ZIP archives, tokens or all research evidence. Do not put confidential information in the public bundles. A restricted-visibility Pages site requires the appropriate Enterprise organization configuration.
 
-## Five connected dashboards
+## Six connected dashboards
 
 | Section | Purpose | Source / qualification |
 | --- | --- | --- |
 | National overview | 58-month ETC transaction and collections series, monthly completeness, latest trust comparison | \`source-financial-quality.csv\`, \`coverage.csv\`; total is only complete when no source collection cells are missing |
+| Performance lab | National complete-source MoM/YoY, same-NHAI-plaza trust/asset comparisons, changing panel coverage, ₹ per ETC transaction, collection seasonality | `performance.json`; comparisons require matching verified owner/asset and both amount + transaction observations |
 | InvIT portfolios | Seven researched trusts, dated toll-right scope and complete-versus-partial collection history | \`invit-month-inr.csv\`; HAM/annuity toll income excluded |
 | Road assets | 119 researched concession assets, project modes, historical trust association, source-qualified road activity | \`asset-month-inr.csv\`; physical traffic before InvIT acquisition is not trust revenue |
 | Toll plazas | Search accepted NHAI identities by name, NHAI ID, NETC code and state, monthly histories, attribution statuses | \`plaza-month.csv\` and \`plaza-register.csv\`; unresolved and duplicate rows are excluded |
@@ -38,7 +39,10 @@ python scripts/build-quality-dashboard.py
 python scripts/validate-analysis-currency.py
 python scripts/build-dashboard-site.py
 python scripts/validate-dashboard-site.py
+python scripts/build-performance-analytics.py
+python scripts/validate-performance-analytics.py
 node --check dashboard/app.js
+node --check dashboard/performance.js
 python -m http.server 8000
 \`\`\`
 
@@ -70,3 +74,9 @@ GitHub Pages must be configured once under repository Settings; a failed deploy 
 - Currency conversion uses exact Decimal arithmetic in the source pipeline and the public dashboard reads the checked values.
 - Source transaction counts are ETC/FASTag transactions, not unique vehicles or PCUs.
 - Only complete-total fields are eligible for “complete” badges. Unknown is not zero.
+
+## Performance analytics rules (November 2026)
+
+The [Performance lab](https://projectdwister.github.io/toll-plazas-india/#performance) distinguishes national **reported network** growth from like-for-like **verified plaza panels**. National collection growth requires a complete collection total in both calendar months; its changing source row count is shown, so it is **not** a constant-plaza index. Paired InvIT and asset comparisons use the intersection of corroborated NHAI plaza identities, source amounts and ETC transaction counts in both months, with full-month toll rights verified to the **same trust and underlying asset** on both sides. Missing values and transferred toll rights never become zero or enter operational growth. A paired subset is labelled partial even if it has a positive growth rate; a complete panel is complete among *eligible linked plazas*, not necessarily the entire portfolio. ₹ per transaction is a derived ETC average, **not** a posted toll tariff. An independent [performance validator](../scripts/validate-performance-analytics.py) checks every comparison against the original source-row records.
+
+Share links with an entity ID in the fragment, such as `#invits?id=irb-invit-fund`, to reopen the selected entity. The Performance lab's downloaded CSV retains the panel size and comparison status.

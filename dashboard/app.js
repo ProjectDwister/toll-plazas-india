@@ -1,14 +1,15 @@
 /* India Toll Intelligence — dependency-free, source-qualified GitHub Pages frontend. */
 "use strict";
 const ROOT = document.getElementById("main");
-const ROUTES = ["overview","invits","assets","plazas","quality"];
-const TITLES = {overview:"Overview",invits:"InvIT portfolios",assets:"Road assets",plazas:"Toll plazas",quality:"Data quality"};
+const ROUTES = ["overview","invits","performance","assets","plazas","quality"];
+const TITLES = {overview:"Overview",invits:"InvIT portfolios",performance:"Performance lab",assets:"Road assets",plazas:"Toll plazas",quality:"Data quality"};
 const cache = new Map();
 const STATE = {
   year:"all",series:"collection",trust:"irb-invit-fund",asset:"",
   assetMode:"all",assetTrust:"all",assetSearch:"",
   plaza:"",plazaSearch:"",plazaState:"all",plazaMapped:false,
-  reviewPriority:"all",reviewSearch:"",route:"overview"
+  reviewPriority:"all",reviewSearch:"",route:"overview",
+  performanceScope:"national",performancePeriod:"yoy",performanceMonth:"",performanceId:""
 };
 let VIEW_TOKEN=0;
 let PLAZA_INDEX=null;
@@ -92,7 +93,8 @@ function downloadCsv(filename,records,headers){
 }
 function csvCell(value){
   let text=String(value??"");
-  if(/^\s*[=+\-@]/.test(text))text="'"+text;
+  // Keep signed numerical growth rates numeric; guard spreadsheet formulas.
+  if(/^\s*[=+@]/.test(text)||/^\s*-(?!\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\s*$)/.test(text))text="'"+text;
   return '"'+text.replaceAll('"','""')+'"';
 }
 function head(pre,title,subtitle,extra=""){
@@ -100,10 +102,34 @@ function head(pre,title,subtitle,extra=""){
 }
 function btnExport(id="exportButton",text="Export CSV ↓"){return '<button type="button" class="btn" id="'+id+'">'+escapeHTML(text)+'</button>';}
 function detailValue(label,value){return '<div class="mini-stat"><b>'+escapeHTML(value)+'</b><span>'+escapeHTML(label)+'</span></div>'}
+function setEntityLink(route,id){
+  if(!id)return;
+  const address="#"+route+"?id="+encodeURIComponent(id);
+  if(location.hash!==address)history.replaceState(null,"",address);
+}
+function makeShareButton(id){
+  return '<button type="button" class="btn" id="'+id+'" title="Copy a link to this selected entity">Copy link ↗</button>';
+}
+function copyEntityLink(route,id,button){
+  const url=location.origin+location.pathname+"#"+route+"?id="+encodeURIComponent(id);
+  if(navigator.clipboard?.writeText){
+    navigator.clipboard.writeText(url).then(()=>{
+      const old=button.textContent;button.textContent="Copied ✓";
+      setTimeout(()=>{if(button.isConnected)button.textContent=old},1800);
+    }).catch(()=>window.prompt("Copy this dashboard link",url));
+  }else window.prompt("Copy this dashboard link",url);
+}
 function noData(){return '<tr><td colspan="8" class="empty-state">No observations meet these filters.</td></tr>'}
 
 function renderOverview(o,inv){
   const a=o.national,latest=a[a.length-1],total=latest.collectionCompleteCr!==null?latest.collectionCompleteCr:latest.collectionKnownCr;
+  const oldMonth=latest.month.slice(0,4)*1-1+"-"+latest.month.slice(5);
+  const previousYear=a.find(x=>x.month===oldMonth);
+  const comparableGrowth=latest.collectionCompleteCr!==null && previousYear?.collectionCompleteCr!==null
+    && Number(previousYear.collectionCompleteCr)>0
+      ?(Number(latest.collectionCompleteCr)/Number(previousYear.collectionCompleteCr)-1)*100:null;
+  const amountPerTxn=latest.collectionCompleteCr!==null && latest.transactions>0
+    ?Number(latest.collectionCompleteCr)*10000000/latest.transactions:null;
   const cards='<div class="metric-grid">'+
     metricCard("LATEST REPORT",month(latest.month),a.length+" consecutive months","blue")+
     metricCard("NATIONAL ETC COLLECTIONS",cr(total),latest.collectionCompleteCr===null?"Known subtotal · incomplete rows":"Complete reported source rows","accent")+
@@ -111,7 +137,8 @@ function renderOverview(o,inv){
     metricCard("NHAI IDENTITY COVERAGE",number(latest.linkedPct,2)+"%","Matched source rows in latest month","grey")+
     "</div>";
   ROOT.innerHTML=head("TRAFFIC MONITOR","National toll overview","Monthly FASTag transactions and reported ETC collections, with source completeness and identity coverage retained.",badge(o.manifest.start+" to "+o.manifest.end,"ok"))+
-    cards+'<div class="columns"><section class="panel"><div class="panel-head"><div><h2 class="panel-title">India · monthly collection trend</h2><p class="panel-desc">Known amounts include partial months where some plaza values are missing. Amber markers indicate incomplete sources.</p></div>'+btnExport("exportNational")+'</div>'+chartControl()+'<div class="chart" id="nationalChart"></div><div class="legend"><i class="legend-dot"></i><span>Reported observations</span><i class="legend-dot amber"></i><span>Incomplete collection month</span></div><p class="detail-note" id="nationalNote"></p></section>'+
+    cards+'<div class="insight-banner"><div><div class="banner-kicker">NEW · EVIDENCE-GATED ANALYTICS</div><strong>How much is traffic translating into collections?</strong><p>Latest complete ETC observations: '+(amountPerTxn===null?"no amount per transaction available":"₹"+escapeHTML(number(amountPerTxn,2))+" per reported FASTag transaction")+'. '+(comparableGrowth===null?"The year-on-year collection baseline is incomplete or unavailable.":"Reported-network year-on-year collection change: "+escapeHTML((comparableGrowth>=0?"+":"")+number(comparableGrowth,1))+"%.")+' These are not toll tariffs or like-for-like network growth.</p></div><a href="#performance" class="btn primary">Explore Performance lab →</a></div>'+
+    '<div class="columns"><section class="panel"><div class="panel-head"><div><h2 class="panel-title">India · monthly collection trend</h2><p class="panel-desc">Known amounts include partial months where some plaza values are missing. Amber markers indicate incomplete sources.</p></div>'+btnExport("exportNational")+'</div>'+chartControl()+'<div class="chart" id="nationalChart"></div><div class="legend"><i class="legend-dot"></i><span>Reported observations</span><i class="legend-dot amber"></i><span>Incomplete collection month</span></div><p class="detail-note" id="nationalNote"></p></section>'+
     '<section class="panel"><div class="panel-head"><div><h2 class="panel-title">Latest InvIT comparison</h2><p class="panel-desc">Matched ETC subtotals only, not an audited portfolio ranking.</p></div></div><div id="comparison" class="comparison"></div>'+notice("Trust holdings verified only through earlier reporting dates are not carried into October. HAM-only portfolios are not allocated toll income.")+'</section></div>'+
     '<section class="panel"><div class="panel-head"><div><h2 class="panel-title">Source coverage by month</h2><p class="panel-desc">Complete values require no missing collection amounts. The PDF link opens the underlying IHMCL source.</p></div></div><div id="nationalTable"></div></section>';
   function refresh(){
@@ -138,8 +165,9 @@ function renderInvits(o,d){
   const selectedTrust=d.trusts.find(x=>x.id===STATE.trust);
   const records=d.records.filter(x=>x.id===STATE.trust).sort((a,b)=>a.month.localeCompare(b.month));
   const latest=o.national[o.national.length-1].month,latestRow=records.find(x=>x.month===latest);
+  setEntityLink("invits",STATE.trust);
   ROOT.innerHTML=head("PORTFOLIO MONITOR","InvIT portfolio explorer","Historical toll rights are date-bounded. Partial matched ETC values are shown separately from complete portfolio totals.",badge(d.trusts.length+" researched trusts","ok"))+
-    '<div class="controlrow"><div class="field wide"><label for="trustPick">SELECT INVIT</label><select id="trustPick" class="select">'+d.trusts.map(x=>'<option value="'+escapeHTML(x.id)+'"'+selected(x.id,STATE.trust)+'>'+escapeHTML(x.name)+'</option>').join("")+'</select></div></div>'+
+    '<div class="controlrow"><div class="field wide"><label for="trustPick">SELECT INVIT</label><select id="trustPick" class="select">'+d.trusts.map(x=>'<option value="'+escapeHTML(x.id)+'"'+selected(x.id,STATE.trust)+'>'+escapeHTML(x.name)+'</option>').join("")+'</select></div>'+makeShareButton("shareInvit")+'</div>'+
     '<div class="metric-grid">'+metricCard("LATEST OBSERVED MATCHED",cr(latestRow?.collectionKnownCr),latestRow?.status?niceStatus(latestRow.status):"Not observed","accent")+
     metricCard("VERIFIED TOLL ASSETS",number(latestRow?.assetsEligible),"Full-month entitlement count","blue")+
     metricCard("MATCHED PLAZAS",number(latestRow?.plazas),"Source identity + asset linkage","gold")+
@@ -148,6 +176,7 @@ function renderInvits(o,d){
     '<section class="panel"><h2 class="panel-title">Latest attribution quality</h2><p class="panel-desc">An October ownership gap means evidence is outdated; it does not prove divestment.</p><div class="mini-stat-grid" id="trustQuality"></div><div class="detail-note" id="trustFoot"></div></section></div>'+
     '<section class="panel"><div class="panel-head"><div><h2 class="panel-title">Month-by-month attribution</h2><p class="panel-desc">The complete-total column is blank unless independent portfolio and plaza coverage criteria pass.</p></div></div><div id="trustTable"></div></section>';
   document.getElementById("trustPick").onchange=e=>{STATE.trust=e.target.value;renderInvits(o,d)};
+  document.getElementById("shareInvit").onclick=e=>copyEntityLink("invits",STATE.trust,e.currentTarget);
   function refresh(){
     const filtered=matchYear(records),col=STATE.series==="collection";
     document.getElementById("trustChart").innerHTML=svgChart(filtered,col?"collectionKnownCr":"transactionsKnown",{money:col,label:col?"Matched ETC collections":"InvIT matched transactions",incompleteKey:col?"collectionCompleteCr":null});
@@ -180,7 +209,7 @@ function renderAssets(d,trusts){
   }
   let filtered=available();if(!filtered.some(a=>a.id===STATE.asset))STATE.asset=filtered[0]?.id||"";
   ROOT.innerHTML=head("CONCESSION-LEVEL ANALYTICS","Road asset explorer","Compare BOT, TOT, HAM and annuity assets. Physical ETC observations do not automatically become InvIT toll income.",badge(all.length+" researched assets","ok"))+
-    '<section class="panel"><div class="panel-head"><div><h2 class="panel-title">Asset directory</h2><p class="panel-desc">Filter by project mode or historical trust association; historical affiliation is not a current ownership assertion.</p></div>'+btnExport("exportAssets")+'</div><div class="controlrow"><div class="field wide"><label for="assetSearch">SEARCH NAME / SPV</label><input id="assetSearch" class="input" type="search" placeholder="Search road assets" value="'+escapeHTML(STATE.assetSearch)+'"></div><div class="field medium"><label for="assetTrust">HISTORICAL TRUST</label><select id="assetTrust" class="select"><option value="all">All trusts</option>'+trusts.trusts.map(t=>'<option value="'+escapeHTML(t.id)+'"'+selected(t.id,STATE.assetTrust)+'>'+escapeHTML(t.name)+'</option>').join("")+'</select></div><div class="field"><label for="assetMode">ROAD MODE</label><select id="assetMode" class="select">'+["all","BOT","TOT","HAM","ANNUITY","UNKNOWN"].map(v=>'<option value="'+v+'"'+selected(v,STATE.assetMode)+'>'+(v==="all"?"All modes":v)+'</option>').join("")+'</select></div></div><div class="foot-label" id="assetResult"></div><div id="assetList"></div></section>'+
+    '<section class="panel"><div class="panel-head"><div><h2 class="panel-title">Asset directory</h2><p class="panel-desc">Filter by project mode or historical trust association; historical affiliation is not a current ownership assertion.</p></div>'+btnExport("exportAssets")+'</div><div class="controlrow"><div class="field wide"><label for="assetSearch">SEARCH NAME / SPV</label><input id="assetSearch" class="input" type="search" placeholder="Search road assets" value="'+escapeHTML(STATE.assetSearch)+'"></div><div class="field medium"><label for="assetTrust">HISTORICAL TRUST</label><select id="assetTrust" class="select"><option value="all">All trusts</option>'+trusts.trusts.map(t=>'<option value="'+escapeHTML(t.id)+'"'+selected(t.id,STATE.assetTrust)+'>'+escapeHTML(t.name)+'</option>').join("")+'</select></div><div class="field"><label for="assetMode">ROAD MODE</label><select id="assetMode" class="select">'+["all",...new Set(all.map(x=>x.mode).filter(Boolean))].map(v=>'<option value="'+escapeHTML(v)+'"'+selected(v,STATE.assetMode)+'>'+(v==="all"?"All modes":escapeHTML(v))+'</option>').join("")+'</select></div></div><div class="foot-label" id="assetResult"></div><div id="assetList"></div></section>'+
     '<section class="panel" id="assetDetail"><div class="empty-state">Choose a road asset to explore its data.</div></section>';
   const filteredRows=()=>available();
   function directory(){
@@ -201,7 +230,8 @@ function renderAssets(d,trusts){
     const a=all.find(x=>x.id===STATE.asset),panel=document.getElementById("assetDetail");
     if(!a){panel.innerHTML='<div class="empty-state">No asset matches these filters.</div>';return}
     const arows=recordIndex.get(a.id)||[],last=arows.at(-1),tids=a.historicalTrustIds.map(x=>trusted.get(x)||x);
-    panel.innerHTML='<div class="detail-head"><div><div class="section-kicker">ASSET DETAIL</div><h2 class="detail-name">'+escapeHTML(a.name)+'</h2><div class="detail-meta">'+escapeHTML(a.spv)+'</div><div class="taglist">'+badge(a.mode,a.hasTollRights?"ok":"neutral")+tids.map(x=>'<span class="tag">'+escapeHTML(x)+' · historical</span>').join("")+'</div></div>'+btnExport("exportAsset")+'</div>'+
+    setEntityLink("assets",a.id);
+    panel.innerHTML='<div class="detail-head"><div><div class="section-kicker">ASSET DETAIL</div><h2 class="detail-name">'+escapeHTML(a.name)+'</h2><div class="detail-meta">'+escapeHTML(a.spv)+'</div><div class="taglist">'+badge(a.mode,a.hasTollRights?"ok":"neutral")+tids.map(x=>'<span class="tag">'+escapeHTML(x)+' · historical</span>').join("")+'</div></div><div class="controlrow" style="margin:0">'+makeShareButton("shareAsset")+btnExport("exportAsset")+'</div></div>'+
       '<div class="metric-grid">'+metricCard("LATEST MATCHED ETC",cr(last?.collectionKnownCr),"Observed scope only","accent")+
       metricCard("COMPLETE ASSET ETC",cr(last?.collectionCompleteCr),"Only if every expected plaza is observed","blue")+
       metricCard("PLAZAS OBSERVED",number(last?.observedPlazas),"Expected: "+number(last?.expectedPlazas),"gold")+
@@ -219,6 +249,7 @@ function renderAssets(d,trusts){
     document.getElementById("assetYear").onchange=e=>{STATE.year=e.target.value;refresh()};
     document.getElementById("assetMetric").onchange=e=>{STATE.series=e.target.value;refresh()};
     document.getElementById("exportAsset").onclick=()=>downloadCsv("asset-"+a.id+".csv",arows,["month","id","status","rows","collectionKnownCr","collectionCompleteCr","transactionsKnown","transactionsComplete","observedPlazas","expectedPlazas"]);
+    document.getElementById("shareAsset").onclick=e=>copyEntityLink("assets",a.id,e.currentTarget);
     refresh();
   }
   directory();detail();
@@ -268,7 +299,8 @@ function renderPlazas(o,d){
     const p=all.find(x=>x.id===STATE.plaza),panel=document.getElementById("plazaDetail");
     if(!p){panel.innerHTML='<div class="empty-state">Select a matched toll plaza.</div>';return}
     const months=index.monthsById.get(p.id)||[],last=months.at(-1),latestReport=o.national.at(-1).month;
-    panel.innerHTML='<div class="detail-head"><div><div class="section-kicker">OFFICIAL NHAI PLAZA</div><h2 class="detail-name">'+escapeHTML(p.name)+'</h2><p class="detail-meta">NHAI '+escapeHTML(p.nhaiId)+' · '+escapeHTML(p.state||"State not available")+' · NETC code '+escapeHTML(p.code||"not available")+'</p><div class="taglist"><span class="tag">NH '+escapeHTML(p.road||"—")+'</span>'+p.assetIds.map(a=>'<span class="tag">Research asset '+escapeHTML(a)+'</span>').join("")+'</div></div>'+btnExport("exportPlaza")+'</div>'+
+    setEntityLink("plazas",p.id);
+    panel.innerHTML='<div class="detail-head"><div><div class="section-kicker">OFFICIAL NHAI PLAZA</div><h2 class="detail-name">'+escapeHTML(p.name)+'</h2><p class="detail-meta">NHAI '+escapeHTML(p.nhaiId)+' · '+escapeHTML(p.state||"State not available")+' · NETC code '+escapeHTML(p.code||"not available")+'</p><div class="taglist"><span class="tag">NH '+escapeHTML(p.road||"—")+'</span>'+p.assetIds.map(a=>'<span class="tag">Research asset '+escapeHTML(a)+'</span>').join("")+'</div></div><div class="controlrow" style="margin:0">'+makeShareButton("sharePlaza")+btnExport("exportPlaza")+'</div></div>'+
     '<div class="metric-grid">'+metricCard("LAST OBSERVED MONTH",month(last?.month),months.length+" months of accepted history","blue")+
     metricCard("LATEST ETC COLLECTION",cr(last?.collectionCr),last?.collectionCr===null?"Source collection missing":"Plaza reported collections","accent")+
     metricCard("FASTAG TRANSACTIONS",number(last?.transactions),"For most recent observed plaza month","gold")+
@@ -287,6 +319,7 @@ function renderPlazas(o,d){
     document.getElementById("plazaYear").onchange=e=>{STATE.year=e.target.value;refresh()};
     document.getElementById("plazaMetric").onchange=e=>{STATE.series=e.target.value;refresh()};
     document.getElementById("exportPlaza").onclick=()=>downloadCsv("toll-plaza-"+p.id.replaceAll(":","-")+".csv",months,["month","id","collectionCr","transactions","attribution","assetId","invitId"]);
+    document.getElementById("sharePlaza").onclick=e=>copyEntityLink("plazas",p.id,e.currentTarget);
     refresh();
   }
   directory();detail();
@@ -342,6 +375,13 @@ function renderQuality(o,d){
 async function navigate(){
   const view=location.hash.slice(1).split("?")[0]||"overview",route=ROUTES.includes(view)?view:"overview";
   STATE.route=route;
+  const params=new URLSearchParams(location.hash.split("?")[1]||"");
+  const selectedId=params.get("id");
+  if(selectedId && selectedId.length<150){
+    if(route==="invits")STATE.trust=selectedId;
+    if(route==="assets")STATE.asset=selectedId;
+    if(route==="plazas")STATE.plaza=selectedId;
+  }
   const token=++VIEW_TOKEN;
   document.querySelectorAll("[data-route]").forEach(el=>{const active=el.dataset.route===route;el.classList.toggle("is-active",active);if(active)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current")});
   document.getElementById("breadcrumb").textContent=TITLES[route];
@@ -349,7 +389,11 @@ async function navigate(){
   ROOT.setAttribute("aria-busy","true");
   ROOT.innerHTML='<div class="loading-screen"><div class="loading-ring" aria-hidden="true"></div><p>Loading '+escapeHTML(TITLES[route].toLowerCase())+'…</p></div>';
   try{
-    const needed=route==="overview"?["overview","invits"]:route==="invits"?["overview","invits"]:route==="assets"?["assets","invits"]:route==="plazas"?["overview","plazas"]:["overview","quality"];
+    const needed=route==="overview"?["overview","invits"]:
+      route==="invits"?["overview","invits"]:
+      route==="performance"?["overview","invits","assets","performance"]:
+      route==="assets"?["assets","invits"]:
+      route==="plazas"?["overview","plazas"]:["overview","quality"];
     const loaded=await Promise.all(needed.map(get));
     if(token!==VIEW_TOKEN)return;
     const content=Object.fromEntries(needed.map((k,i)=>[k,loaded[i]]));
@@ -358,6 +402,7 @@ async function navigate(){
     document.getElementById("coverageRange").textContent=meta.start+" → "+meta.end;
     if(route==="overview")renderOverview(content.overview,content.invits);
     if(route==="invits")renderInvits(content.overview,content.invits);
+    if(route==="performance")renderPerformance(content.overview,content.invits,content.assets,content.performance);
     if(route==="assets")renderAssets(content.assets,content.invits);
     if(route==="plazas")renderPlazas(content.overview,content.plazas);
     if(route==="quality")renderQuality(content.overview,content.quality);

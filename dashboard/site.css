@@ -42,3 +42,33 @@
 @media(max-width:860px){.layout{grid-template-columns:1fr}.sidebar{height:auto;min-height:0;position:relative;padding:14px 16px 12px}.brand{margin:0 4px 11px}.brand-symbol{width:32px;height:32px}.brand-kicker{font-size:8px}.brand-name{font-size:13px}.side-section-label,.sidebar-bottom{display:none}.navigation{flex-direction:row;overflow-x:auto;padding-bottom:2px;gap:7px;scrollbar-width:thin}.nav-link{flex:0 0 auto;min-width:116px;justify-content:center;height:36px;padding:0 11px;font-size:11px;gap:7px}.nav-glyph{font-size:15px;width:auto}.nav-link.is-active{box-shadow:inset 0 -3px 0 var(--cyan)}.topbar{min-height:56px}.topbar-left .eyebrow,.top-separator{display:none}.data-pill{font-size:9px}.top-coverage{display:none}}
 @media(max-width:600px){#main{padding:22px 13px}.page-title{letter-spacing:-.6px}.panel{padding:16px}.metric-grid{gap:10px}.metric-card{padding:16px 13px;min-height:113px}.metric-label{font-size:11px}.metric-value{font-size:23px}.columns.equal,.two-cards{grid-template-columns:1fr}.controlrow .field{width:100%;flex:1}.mini-stat-grid{grid-template-columns:1fr 1fr}.page-footer{padding:22px 13px}.topbar{padding:0 14px}.pill{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Performance Lab / editorial dashboard refinement */
+:root { --track:#e8eff3; --focus:#16ac9b; }
+.insight-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px;margin:0 0 19px;border-radius:14px;border:1px solid #cadee9;background:linear-gradient(115deg,#e8f8f6 0%,#f4fafc 46%,#fefefe 100%);box-shadow:var(--shadow)}
+.insight-banner strong{font-size:17px;font-weight:800;letter-spacing:-.3px;color:#164b56}
+.insight-banner p{font-size:12px;max-width:830px;line-height:1.65;color:#537485;margin:7px 0 0}
+.insight-banner .btn{white-space:nowrap;flex-shrink:0;min-height:43px;font-size:12px;padding:9px 15px}
+.banner-kicker{font-size:10px;letter-spacing:1.5px;font-weight:850;color:#088b81;margin-bottom:8px}
+.performance-label{margin-top:16px;margin-bottom:5px;color:#426b83;letter-spacing:.7px}
+.performance-intro{background:linear-gradient(105deg,#fff,#f5fbfd)}
+.performance-intro .controlrow{margin-bottom:8px}
+.performance-intro .field.wide{min-width:225px;flex:1}
+.eligibility-mini{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 12px}
+.eligibility-mini .metric-card{min-height:108px;padding:14px 14px 12px}
+.eligibility-mini .metric-value{font-size:24px}
+.eligibility-mini .metric-label{font-size:11px}
+.eligibility-mini .metric-foot{font-size:10px}
+.growth-rate{font-variant-numeric:tabular-nums;font-weight:760;white-space:nowrap}
+.growth-rate.up{color:#008872}.growth-rate.down{color:#b8594d}.growth-rate.neutral{color:#8c9ba7}
+.heat-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:11px;margin-top:16px;padding:14px;background:#fbfdff}
+.heat-table{width:100%;border-spacing:7px;border-collapse:separate;min-width:740px;table-layout:fixed}
+.heat-table th{font-size:10px;letter-spacing:.5px;color:#6e8293;font-weight:800;text-align:center;padding:5px 3px}
+.heat-table th:first-child{width:44px;text-align:left}
+.season-cell{height:39px;min-width:39px;border-radius:7px;display:flex;justify-content:center;align-items:center;font-size:11px;font-variant-numeric:tabular-nums;font-weight:680;color:#0e4d4a;background:rgba(23,174,154,var(--intensity,.32));transition:filter .12s}
+.season-cell:hover{filter:saturate(1.3);outline:2px solid #1b9c91;outline-offset:1px}
+.season-cell.unavailable{color:#9caab7;background:repeating-linear-gradient(135deg,#f4f7f9,#f4f7f9 5px,#eaf0f3 5px,#eaf0f3 10px);font-size:10px}
+.insight-banner .btn:focus-visible,.performance-intro .select:focus-visible{outline:3px solid #0b9d8a;outline-offset:3px}
+@media(max-width:1070px){.insight-banner{align-items:flex-start;flex-direction:column}.eligibility-mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.insight-banner{padding:17px}.insight-banner strong{font-size:16px}.insight-banner .btn{width:100%}.eligibility-mini{gap:8px}.eligibility-mini .metric-card{padding:12px 10px}.eligibility-mini .metric-value{font-size:21px}.performance-intro .controlrow .field{min-width:100%;}.season-cell{height:38px}}
