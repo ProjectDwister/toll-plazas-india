@@ -46,16 +46,19 @@ class DashboardBuildTests(unittest.TestCase):
         self.assertIn('missing', js.lower())
         self.assertIn("No verified matched observations", js)
         self.assertIn("sourceRows", js)
-        for filename in ("overview.json","invits.json","assets.json","plazas.json","quality.json","performance.json","alerts.json","vehicles.json","geography.json"):
+        for filename in ("overview.json","invits.json","assets.json","plazas.json","quality.json","performance.json","alerts.json","vehicles.json","geography.json","freshness.json"):
             self.assertIn("dashboard/data/" + filename, action)
         self.assertNotIn("cp data/traffic", action)
         self.assertIn("actions/deploy-pages@v4", action)
         self.assertIn("dashboard/performance.js", action)
-        for filename in ("alerts.js","benchmark.js","vehicles.js","geography.js"):
+        for filename in ("alerts.js","benchmark.js","vehicles.js","geography.js","health.js"):
             self.assertIn("dashboard/"+filename, action)
         self.assertIn("scripts/validate-monitor-analytics.py", action)
         self.assertIn("python scripts/validate-performance-analytics.py", action)
         self.assertIn('#performance', home)
+        self.assertIn('id="freshnessBanner"', home)
+        self.assertIn("scripts/validate-freshness.py", action)
+        self.assertIn("dashboard/data/freshness.json", action)
 
 
 if __name__ == "__main__":

@@ -15,11 +15,13 @@
     "validate:currency": "python scripts/validate-analysis-currency.py",
     "data:site": "python scripts/build-dashboard-site.py",
     "validate:site": "python scripts/validate-dashboard-site.py",
-    "test:site": "node --check dashboard/app.js && node --check dashboard/performance.js && node --check dashboard/alerts.js && node --check dashboard/benchmark.js && node --check dashboard/vehicles.js && node --check dashboard/geography.js",
+    "test:site": "node --check dashboard/app.js && node --check dashboard/health.js && node --check dashboard/performance.js && node --check dashboard/alerts.js && node --check dashboard/benchmark.js && node --check dashboard/vehicles.js && node --check dashboard/geography.js",
     "data:performance": "python scripts/build-performance-analytics.py",
     "validate:performance": "python scripts/validate-performance-analytics.py",
     "data:monitor": "python scripts/build-monitor-analytics.py",
-    "validate:monitor": "python scripts/validate-monitor-analytics.py"
+    "validate:monitor": "python scripts/validate-monitor-analytics.py",
+    "data:freshness": "python scripts/build-freshness.py",
+    "validate:freshness": "python scripts/validate-freshness.py"
   },
   "author": "",
   "license": "ISC",

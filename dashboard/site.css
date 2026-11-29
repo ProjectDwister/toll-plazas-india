@@ -125,3 +125,23 @@
 @media(max-width:1220px){.geo-grid{grid-template-columns:1fr}.geo-state-list{height:350px}.vehicle-legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.sidebar .navigation{overflow-x:auto;overflow-y:hidden}.alert-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.alert-info-grid>div:nth-child(2){border-right:0}.alert-info-grid>div:nth-child(-n+2){border-bottom:1px solid #e2ebf0}}
 @media(max-width:650px){.alerts-overview-link{flex-direction:column;align-items:stretch;padding:16px}.alerts-overview-link .btn{width:100%}.vehicle-legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.geo-map{height:390px}.alert-info-grid strong{font-size:20px}.alert-info-grid>div{padding:13px 12px}.geo-state-list{height:320px}}
+
+
+/* Automated IHMCL source freshness / stale-workflow warnings. */
+.freshness-banner{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:13px 33px;background:#eef8f5;color:#1b654f;border-bottom:1px solid #c9e5d8;min-height:62px}
+.freshness-banner[hidden]{display:none!important}
+.freshness-banner.pending{background:#f3f8fc;color:#465f78;border-bottom-color:#d7e5f1}
+.freshness-banner.warning{background:#fff5e8;color:#795320;border-bottom-color:#ebd4ac}
+.freshness-message{display:flex;align-items:center;gap:12px;min-width:0}
+.freshness-message strong{font-size:12px;font-weight:800}
+.freshness-message p{font-size:11px;line-height:1.55;margin:4px 0 0;color:inherit;opacity:.8}
+.freshness-indicator{width:9px;height:9px;border-radius:100%;background:#27a882;flex:0 0 auto;
+  box-shadow:0 0 0 4px rgba(39,168,130,.13)}
+.freshness-banner.pending .freshness-indicator{background:#639dc6;box-shadow:0 0 0 4px rgba(99,157,198,.15)}
+.freshness-banner.warning .freshness-indicator{background:#d79539;box-shadow:0 0 0 4px rgba(215,149,57,.15)}
+.freshness-link{flex-shrink:0;font-size:11px;font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.freshness-link:hover{opacity:.75}
+@media(max-width:860px){.freshness-banner{padding:11px 19px;align-items:flex-start}.freshness-link{margin-top:2px}}
+@media(max-width:600px){.freshness-banner{padding:11px 14px;flex-direction:column;gap:7px}
+  .freshness-link{margin-left:21px}.freshness-message p{font-size:11px}}

@@ -44,7 +44,9 @@ jobs:
           python scripts/validate-dashboard-site.py
           python scripts/validate-performance-analytics.py
           python scripts/validate-monitor-analytics.py
+          python scripts/validate-freshness.py
           node --check dashboard/app.js
+          node --check dashboard/health.js
           node --check dashboard/performance.js
           node --check dashboard/alerts.js
           node --check dashboard/benchmark.js
@@ -53,8 +55,8 @@ jobs:
       - name: Stage curated site only (never source PDFs or full private repo)
         run: |
           mkdir -p _site/data
-          cp dashboard/index.html dashboard/site.css dashboard/app.js dashboard/performance.js dashboard/alerts.js dashboard/benchmark.js dashboard/vehicles.js dashboard/geography.js dashboard/favicon.svg _site/
-          cp dashboard/data/overview.json dashboard/data/invits.json dashboard/data/assets.json dashboard/data/plazas.json dashboard/data/quality.json dashboard/data/performance.json dashboard/data/alerts.json dashboard/data/vehicles.json dashboard/data/geography.json _site/data/
+          cp dashboard/index.html dashboard/site.css dashboard/app.js dashboard/health.js dashboard/performance.js dashboard/alerts.js dashboard/benchmark.js dashboard/vehicles.js dashboard/geography.js dashboard/favicon.svg _site/
+          cp dashboard/data/overview.json dashboard/data/invits.json dashboard/data/assets.json dashboard/data/plazas.json dashboard/data/quality.json dashboard/data/performance.json dashboard/data/alerts.json dashboard/data/vehicles.json dashboard/data/geography.json dashboard/data/freshness.json _site/data/
           touch _site/.nojekyll
           test -s _site/index.html
           test -s _site/data/overview.json
