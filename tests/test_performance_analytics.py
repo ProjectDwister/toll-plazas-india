@@ -40,6 +40,14 @@ class PerformanceCalculations(unittest.TestCase):
         self.assertIsNone(result["collectionGrowthPct"])
         self.assertEqual(result["comparisonStatus"],"no_comparable_eligible_plazas")
 
+    def test_asset_transfer_is_not_an_unchanged_owner_comparison(self):
+        before={"nhai:1":self.record(10000000,trust="trust-a")}
+        after={"nhai:1":self.record(12000000,trust="trust-b")}
+        result=self.run_panel(after,before,level="asset")
+        self.assertEqual(result["validPairedPlazas"],0)
+        self.assertIsNone(result["collectionGrowthPct"])
+        self.assertEqual(result["comparisonStatus"],"no_comparable_eligible_plazas")
+
     def test_missing_amount_prevents_false_growth(self):
         now={"nhai:1":self.record(None)}
         old={"nhai:1":self.record(10000000)}

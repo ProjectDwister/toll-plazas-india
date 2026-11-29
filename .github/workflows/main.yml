@@ -76,6 +76,8 @@ jobs:
           python scripts/validate-dashboard-site.py
           python scripts/build-performance-analytics.py
           python scripts/validate-performance-analytics.py
+          python scripts/build-monitor-analytics.py
+          python scripts/validate-monitor-analytics.py
       - name: Commit validated data and asset analytics
         run: |
           git config user.name 'github-actions[bot]'

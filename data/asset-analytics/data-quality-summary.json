@@ -69,7 +69,7 @@
   },
   "source_sha256": {
     "data/traffic/coverage.csv": "7155de8f251ded24e3c0238488d52d86e1f322e154ed8805b3349c848806b355",
-    "data/asset-analytics/coverage.json": "b955094c4df85b706798dcf00194f31cdf63cd8f720d3379bb7ee90d17084841",
+    "data/asset-analytics/coverage.json": "1b44aca4988fc302d5c97dde4aeeca95fc6d006c6180fef14092fadf265b4fe5",
     "data/asset-analytics/coverage.csv": "d667e7856b7dd6c7d9c81999f95dc52248d1ed45ca52eee1461b16c9bf903cd4",
     "data/asset-analytics/invit-month.csv": "9ad46a2f6716f77d393af80632421fa89adce12bfae2f4484f7dd162ed725249",
     "data/asset-analytics/asset-month.csv": "9bf5dad31e82ea105181b2c762b99920eba790b5af78bf16824355a52a0e3202",

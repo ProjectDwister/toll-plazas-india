@@ -37,7 +37,7 @@ class DashboardBuildTests(unittest.TestCase):
         js = (ROOT / "dashboard/app.js").read_text()
         css = (ROOT / "dashboard/site.css").read_text()
         action = (ROOT / ".github/workflows/deploy-pages.yml").read_text()
-        for view in ("overview","invits","performance","assets","plazas","quality"):
+        for view in ("overview","alerts","benchmark","vehicles","geography","invits","performance","assets","plazas","quality"):
             self.assertIn('data-route="' + view + '"', home)
             self.assertIn('"' + view + '"', js)
         self.assertIn('source_pdf_unit_label', (ROOT / "scripts/build-dashboard-site.py").read_text())
@@ -46,11 +46,14 @@ class DashboardBuildTests(unittest.TestCase):
         self.assertIn('missing', js.lower())
         self.assertIn("No verified matched observations", js)
         self.assertIn("sourceRows", js)
-        for filename in ("overview.json","invits.json","assets.json","plazas.json","quality.json","performance.json"):
+        for filename in ("overview.json","invits.json","assets.json","plazas.json","quality.json","performance.json","alerts.json","vehicles.json","geography.json"):
             self.assertIn("dashboard/data/" + filename, action)
         self.assertNotIn("cp data/traffic", action)
         self.assertIn("actions/deploy-pages@v4", action)
         self.assertIn("dashboard/performance.js", action)
+        for filename in ("alerts.js","benchmark.js","vehicles.js","geography.js"):
+            self.assertIn("dashboard/"+filename, action)
+        self.assertIn("scripts/validate-monitor-analytics.py", action)
         self.assertIn("python scripts/validate-performance-analytics.py", action)
         self.assertIn('#performance', home)
 

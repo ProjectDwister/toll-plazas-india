@@ -72,3 +72,56 @@
 .insight-banner .btn:focus-visible,.performance-intro .select:focus-visible{outline:3px solid #0b9d8a;outline-offset:3px}
 @media(max-width:1070px){.insight-banner{align-items:flex-start;flex-direction:column}.eligibility-mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.insight-banner{padding:17px}.insight-banner strong{font-size:16px}.insight-banner .btn{width:100%}.eligibility-mini{gap:8px}.eligibility-mini .metric-card{padding:12px 10px}.eligibility-mini .metric-value{font-size:21px}.performance-intro .controlrow .field{min-width:100%;}.season-cell{height:38px}}
+
+
+/* === Toll collection monitoring / peer insights / source geography === */
+.sidebar .brand{margin-bottom:28px}.sidebar .navigation{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#30536a transparent}
+.sidebar .nav-link{flex-shrink:0}.sidebar .nav-alert .nav-glyph{color:#ffd194}
+.nav-alert.is-active{box-shadow:inset 3px 0 0 #e8ba72;background:#33445a;border-color:#59667a}
+.alerts-overview-link{display:flex;justify-content:space-between;align-items:center;gap:22px;padding:20px 24px;margin:0 0 16px;border:1px solid #e8d7b5;border-radius:14px;background:linear-gradient(110deg,#fff7e9 0%,#fffdf7 60%,#f5fbfa 100%)}
+.alerts-overview-link strong{font-size:17px;letter-spacing:-.2px;color:#604b22}
+.alerts-overview-link p{font-size:12px;line-height:1.65;color:#6a6f78;margin:7px 0 0;max-width:850px}
+.alerts-overview-link .btn{white-space:nowrap;min-height:42px}
+.filters-long .field{min-width:140px}.filters-long .field.wide{min-width:210px}
+.alert-info-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #e0eaf0;border-radius:12px;background:linear-gradient(120deg,#f5fafc,#fff);margin:14px 0;overflow:hidden}
+.alert-info-grid>div{padding:17px 20px;border-right:1px solid #e2ebf0;display:flex;flex-direction:column;gap:5px}
+.alert-info-grid>div:last-child{border-right:0}.alert-info-grid strong{font-size:23px;font-variant-numeric:tabular-nums;letter-spacing:-.7px}
+.alert-info-grid span{color:#7e8e9b;font-size:11px;font-weight:620}
+.alert-name{display:flex;flex-direction:column;gap:4px;max-width:250px}.alert-meta{color:#8a9aa7;font-weight:520;font-size:10px;letter-spacing:.15px;line-height:1.5}
+.alert-verification{display:inline-block;max-width:205px;font-size:11px;font-weight:650;line-height:1.45;color:#147b68}
+.alert-verification.partial{color:#a56d23}
+.alert-pager{padding:16px 0 0;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.alert-guidelines{display:flex;flex-direction:column;gap:15px;margin-top:18px}
+.alert-guidelines>div{position:relative;padding-left:24px}.alert-guidelines strong{font-size:13px}.alert-guidelines p{font-size:12px;color:#7b8d9d;line-height:1.6;margin:3px 0 0}
+.alert-guideline-dot{position:absolute;left:1px;top:5px;width:12px;height:12px;border-radius:50%;background:#7f9aab}
+.alert-guideline-dot.up{background:#13a992}.alert-guideline-dot.down{background:#d77864}.alert-guideline-dot.unknown{background:#96a3b0}
+.alert-checklist{margin-top:18px;padding-left:23px}.alert-checklist li{font-size:12px;line-height:1.7;color:#607789;padding-left:2px;margin:6px 0}
+.benchmark-chart-panel{min-height:250px}.benchmark-bars{display:flex;flex-direction:column;gap:20px;margin-top:24px}
+.benchmark-bars .bar-track{height:10px}.benchmark-bars .bar-label{font-size:12px}
+.bar-fill.negative{background:linear-gradient(90deg,#e6a28e,#c96d5c)}
+.benchmark-bars .foot-label{display:block;margin-top:4px}
+.vehicle-stack{width:100%;height:32px;border-radius:9px;overflow:hidden;display:flex;background:#e8eef3;margin:26px 0 20px}
+.vehicle-stack-piece{height:100%;position:relative;border-right:2px solid #fff;transition:width .15s}
+.vehicle-stack-piece:last-child{border-right:0}
+.vehicle-legend{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 16px}
+.vehicle-legend-item{display:flex;align-items:center;gap:9px;font-size:11px;color:#586f81;white-space:nowrap}
+.vehicle-legend-item strong{margin-left:auto;font-variant-numeric:tabular-nums;color:#1c4358;font-size:12px}
+.vehicle-swatch{width:10px;height:10px;flex:0 0 10px;border-radius:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.geo-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:16px;align-items:stretch}
+.geo-map-panel,.geo-table-panel{min-width:0}.geo-map{height:500px;background:#eef3f5;border-radius:11px;overflow:hidden;position:relative;border:1px solid #d9e5ec}
+.geo-map .leaflet-container{height:100%;background:#eef3f5}
+.geo-map .leaflet-control-attribution{font-size:9px}
+.map-source{font-size:10px;color:#7b90a2;line-height:1.65;margin-top:11px}
+.map-source a{color:#188581;text-decoration:underline}
+.geo-state-list{height:520px;overflow-y:auto;scrollbar-width:thin;border:1px solid #e5edf1;border-radius:9px;background:#fcfdfe}
+.geo-state-item{display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid #e7eef2;background:transparent;width:100%;padding:11px 12px;text-align:left;color:#29495e;transition:background .15s}
+.geo-state-item:last-child{border:0}.geo-state-item:hover{background:#f0f8f7}.geo-state-item.selected{background:#e4f5f2;border-left:3px solid #19a596}
+.geo-index{font-size:10px;color:#9aabb7;width:20px}.geo-state-name{font-size:12px;font-weight:730;flex:1}
+.geo-state-name small{font-size:10px;color:#7d92a3;display:block;font-weight:500;margin-top:4px}
+.geo-state-value{font-size:12px;font-variant-numeric:tabular-nums;font-weight:780;white-space:nowrap}
+.geo-actions{display:flex;justify-content:flex-end;margin:18px 0 6px}
+.geo-actions .btn{min-height:40px}
+@media(max-width:1220px){.geo-grid{grid-template-columns:1fr}.geo-state-list{height:350px}.vehicle-legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.sidebar .navigation{overflow-x:auto;overflow-y:hidden}.alert-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.alert-info-grid>div:nth-child(2){border-right:0}.alert-info-grid>div:nth-child(-n+2){border-bottom:1px solid #e2ebf0}}
+@media(max-width:650px){.alerts-overview-link{flex-direction:column;align-items:stretch;padding:16px}.alerts-overview-link .btn{width:100%}.vehicle-legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.geo-map{height:390px}.alert-info-grid strong{font-size:20px}.alert-info-grid>div{padding:13px 12px}.geo-state-list{height:320px}}
