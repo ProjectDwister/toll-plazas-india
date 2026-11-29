@@ -90,6 +90,7 @@ def verify(root):
 
     # Independent source row mapping, accepting no crosswalk replacements.
     source_plazas=defaultdict(dict)
+    source_names=defaultdict(lambda:defaultdict(list))
     state_by_uid={}
     for r in source_rows(root/"data/asset-analytics/plaza-register.csv"):
         if r["data_source"]=="nhai" and r["plaza_uid"]:
@@ -111,6 +112,7 @@ def verify(root):
         raw=originals[m][idx]
         total+=1
         okay((raw.get("source_row_id") or f"{m}:record:{idx+1}")==row["input_row_id"],"Raw row index mismatch")
+        source_names[m][row["source_identity_id"]].append(row)
         if row["identity_status"]!="accepted":continue
         if row["duplicate_plaza_month"].lower()=="true":
             duplicates+=1
@@ -183,6 +185,23 @@ def verify(root):
                 if now is None or past is None or past<=0:continue
                 if abs((now/past-1)*100)>Decimal(10):
                     expected.add((m,period,"plaza",uid))
+    for m in months:
+        for period,delta in (("mom",-1),("yoy",-12)):
+            earlier=source_names.get(shift(m,delta),{})
+            for sid,current in source_names[m].items():
+                before=earlier.get(sid,[])
+                if len(current)!=1 or len(before)!=1:
+                    continue
+                c,p=current[0],before[0]
+                both_accepted=(c["identity_status"]==p["identity_status"]=="accepted"
+                    and c["duplicate_plaza_month"].lower()!="true"
+                    and p["duplicate_plaza_month"].lower()!="true"
+                    and c["plaza_uid"]==p["plaza_uid"] and c["plaza_uid"])
+                if both_accepted:continue
+                n=dec(c["total_collection_amount_reported"])
+                old=dec(p["total_collection_amount_reported"])
+                if n is not None and old is not None and old>0 and abs((n/old-1)*100)>Decimal(10):
+                    expected.add((m,period,"source",sid))
     for name,kind in (("portfolios","invit"),("assets","asset"),("national","national")):
         for p in performance[name]:
             if p["collectionGrowthPct"] is None or abs(Decimal(p["collectionGrowthPct"]))<=Decimal(10):continue
@@ -200,7 +219,17 @@ def verify(root):
         okay(abs(delta)>Decimal(10) and dec(a["changePct"])==delta,"False or incorrect alert fluctuation "+str(key))
         okay(dec(a["changeCr"])==(now-old)/CR,"Alert rupee delta not source-aligned "+str(key))
         okay(a["direction"]==("up" if delta>0 else "down"),"Incorrect alert direction")
-        if a["entityType"]=="plaza":
+        if a["entityType"]=="source":
+            c=source_names[a["month"]][a["id"]]
+            p=source_names[shift(a["month"],-1 if a["period"]=="mom" else -12)][a["id"]]
+            okay(len(c)==len(p)==1,"Ambiguous source-only identity flagged")
+            okay(now==dec(c[0]["total_collection_amount_reported"])
+                 and old==dec(p[0]["total_collection_amount_reported"]),
+                 "Source-only alert did not come from original monthly source cells")
+            okay(a["qualification"]=="unverified_ihmcl_reported_identity"
+                 and a.get("invitId") is None and a.get("assetId") is None,
+                 "Unverified source-only identity received a legal owner")
+        elif a["entityType"]=="plaza":
             curr=source_plazas[a["month"]][a["id"]]
             prev=source_plazas[shift(a["month"],-1 if a["period"]=="mom" else -12)][a["id"]]
             okay(now==dec(curr["total_collection_amount_reported"]) and old==dec(prev["total_collection_amount_reported"]),
@@ -226,10 +255,14 @@ def verify(root):
          f"missing_sample={list(expected-found)[:3]} extra_sample={list(found-expected)[:3]}")
     latest=months[-1]
     counted=sum(x["month"]==latest for x in alerts["alerts"])
+    source_alerts=sum(x["entityType"]=="source" for x in alerts["alerts"])
+    okay(source_alerts==alerts["provisionalSourceOnlyAlertCount"],
+         "Unverified IHMCL name-based alerts not explicitly counted")
     okay(counted==alerts["latestTotals"]["count"],"Latest alert count incorrect")
     return {"status":"passed","months":len(months),"sourceRows":observed,
             "acceptedPhysicalPlazaRows":accepted,"excludedDuplicates":duplicates,
             "alerts":len(found),"latestAlerts":counted,
+            "provisionalSourceOnlyAlerts":source_alerts,
             "nationalVehicleCells":len(ncls),
             "stateMonthRows":len(geo),
             "invitVehicleCells":len(vehicles["invits"]),
