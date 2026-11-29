@@ -39,11 +39,13 @@ def check(cond, message):
 
 def check_money(raw, converted, prefix, factor, per_crore, *, missing_allowed=False):
     amount = as_decimal(raw)
-    expected_inr = plain(amount * factor) if amount is not None else ""
-    expected_crore = plain(amount * factor / per_crore) if amount is not None else ""
+    expected_inr = amount * factor if amount is not None else None
+    expected_crore = amount * factor / per_crore if amount is not None else None
     name_inr, name_crore = prefix + "_inr", prefix + "_crore"
-    check(converted.get(name_inr, "") == expected_inr, "Invalid INR conversion: " + prefix)
-    check(converted.get(name_crore, "") == expected_crore, "Invalid crore conversion: " + prefix)
+    # Exact numeric equality, not string equality: 1.0000000 and 1 are
+    # equal INR crore values, even though Decimal preserves differing scales.
+    check(as_decimal(converted.get(name_inr, "")) == expected_inr, "Invalid INR conversion: " + prefix)
+    check(as_decimal(converted.get(name_crore, "")) == expected_crore, "Invalid crore conversion: " + prefix)
     if missing_allowed:
         check(raw == "" or raw is None, "Missingness inconsistency: " + prefix)
 
