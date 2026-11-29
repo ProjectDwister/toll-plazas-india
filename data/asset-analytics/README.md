@@ -18,14 +18,12 @@ Reporting period: **2022-01–2026-10**. Registry evidence checked through **202
 - [Plaza identity crosswalk](plaza-crosswalk.csv), [plaza-to-asset evidence](plaza-asset-links.csv)
 - [All enriched source rows](plaza-month.csv)
 - [Asset monthly observations](asset-month.csv), [InvIT monthly attribution](invit-month.csv)
-- [Asset monthly figures in INR and ₹ crore](asset-month-inr.csv), [InvIT monthly figures in INR and ₹ crore](invit-month-inr.csv)
-- [Independent INR conversion audit](currency-validation.json)
 - [Monthly coverage](coverage.csv), [unresolved mapping review](mapping-review.csv)
 - [Full registry and evidence](asset-master.json), [validation](validation.json)
 
 ## Interpretation
 
-Original source records retain `amount_unit: unspecified` because the PDF headings do not state the currency. For **analysis**, the repository owner has confirmed that 1 source amount unit = ₹1 (INR). The new INR companion exports include unrounded rupee and ₹ crore columns, calculated using exact decimal arithmetic (₹1 crore = ₹1,00,00,000). This distinction and its provenance are recorded in [analysis-currency.json](../../config/analysis-currency.json). ETC figures are not audited revenue, all-mode toll income, distributable cash flow or equity-share allocations.
+Amounts are unscaled ETC source collections with the source unit attached. They are not audited revenue, all-mode toll income, distributable cash flow or equity-share allocations.
 
 Known subtotals include only accepted source rows. Complete asset totals require an evidenced complete plaza inventory, every expected plaza observed and no missing source totals. Complete portfolio totals additionally require an evidenced complete historical portfolio. Empty complete-total cells mean unknown, not zero.
 
