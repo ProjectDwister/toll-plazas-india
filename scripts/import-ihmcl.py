@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Import IHMCL's vehicle-class monthly ETC PDF without guessing units or IDs.
+"""Import IHMCL's monthly ETC reports without guessing units or plaza IDs.
 
-Optional dependency: pdfplumber>=0.11,<0.12. All extraction and validation finish
-before any output is written. This deliberately rejects changed table schemas.
+Supports an individual PDF or all missing linked months, including year ZIPs.
+Extraction and validation finish before each report is published.
 """
 from __future__ import annotations
 
@@ -20,6 +20,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse
 from urllib.request import Request, urlopen
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 INDEX_URL = "https://ihmcl.co.in/etc-transaction-reports/"
 USER_AGENT = "toll-plazas-india/2.0 (public ETC research; https://github.com/ProjectDwister/toll-plazas-india)"
@@ -288,11 +291,13 @@ def write_outputs(output_dir, records, metadata, overwrite=False, source_pdf=Non
         files += ("source.pdf",)
     if not overwrite and any((target / name).exists() for name in files):
         raise ValueError(f"Output exists at {target}; review revisions and use --overwrite if intended")
-    target.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=target, prefix=".ihmcl-") as tmp:
+    new_directory = not target.exists()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    staging_parent = target.parent if new_directory else target
+    with tempfile.TemporaryDirectory(dir=staging_parent, prefix=".ihmcl-") as tmp:
         tmp_path = Path(tmp)
         with (tmp_path / files[0]).open("w", encoding="utf-8", newline="") as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(records[0]))
+            writer = csv.DictWriter(stream, fieldnames=list(dict.fromkeys(key for row in records for key in row)))
             writer.writeheader()
             # Preserve exact source text in JSON; neutralize spreadsheet formulas
             # in text labels when the CSV is opened interactively in Excel.
@@ -306,8 +311,13 @@ def write_outputs(output_dir, records, metadata, overwrite=False, source_pdf=Non
         (tmp_path / files[2]).write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if source_pdf is not None:
             (tmp_path / "source.pdf").write_bytes(source_pdf)
-        for name in files:
-            (tmp_path / name).replace(target / name)
+        if new_directory:
+            if target.exists():
+                raise ValueError(f"Output appeared concurrently at {target}; refusing to overwrite it")
+            tmp_path.rename(target)
+        else:
+            for name in files:
+                (tmp_path / name).replace(target / name)
 
 
 def main(argv=None):
@@ -315,6 +325,7 @@ def main(argv=None):
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--pdf", type=Path, help="Local original PDF; requires --source-url for provenance")
     source.add_argument("--latest", action="store_true", help="Discover latest PDF from the official ETC section")
+    source.add_argument("--missing", action="store_true", help="Discover all linked reports and import missing months, including ZIP archives")
     parser.add_argument("--source-url", help="Explicit official PDF URL, or provenance URL for --pdf")
     parser.add_argument("--month", help="Expected reporting month YYYY-MM (checked against every row)")
     target = parser.add_mutually_exclusive_group()
@@ -323,6 +334,11 @@ def main(argv=None):
     parser.add_argument("--amount-unit", choices=("unspecified", "INR"), default="unspecified")
     parser.add_argument("--unit-source-url", help="Evidence for an explicit INR declaration; never inferred by the importer")
     parser.add_argument("--overwrite", action="store_true", help="Replace an existing month's files after reviewing a source revision")
+    parser.add_argument("--start-month", default="2022-01", help="First month for --missing, inclusive (default: 2022-01)")
+    parser.add_argument("--end-month", help="Last month for --missing; defaults to the latest published report")
+    parser.add_argument("--cache-dir", type=Path, help="Reuse checked source downloads; default is a temporary cache")
+    parser.add_argument("--archive-member", help="Original PDF member name when a local PDF came from an official ZIP")
+    parser.add_argument("--archive-sha256", help="SHA-256 of that original ZIP archive")
     args = parser.parse_args(argv)
     if args.month and not re.fullmatch(r"20\d{2}-(?:0[1-9]|1[0-2])", args.month):
         parser.error("--month must be YYYY-MM")
@@ -332,6 +348,21 @@ def main(argv=None):
         parser.error("--unit-source-url requires an explicit --amount-unit")
     if args.unit_source_url and urlparse(args.unit_source_url).scheme not in ("http", "https"):
         parser.error("--unit-source-url must be an HTTP(S) evidence URL")
+    if bool(args.archive_member) != bool(args.archive_sha256):
+        parser.error("Archive provenance requires both --archive-member and --archive-sha256")
+    if args.archive_sha256 and not re.fullmatch(r"[0-9a-f]{64}", args.archive_sha256):
+        parser.error("--archive-sha256 must be a lowercase SHA-256 digest")
+    if args.missing:
+        if args.source_url or args.month or args.output_dir or args.archive_member:
+            parser.error("--missing uses --start-month/--end-month and --output-root, not a single source or output directory")
+        if args.amount_unit != "unspecified":
+            parser.error("Bulk imports retain report-specific units; apply independent unit evidence one report at a time")
+        from ihmcl_backfill import run_backfill
+        if args.cache_dir:
+            return run_backfill(args, write_outputs)
+        with tempfile.TemporaryDirectory(prefix="ihmcl-cache-") as cache:
+            args.cache_dir = Path(cache)
+            return run_backfill(args, write_outputs)
     if args.latest and args.source_url:
         parser.error("Use either --latest or --source-url")
     if not args.latest and not args.source_url:
@@ -345,6 +376,19 @@ def main(argv=None):
             raise ValueError(f"Latest official link is {discovered_month}, not {expected_month}")
         expected_month = discovered_month
     official_url(source_url)
+    if urlparse(source_url).path.lower().endswith(".zip") and not (args.pdf and args.archive_member):
+        parser.error("An individual ZIP-member import needs --pdf, --month, --archive-member and --archive-sha256")
+    if args.archive_member and (not args.pdf or not urlparse(source_url).path.lower().endswith(".zip")):
+        parser.error("Archive provenance applies to a local PDF from an official ZIP source URL")
+    # Establish the reporting period before accepting an existing checksum. In
+    # particular, a named ZIP member must agree with an explicit --month.
+    from ihmcl_sources import report_month
+    if args.archive_member or expected_month is None:
+        filename_month = report_month(args.archive_member or urlparse(source_url).path)
+        if expected_month and filename_month != expected_month:
+            raise ValueError(f"Source filename month {filename_month} does not match {expected_month}")
+        expected_month = filename_month
+    from ihmcl_backfill import existing_report, import_one
     body = args.pdf.read_bytes() if args.pdf else download(source_url)
     if not args.pdf:
         downloaded_at = datetime.now(timezone.utc).isoformat()
@@ -355,40 +399,34 @@ def main(argv=None):
     known_target = args.output_dir or (args.output_root / expected_month if expected_month else None)
     if known_target and (known_target / "source-metadata.json").exists() and not args.overwrite:
         old = json.loads((known_target / "source-metadata.json").read_text(encoding="utf-8"))
+        if not isinstance(old, dict):
+            raise ValueError("Existing source metadata must be an object")
         if expected_month and old.get("month") != expected_month:
             raise ValueError(f"Existing output month {old.get('month')} does not match {expected_month}")
-        if old.get("source_pdf_sha256") == checksum and old.get("amount_unit") == args.amount_unit and old.get("unit_source_url") == args.unit_source_url:
+        same_declaration = ((args.amount_unit == "unspecified" and args.unit_source_url is None)
+                            or (old.get("amount_unit") == args.amount_unit and old.get("unit_source_url") == args.unit_source_url))
+        if old.get("source_pdf_sha256") == checksum and same_declaration:
             restored = preserve_source_pdf(known_target, body, checksum)
+            # A matching PDF cannot establish that the stored rows and metadata
+            # remain intact. Validate the full bundle, including a restored PDF.
+            old = existing_report(known_target, expected_month)
             append_step_summary("unchanged", old)
             print(json.dumps({"status": "unchanged", "month": old["month"], "source_url": source_url, "output_dir": str(known_target), "source_pdf_restored": restored}))
             return 0
+    source_details = {"month": expected_month, "source_url": source_url, "source_downloaded_at": downloaded_at}
+    if args.archive_member:
+        source_details.update({"archive_url": source_url, "archive_member": args.archive_member,
+                               "archive_sha256": args.archive_sha256})
     with tempfile.NamedTemporaryFile(suffix=".pdf") as tmp:
         tmp.write(body)
         tmp.flush()
-        records, page_count = extract_pdf(tmp.name, source_url, args.amount_unit, expected_month)
-    month = records[0]["month"]
-    output_dir = args.output_dir or args.output_root / month
-    metadata = {
-        "schema_version": 1,
-        "month": month,
-        "source_url": source_url,
-        "source_index_url": INDEX_URL,
-        "source_pdf_sha256": checksum,
-        "source_downloaded_at": downloaded_at,
-        "imported_at": datetime.now(timezone.utc).isoformat(),
-        "page_count": page_count,
-        "plaza_rows": len(records),
-        "vehicle_classes": list(VEHICLE_CLASSES),
-        "amount_unit": args.amount_unit,
-        "unit_status": "not_labelled_in_report" if args.amount_unit == "unspecified" else "explicit_declaration_with_evidence",
-        "unit_source_url": args.unit_source_url,
-        "total_etc_transaction_count": sum(r["total_etc_transaction_count"] for r in records),
-        "total_collection_amount_reported": format(sum((Decimal(r["total_collection_amount_reported"]) for r in records), Decimal(0)), "f"),
-        "warnings": WARNINGS,
-    }
-    write_outputs(output_dir, records, metadata, args.overwrite, source_pdf=body)
-    append_step_summary("imported", metadata)
-    print(json.dumps({"status": "imported", "month": month, "plaza_rows": len(records), "page_count": page_count, "amount_unit": args.amount_unit, "output_dir": str(output_dir)}))
+        output_dir = args.output_dir or args.output_root / expected_month
+        status, metadata = import_one(tmp.name, source_details, output_dir, write_outputs,
+                                      amount_unit=args.amount_unit, unit_source_url=args.unit_source_url,
+                                      overwrite=args.overwrite)
+    append_step_summary(status, metadata)
+    print(json.dumps({"status": status, "month": expected_month, "plaza_rows": metadata["plaza_rows"],
+                      "page_count": metadata["page_count"], "amount_unit": metadata["amount_unit"], "output_dir": str(output_dir)}))
     return 0
 
 

@@ -23,6 +23,32 @@ def pages(*rows):
     return [(1, [[ihmcl.HEADER] + list(rows)])]
 
 
+def replay_bundle(root, output_name="output"):
+    """A complete consistent bundle for exercising the real integrity validator."""
+    import fitz
+
+    root = Path(root)
+    records = ihmcl.parse_tables(pages(ROW), SOURCE)
+    with fitz.open() as document:
+        page = document.new_page(width=2000, height=200)
+        page.insert_text((20, 30), " ".join(ihmcl.HEADER), fontsize=8)
+        page.insert_text((20, 50), " ".join(ROW), fontsize=8)
+        body = document.tobytes()
+    pdf = root / "downloaded.pdf"
+    pdf.write_bytes(body)
+    metadata = {
+        "schema_version": 1, "source_pdf_sha256": hashlib.sha256(body).hexdigest(),
+        "month": "2026-10", "amount_unit": "unspecified", "unit_source_url": None,
+        "unit_status": "not_labelled_in_report", "source_url": SOURCE,
+        "page_count": 1, "plaza_rows": 1, "vehicle_classes": list(ihmcl.VEHICLE_CLASSES),
+        "total_etc_transaction_count": records[0]["total_etc_transaction_count"],
+        "total_collection_amount_reported": records[0]["total_collection_amount_reported"],
+    }
+    output = root / output_name
+    ihmcl.write_outputs(output, records, metadata, source_pdf=body)
+    return output, pdf, metadata
+
+
 class ParseTests(unittest.TestCase):
     def test_actual_official_row_keeps_amount_unscaled_and_transactions_distinct(self):
         record = ihmcl.parse_tables(pages(ROW), SOURCE)[0]
@@ -131,39 +157,95 @@ class OutputTests(unittest.TestCase):
             self.assertEqual((Path(tmp) / "source.pdf").read_bytes(), revision)
 
     def test_unchanged_check_restores_missing_pdf_and_keeps_existing_data(self):
-        body = b"%PDF-fixture-only-checksum"
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            output = root / "output"
-            output.mkdir()
-            pdf = root / "downloaded.pdf"
-            pdf.write_bytes(body)
-            metadata = {
-                "source_pdf_sha256": hashlib.sha256(body).hexdigest(),
-                "month": "2026-10", "amount_unit": "unspecified", "unit_source_url": None,
-                "source_url": SOURCE, "plaza_rows": 1274,
-            }
-            metadata_text = json.dumps(metadata)
-            (output / "source-metadata.json").write_text(metadata_text)
-            (output / "etc-traffic.csv").write_text("existing CSV")
-            (output / "etc-traffic.json").write_text("existing JSON")
+            output, pdf, _ = replay_bundle(root)
+            (output / "source.pdf").unlink()
+            original = {path.name: path.read_bytes() for path in output.iterdir()}
             summary = root / "summary.md"
             arguments = ["--pdf", str(pdf), "--source-url", SOURCE, "--month", "2026-10", "--output-dir", str(output)]
             with patch.dict(ihmcl.os.environ, {"GITHUB_STEP_SUMMARY": str(summary)}), redirect_stdout(io.StringIO()):
                 self.assertEqual(ihmcl.main(arguments), 0)
                 archived_stat = (output / "source.pdf").stat().st_mtime_ns
                 self.assertEqual(ihmcl.main(arguments), 0)
-            self.assertEqual((output / "source.pdf").read_bytes(), body)
+            self.assertEqual((output / "source.pdf").read_bytes(), pdf.read_bytes())
             self.assertEqual((output / "source.pdf").stat().st_mtime_ns, archived_stat)
-            self.assertEqual((output / "source-metadata.json").read_text(), metadata_text)
-            self.assertEqual((output / "etc-traffic.csv").read_text(), "existing CSV")
-            self.assertEqual((output / "etc-traffic.json").read_text(), "existing JSON")
+            for name, body in original.items():
+                self.assertEqual((output / name).read_bytes(), body)
             text = summary.read_text()
             self.assertIn("PDF checksum unchanged", text)
             self.assertIn("2026-10", text)
-            self.assertIn("1274", text)
+            self.assertIn("1", text)
             self.assertIn(SOURCE, text)
             self.assertIn("without scaling", text)
+
+    def test_replay_infers_month_before_locating_existing_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            output, pdf, _ = replay_bundle(root, output_name="2026-10")
+            original = {path.name: path.read_bytes() for path in output.iterdir()}
+            stdout = io.StringIO()
+            with redirect_stdout(stdout):
+                self.assertEqual(ihmcl.main([
+                    "--pdf", str(pdf), "--source-url", SOURCE, "--output-root", str(root),
+                ]), 0)
+            self.assertEqual(json.loads(stdout.getvalue())["status"], "unchanged")
+            self.assertEqual(json.loads(stdout.getvalue())["month"], "2026-10")
+            self.assertEqual({path.name: path.read_bytes() for path in output.iterdir()}, original)
+
+    def test_same_checksum_cannot_bypass_inferred_month_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output, pdf, _ = replay_bundle(tmp)
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                ihmcl.main([
+                    "--pdf", str(pdf), "--source-url", SOURCE.replace("Oct-2026", "Nov-2026"),
+                    "--output-dir", str(output),
+                ])
+
+    def test_archive_member_must_agree_with_requested_month_before_replay(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output, pdf, _ = replay_bundle(tmp)
+            with self.assertRaisesRegex(ValueError, "Source filename month 2026-11 does not match 2026-10"):
+                ihmcl.main([
+                    "--pdf", str(pdf), "--source-url", "https://ihmcl.co.in/reports/2026.zip",
+                    "--month", "2026-10", "--output-dir", str(output),
+                    "--archive-member", "Reports/November-2026.pdf", "--archive-sha256", "a" * 64,
+                ])
+
+    def test_same_checksum_replay_validates_each_stored_output(self):
+        for damaged in ("csv", "json", "metadata", "missing_csv", "pdf"):
+            with self.subTest(damaged=damaged), tempfile.TemporaryDirectory() as tmp:
+                output, pdf, _ = replay_bundle(tmp)
+                if damaged == "csv":
+                    path = output / "etc-traffic.csv"
+                    path.write_text(path.read_text().replace("Kherki Daula", "Altered plaza"))
+                elif damaged == "json":
+                    path = output / "etc-traffic.json"
+                    payload = json.loads(path.read_text())
+                    payload["records"][0]["car_jeep_etc_transaction_count"] += 1
+                    path.write_text(json.dumps(payload))
+                elif damaged == "metadata":
+                    path = output / "source-metadata.json"
+                    metadata = json.loads(path.read_text())
+                    metadata["plaza_rows"] += 1
+                    path.write_text(json.dumps(metadata))
+                    payload_path = output / "etc-traffic.json"
+                    payload = json.loads(payload_path.read_text())
+                    payload["source"] = metadata
+                    payload_path.write_text(json.dumps(payload))
+                elif damaged == "missing_csv":
+                    (output / "etc-traffic.csv").unlink()
+                else:
+                    (output / "source.pdf").write_bytes(b"%PDF-a-different-report")
+                original = {path.name: path.read_bytes() for path in output.iterdir()}
+                summary = Path(tmp) / "summary.md"
+                with patch.dict(ihmcl.os.environ, {"GITHUB_STEP_SUMMARY": str(summary)}), self.assertRaises(ValueError):
+                    ihmcl.main([
+                        "--pdf", str(pdf), "--source-url", SOURCE,
+                        "--month", "2026-10", "--output-dir", str(output),
+                    ])
+                self.assertFalse(summary.exists())
+                self.assertEqual({path.name: path.read_bytes() for path in output.iterdir()}, original)
 
     def test_conflicting_archived_source_is_never_silently_replaced(self):
         with tempfile.TemporaryDirectory() as tmp:
