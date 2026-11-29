@@ -225,7 +225,8 @@ def run(root):
         if r["input_row_id"]!=expected_id:
             raise ValueError("Raw input row ID changed / ordering mismatch")
         for name in ("plaza_name_reported","piu_reported","ro_reported"):
-            if source.get(name)!=r.get(name):
+            # CSV serializes source JSON null identity cells as empty strings.
+            if (source.get(name) or "")!=(r.get(name) or ""):
                 raise ValueError("Source identity unexpectedly changed: "+name)
         if money(source.get("total_collection_amount_reported"))!=money(r["total_collection_amount_reported"]):
             raise ValueError("Source amount changed before segmentation")
