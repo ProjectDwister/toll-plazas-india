@@ -3,7 +3,7 @@ name: Build verified asset and InvIT analytics
 on:
   workflow_dispatch:
   push:
-    branches: ['work/asset-invit-mapping', 'work/quality-identity-dashboard-20261129']
+    branches: ['work/asset-invit-mapping', 'work/quality-identity-dashboard-20261129', 'work/inr-analytical-currency-20261129']
     paths:
       - 'config/**'
       - 'scripts/**'
@@ -52,6 +52,8 @@ jobs:
         run: python scripts/validate-asset-analytics.py --report data/asset-analytics/validation.json
       - name: Prepare financial QA, NETC review and static dashboard
         run: python scripts/build-quality-dashboard.py
+      - name: Independently validate INR and crore analysis values
+        run: python scripts/validate-analysis-currency.py
       - name: Verify that original traffic files are unchanged
         run: |
           python scripts/validate-traffic.py --root data/traffic --baseline "$RUNNER_TEMP/traffic-baseline.json"

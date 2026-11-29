@@ -71,6 +71,7 @@ jobs:
           python scripts/build-asset-analytics.py
           python scripts/validate-asset-analytics.py --report data/asset-analytics/validation.json
           python scripts/build-quality-dashboard.py
+          python scripts/validate-analysis-currency.py
       - name: Commit validated data and asset analytics
         run: |
           git config user.name 'github-actions[bot]'

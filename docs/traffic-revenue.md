@@ -176,9 +176,11 @@ applied. Existing output requires `--overwrite` to change this declaration.
 
 ### Unit review: 29 November 2026
 
-**Working interpretation: the raw amounts are Indian rupees (INR). This is
-corroborated by IHMCL's historical reporting convention, but the October 2026
-vehicle-class PDF does not explicitly confirm its scale.**
+**The project owner explicitly confirmed on 29 November 2026 that the
+source amounts are in Indian rupees (INR), and has directed the project to use
+that unit for analytical reporting. Thus 1 imported amount unit = ₹1.**
+This is an owner-confirmed analytical assumption, not an explicit INR label in
+each source vehicle-class PDF. The raw source files remain unchanged.
 
 [IHMCL's Corrigendum 10, dated 11 November 2020](https://ihmcl.co.in/wp-content/uploads/2020/11/Corrigendum10.pdf),
 page 3, describes monthly ETC value/amount for each fee plaza as "in Rs." and
@@ -194,11 +196,20 @@ Rs. 56.52 per reported transaction and Rs. 2.105261 crore for the month.
 The average is a plausibility check, not an advertised toll tariff or
 independent proof of the unit.
 
-The imported files therefore retain `amount_unit: "unspecified"` and the
-original amounts. Any calculation using the working INR interpretation must
-be identified as provisional; conversion to crore is
-`raw_amount / 10,000,000`. This review does not label the October dataset, or
-future reports, as having a verified monetary unit.
+The original imports therefore retain `amount_unit: "unspecified"` and their
+numeric values exactly. The **analytical** unit, stored separately in
+[`config/analysis-currency.json`](../config/analysis-currency.json), is now
+`INR` with provenance `project_owner_explicit_confirmation`. Derived columns
+in [asset-month-inr.csv](../data/asset-analytics/asset-month-inr.csv),
+[invit-month-inr.csv](../data/asset-analytics/invit-month-inr.csv) and
+[source-financial-quality.csv](../data/asset-analytics/source-financial-quality.csv)
+show both rupees and ₹ crore. Exact conversion is
+`₹ crore = INR / 10,000,000` (₹1 crore = ₹1,00,00,000).
+[Independent currency validation](../data/asset-analytics/currency-validation.json)
+reconciles every conversion to unchanged source totals. Missing collection
+values remain missing, not zero. A source-PDF currency label is **still not
+claimed** by the import metadata; a future conflicting report unit requires
+manual review rather than automatic reinterpretation.
 
 ### Scope of the reported metrics
 
@@ -290,4 +301,4 @@ example `--start 2026-10 --end 2026-10`.
 
 ## Financial quality follow-up, November 29, 2026
 
-The additional [source financial QA index](../data/asset-analytics/source-financial-quality.csv) tracks, for every imported month, the number of missing collection totals, known subtotal, total-versus-vehicle-class disagreements, original report URL and its stated amount unit. The [quality summary](../data/asset-analytics/data-quality-summary.json) aggregates exceptions and input checksums. Neither process edits original PDFs or historical CSV/JSON amounts; missing values remain unknown rather than zero. All analytics continue to use original, **unscaled** IHMCL amount fields with `amount_unit: unspecified`, despite the plausible rupee interpretation. A monthly VC-wise PDF explicitly declaring the units or direct official confirmation is needed before promoting an assumption to a verified unit.
+The additional [source financial QA index](../data/asset-analytics/source-financial-quality.csv) tracks, for every imported month, the number of missing collection totals, known subtotal, total-versus-vehicle-class disagreements, original report URL and its stated amount unit. The [quality summary](../data/asset-analytics/data-quality-summary.json) aggregates exceptions and input checksums. Neither process edits original PDFs or historical CSV/JSON amounts; missing values remain unknown rather than zero. Raw IHMCL files retain unscaled amounts with original report label `unspecified`; **derived** financial QA and dashboard now use owner-confirmed INR and ₹ crore as separate analytical fields. Neither analysis changes source metadata or asserts the PDFs printed INR.
