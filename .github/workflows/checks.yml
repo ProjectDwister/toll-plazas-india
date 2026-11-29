@@ -30,3 +30,7 @@ jobs:
         run: |
           node --check dashboard/app.js
           node --check dashboard/performance.js
+          node --check dashboard/alerts.js
+          node --check dashboard/benchmark.js
+          node --check dashboard/vehicles.js
+          node --check dashboard/geography.js

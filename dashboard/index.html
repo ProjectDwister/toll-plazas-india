@@ -8,6 +8,12 @@
 <title>India Toll Intelligence | ProjectDwister</title>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="./alerts.js" defer></script>
+<script src="./benchmark.js" defer></script>
+<script src="./vehicles.js" defer></script>
+<script src="./geography.js" defer></script>
 <script src="./performance.js" defer></script>
 <script src="./app.js" defer></script>
 </head>
@@ -21,10 +27,14 @@
     <div class="side-section-label">ANALYTICS WORKSPACE</div>
     <nav class="navigation" aria-label="Dashboard navigation">
       <a class="nav-link is-active" href="#overview" data-route="overview" aria-current="page"><span aria-hidden="true" class="nav-glyph">◫</span><span>Overview</span></a>
-      <a class="nav-link" href="#invits" data-route="invits"><span aria-hidden="true" class="nav-glyph">▦</span><span>InvIT portfolios</span></a>
+      <a class="nav-link nav-alert" href="#alerts" data-route="alerts"><span aria-hidden="true" class="nav-glyph">◇</span><span>Toll collection alerts</span></a>
+      <a class="nav-link" href="#benchmark" data-route="benchmark"><span aria-hidden="true" class="nav-glyph">▥</span><span>InvIT benchmarking</span></a>
       <a class="nav-link" href="#performance" data-route="performance"><span aria-hidden="true" class="nav-glyph">↗</span><span>Performance lab</span></a>
+      <a class="nav-link" href="#invits" data-route="invits"><span aria-hidden="true" class="nav-glyph">▦</span><span>InvIT portfolios</span></a>
       <a class="nav-link" href="#assets" data-route="assets"><span aria-hidden="true" class="nav-glyph">≋</span><span>Road assets</span></a>
       <a class="nav-link" href="#plazas" data-route="plazas"><span aria-hidden="true" class="nav-glyph">⌖</span><span>Toll plazas</span></a>
+      <a class="nav-link" href="#vehicles" data-route="vehicles"><span aria-hidden="true" class="nav-glyph">▤</span><span>Vehicle-class mix</span></a>
+      <a class="nav-link" href="#geography" data-route="geography"><span aria-hidden="true" class="nav-glyph">◎</span><span>State geography</span></a>
       <a class="nav-link" href="#quality" data-route="quality"><span aria-hidden="true" class="nav-glyph">◈</span><span>Data quality</span></a>
     </nav>
     <div class="sidebar-bottom">

@@ -1,15 +1,20 @@
 /* India Toll Intelligence — dependency-free, source-qualified GitHub Pages frontend. */
 "use strict";
 const ROOT = document.getElementById("main");
-const ROUTES = ["overview","invits","performance","assets","plazas","quality"];
-const TITLES = {overview:"Overview",invits:"InvIT portfolios",performance:"Performance lab",assets:"Road assets",plazas:"Toll plazas",quality:"Data quality"};
+const ROUTES = ["overview","alerts","benchmark","vehicles","geography","invits","performance","assets","plazas","quality"];
+const TITLES = {overview:"Overview",alerts:"Toll collection alerts",benchmark:"InvIT benchmarking",vehicles:"Vehicle-class analysis",geography:"State geography",invits:"InvIT portfolios",performance:"Performance lab",assets:"Road assets",plazas:"Toll plazas",quality:"Data quality"};
 const cache = new Map();
 const STATE = {
   year:"all",series:"collection",trust:"irb-invit-fund",asset:"",
   assetMode:"all",assetTrust:"all",assetSearch:"",
   plaza:"",plazaSearch:"",plazaState:"all",plazaMapped:false,
   reviewPriority:"all",reviewSearch:"",route:"overview",
-  performanceScope:"national",performancePeriod:"yoy",performanceMonth:"",performanceId:""
+  performanceScope:"national",performancePeriod:"yoy",performanceMonth:"",performanceId:"",
+  alertMonth:"",alertPeriod:"yoy",alertEntity:"all",alertDirection:"all",alertConfidence:"all",
+  alertSort:"absAmount",alertMinChange:"10",alertSearch:"",
+  benchmarkMonth:"",benchmarkPeriod:"yoy",benchmarkMetric:"collectionGrowthPct",benchmarkMin:"1",
+  vehicleMonth:"",vehicleScope:"national",vehicleMetric:"collection",vehicleClass:"car_jeep",vehicleId:"",
+  geoMonth:"",geoMetric:"collection",geoState:""
 };
 let VIEW_TOKEN=0;
 let PLAZA_INDEX=null;
@@ -137,7 +142,8 @@ function renderOverview(o,inv){
     metricCard("NHAI IDENTITY COVERAGE",number(latest.linkedPct,2)+"%","Matched source rows in latest month","grey")+
     "</div>";
   ROOT.innerHTML=head("TRAFFIC MONITOR","National toll overview","Monthly FASTag transactions and reported ETC collections, with source completeness and identity coverage retained.",badge(o.manifest.start+" to "+o.manifest.end,"ok"))+
-    cards+'<div class="insight-banner"><div><div class="banner-kicker">NEW · EVIDENCE-GATED ANALYTICS</div><strong>How much is traffic translating into collections?</strong><p>Latest complete ETC observations: '+(amountPerTxn===null?"no amount per transaction available":"₹"+escapeHTML(number(amountPerTxn,2))+" per reported FASTag transaction")+'. '+(comparableGrowth===null?"The year-on-year collection baseline is incomplete or unavailable.":"Reported-network year-on-year collection change: "+escapeHTML((comparableGrowth>=0?"+":"")+number(comparableGrowth,1))+"%.")+' These are not toll tariffs or like-for-like network growth.</p></div><a href="#performance" class="btn primary">Explore Performance lab →</a></div>'+
+    cards+'<div class="alerts-overview-link"><div><div class="banner-kicker">AUTOMATED TOLL MONITOR</div><strong>Unusual toll collection movement? Flag anything over ±10%.</strong><p>Review upward and downward deviations at the plaza, road-asset and InvIT level. Each flag links back to source-qualified history, with matched ownership and panel coverage shown.</p></div><a class="btn primary" href="#alerts">Open Toll Collection Alerts →</a></div>'+
+    '<div class="insight-banner"><div><div class="banner-kicker">NEW · EVIDENCE-GATED ANALYTICS</div><strong>How much is traffic translating into collections?</strong><p>Latest complete ETC observations: '+(amountPerTxn===null?"no amount per transaction available":"₹"+escapeHTML(number(amountPerTxn,2))+" per reported FASTag transaction")+'. '+(comparableGrowth===null?"The year-on-year collection baseline is incomplete or unavailable.":"Reported-network year-on-year collection change: "+escapeHTML((comparableGrowth>=0?"+":"")+number(comparableGrowth,1))+"%.")+' These are not toll tariffs or like-for-like network growth.</p></div><a href="#performance" class="btn primary">Explore Performance lab →</a></div>'+
     '<div class="columns"><section class="panel"><div class="panel-head"><div><h2 class="panel-title">India · monthly collection trend</h2><p class="panel-desc">Known amounts include partial months where some plaza values are missing. Amber markers indicate incomplete sources.</p></div>'+btnExport("exportNational")+'</div>'+chartControl()+'<div class="chart" id="nationalChart"></div><div class="legend"><i class="legend-dot"></i><span>Reported observations</span><i class="legend-dot amber"></i><span>Incomplete collection month</span></div><p class="detail-note" id="nationalNote"></p></section>'+
     '<section class="panel"><div class="panel-head"><div><h2 class="panel-title">Latest InvIT comparison</h2><p class="panel-desc">Matched ETC subtotals only, not an audited portfolio ranking.</p></div></div><div id="comparison" class="comparison"></div>'+notice("Trust holdings verified only through earlier reporting dates are not carried into October. HAM-only portfolios are not allocated toll income.")+'</section></div>'+
     '<section class="panel"><div class="panel-head"><div><h2 class="panel-title">Source coverage by month</h2><p class="panel-desc">Complete values require no missing collection amounts. The PDF link opens the underlying IHMCL source.</p></div></div><div id="nationalTable"></div></section>';
@@ -382,6 +388,14 @@ async function navigate(){
     if(route==="assets")STATE.asset=selectedId;
     if(route==="plazas")STATE.plaza=selectedId;
   }
+  if(route==="plazas"&&params.has("state")){
+    const stateName=params.get("state");
+    if(stateName && stateName.length<100){STATE.plazaState=stateName;STATE.plaza="";}
+  }
+  if(route==="alerts"&&params.has("month")){
+    const alertMonth=params.get("month");
+    if(/^\d{4}-\d{2}$/.test(alertMonth||""))STATE.alertMonth=alertMonth;
+  }
   const token=++VIEW_TOKEN;
   document.querySelectorAll("[data-route]").forEach(el=>{const active=el.dataset.route===route;el.classList.toggle("is-active",active);if(active)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current")});
   document.getElementById("breadcrumb").textContent=TITLES[route];
@@ -390,6 +404,10 @@ async function navigate(){
   ROOT.innerHTML='<div class="loading-screen"><div class="loading-ring" aria-hidden="true"></div><p>Loading '+escapeHTML(TITLES[route].toLowerCase())+'…</p></div>';
   try{
     const needed=route==="overview"?["overview","invits"]:
+      route==="alerts"?["alerts"]:
+      route==="benchmark"?["overview","invits","performance"]:
+      route==="vehicles"?["vehicles","invits","assets"]:
+      route==="geography"?["geography","overview"]:
       route==="invits"?["overview","invits"]:
       route==="performance"?["overview","invits","assets","performance"]:
       route==="assets"?["assets","invits"]:
@@ -401,6 +419,10 @@ async function navigate(){
     if(token!==VIEW_TOKEN)return;
     document.getElementById("coverageRange").textContent=meta.start+" → "+meta.end;
     if(route==="overview")renderOverview(content.overview,content.invits);
+    if(route==="alerts")renderAlerts(content.alerts);
+    if(route==="benchmark")renderBenchmark(content.invits,content.performance,content.overview);
+    if(route==="vehicles")renderVehicles(content.vehicles,content.invits,content.assets);
+    if(route==="geography")renderGeography(content.geography,content.overview);
     if(route==="invits")renderInvits(content.overview,content.invits);
     if(route==="performance")renderPerformance(content.overview,content.invits,content.assets,content.performance);
     if(route==="assets")renderAssets(content.assets,content.invits);

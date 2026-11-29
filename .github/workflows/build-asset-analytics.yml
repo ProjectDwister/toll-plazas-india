@@ -3,7 +3,7 @@ name: Build verified asset and InvIT analytics
 on:
   workflow_dispatch:
   push:
-    branches: ['work/asset-invit-mapping', 'work/quality-identity-dashboard-20261129', 'work/inr-analytical-currency-20261129', 'work/hosted-dashboards-20261129', 'work/performance-lab-20261129']
+    branches: ['work/asset-invit-mapping', 'work/quality-identity-dashboard-20261129', 'work/inr-analytical-currency-20261129', 'work/hosted-dashboards-20261129', 'work/performance-lab-20261129', 'work/alerts-and-segments-20261129']
     paths:
       - 'config/**'
       - 'scripts/**'
@@ -60,8 +60,14 @@ jobs:
           python scripts/validate-dashboard-site.py
           python scripts/build-performance-analytics.py
           python scripts/validate-performance-analytics.py
+          python scripts/build-monitor-analytics.py
+          python scripts/validate-monitor-analytics.py
           node --check dashboard/app.js
           node --check dashboard/performance.js
+          node --check dashboard/alerts.js
+          node --check dashboard/benchmark.js
+          node --check dashboard/vehicles.js
+          node --check dashboard/geography.js
       - name: Verify that original traffic files are unchanged
         run: |
           python scripts/validate-traffic.py --root data/traffic --baseline "$RUNNER_TEMP/traffic-baseline.json"
