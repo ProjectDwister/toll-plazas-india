@@ -27,4 +27,6 @@ jobs:
       - name: Test IHMCL report interpretation
         run: npm run test:traffic
       - name: Validate hosted dashboard JavaScript syntax
-        run: node --check dashboard/app.js
+        run: |
+          node --check dashboard/app.js
+          node --check dashboard/performance.js

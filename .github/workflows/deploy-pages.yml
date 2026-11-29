@@ -42,12 +42,14 @@ jobs:
       - name: Audit site data and JavaScript
         run: |
           python scripts/validate-dashboard-site.py
+          python scripts/validate-performance-analytics.py
           node --check dashboard/app.js
+          node --check dashboard/performance.js
       - name: Stage curated site only (never source PDFs or full private repo)
         run: |
           mkdir -p _site/data
-          cp dashboard/index.html dashboard/site.css dashboard/app.js dashboard/favicon.svg _site/
-          cp dashboard/data/overview.json dashboard/data/invits.json dashboard/data/assets.json dashboard/data/plazas.json dashboard/data/quality.json _site/data/
+          cp dashboard/index.html dashboard/site.css dashboard/app.js dashboard/performance.js dashboard/favicon.svg _site/
+          cp dashboard/data/overview.json dashboard/data/invits.json dashboard/data/assets.json dashboard/data/plazas.json dashboard/data/quality.json dashboard/data/performance.json _site/data/
           touch _site/.nojekyll
           test -s _site/index.html
           test -s _site/data/overview.json

@@ -15,7 +15,9 @@
     "validate:currency": "python scripts/validate-analysis-currency.py",
     "data:site": "python scripts/build-dashboard-site.py",
     "validate:site": "python scripts/validate-dashboard-site.py",
-    "test:site": "node --check dashboard/app.js"
+    "test:site": "node --check dashboard/app.js && node --check dashboard/performance.js",
+    "data:performance": "python scripts/build-performance-analytics.py",
+    "validate:performance": "python scripts/validate-performance-analytics.py"
   },
   "author": "",
   "license": "ISC",
