@@ -225,9 +225,17 @@ def run(root):
         if r["input_row_id"]!=expected_id:
             raise ValueError("Raw input row ID changed / ordering mismatch")
         for name in ("plaza_name_reported","piu_reported","ro_reported"):
-            # CSV serializes source JSON null identity cells as empty strings.
-            if (source.get(name) or "")!=(r.get(name) or ""):
-                raise ValueError("Source identity unexpectedly changed: "+name)
+            # CSV serializes JSON null as blank AND the original exporter safely
+            # prefixes spreadsheet formulas / leading '-' or '@' with apostrophe.
+            original_value=source.get(name) or ""
+            expected_csv=("'"+original_value
+                          if isinstance(original_value,str) and
+                          original_value.lstrip().startswith(("=","+","-","@"))
+                          else original_value)
+            if expected_csv!=(r.get(name) or ""):
+                raise ValueError(
+                    f"Source identity unexpectedly changed: {name} at {m} row {idx+1}; "
+                    f"source={original_value!r} csv={r.get(name)!r}")
         if money(source.get("total_collection_amount_reported"))!=money(r["total_collection_amount_reported"]):
             raise ValueError("Source amount changed before segmentation")
         if source.get("amount_unit") not in ("unspecified","INR"):
