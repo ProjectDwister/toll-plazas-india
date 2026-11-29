@@ -34,7 +34,7 @@ function renderBenchmark(invits,perf,overview){
     [["0","Any qualifying panel"],["1","At least 1"],["3","At least 3"],["5","At least 5"]].map(x=>'<option value="'+x[0]+'"'+selected(x[0],STATE.benchmarkMin)+'>'+x[1]+'</option>').join("")+'</select></div></div>'+
     '<div class="metric-grid" id="benchmarkCards"></div><div class="columns"><div class="panel benchmark-chart-panel"><h2 class="panel-title">Peer benchmark</h2><p class="panel-desc" id="benchmarkDescription"></p><div id="benchmarkBars" class="benchmark-bars"></div></div>'+
     '<div class="panel"><h2 class="panel-title">Like-for-like panel quality</h2><p class="panel-desc">Compare the data coverage before comparing percentage growth.</p><div id="benchmarkCoverage"></div></div></div>'+
-    '<div class="panel"><div class="panel-head"><div><h2 class="panel-title">Full peer scorecard</h2><p class="panel-desc">Direct links open each trust's dated attribution history.</p></div></div><div id="benchmarkTable"></div></div></section>';
+    '<div class="panel"><div class="panel-head"><div><h2 class="panel-title">Full peer scorecard</h2><p class="panel-desc">Direct links open each trust’s dated attribution history.</p></div></div><div id="benchmarkTable"></div></div></section>';
   function draw(){
     const now=STATE.benchmarkMonth,metric=STATE.benchmarkMetric,min=Number(STATE.benchmarkMin);
     const base=perf.portfolios.filter(r=>r.month===now&&r.period===STATE.benchmarkPeriod);
