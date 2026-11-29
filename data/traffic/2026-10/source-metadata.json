@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "month": "2026-10",
+  "source_url": "https://ihmcl.co.in/wp-content/uploads/2026/11/VC-wise-ETC-Data-Oct-2026.pdf",
+  "source_index_url": "https://ihmcl.co.in/etc-transaction-reports/",
+  "source_pdf_sha256": "5ea40ea128f1b57a3d712b58ff376d724309f97301a9072c141db7da594836f1",
+  "source_downloaded_at": null,
+  "imported_at": "2026-11-29T03:56:29.897687+00:00",
+  "page_count": 27,
+  "plaza_rows": 1274,
+  "vehicle_classes": [
+    "CAR_JEEP",
+    "LCV",
+    "BUS_TRUCK",
+    "3_AXLE",
+    "4-6_AXLE",
+    "OSV"
+  ],
+  "amount_unit": "unspecified",
+  "unit_status": "not_labelled_in_report",
+  "unit_source_url": null,
+  "total_etc_transaction_count": 366695294,
+  "total_collection_amount_reported": "62437304810.5",
+  "warnings": [
+    "Counts are reported monthly ETC/FASTag transactions, not unique vehicles, PCU or total road traffic.",
+    "Amounts are reported ETC collections, not all-mode, cumulative or audited concessionaire revenue.",
+    "The October 2026 PDF does not label amount units. Native amounts stay unscaled unless a unit and evidence URL are supplied.",
+    "Plaza names/PIU/RO are source labels. No inferred NHAI plaza ID, road-asset owner or InvIT mapping is applied.",
+    "IHMCL says transaction data may change after reconciliation, settlement adjustments or allocation among agencies."
+  ]
+}

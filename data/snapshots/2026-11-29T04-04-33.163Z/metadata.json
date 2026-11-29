@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "snapshot_created_at": "2026-11-29T04:04:33.163Z",
+  "snapshot_path": "snapshots/2026-11-29T04-04-33.163Z",
+  "previous_source": "01-11-2026/current-source.json",
+  "source": {
+    "mode": "official_api_capture",
+    "url": "https://rajmargyatra.nhai.gov.in/nhai/api/getTollplazaDetails",
+    "retrieved_at": "2026-11-29T03:54:40.556Z",
+    "master_count": 1240,
+    "requested_count": 1240,
+    "fetched_count": 1240,
+    "failed_count": 0,
+    "failures": [],
+    "master_ids_missing_from_register": []
+  },
+  "state_source": {
+    "status": "downloaded_unverified",
+    "url": "https://raw.githubusercontent.com/ForceGT/india-toll-plazas/main/data/latest.json",
+    "warning": null
+  },
+  "record_count": 1707,
+  "content_sha256": "a0e608a84e51d631349f3be6a00b184f3b8c317e0ac32a8bb84e0e315b2b9fd3",
+  "change_counts": {
+    "metadata_changed": 1955,
+    "tariff_changed": 8811,
+    "rate_unavailable": 14,
+    "plaza_added": 33,
+    "rate_added": 7
+  },
+  "date_timezone": "Asia/Kolkata",
+  "publisher_last_updated_available": false
+}

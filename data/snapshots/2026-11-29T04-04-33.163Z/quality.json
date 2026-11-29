@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-11-29T04:04:33.163Z",
+  "status": "warnings",
+  "total_records": 1707,
+  "by_source": {
+    "nhai": 1242,
+    "state": 465
+  },
+  "by_verification": {
+    "official_live": 1240,
+    "not_in_current_official_master": 2,
+    "state_upstream_only": 465
+  },
+  "official_live_records": 1240,
+  "records_not_freshly_verified": 467,
+  "rate_coverage": {
+    "car_single": 1352,
+    "car_multi": 1203,
+    "car_monthly": 1113,
+    "car_commercial": 1010,
+    "lcv_single": 1114,
+    "lcv_multi": 1114,
+    "lcv_monthly": 1113,
+    "lcv_commercial": 1011,
+    "bus_single": 1114,
+    "bus_multi": 1114,
+    "bus_monthly": 1113,
+    "bus_commercial": 1012,
+    "multiaxle_single": 1110,
+    "multiaxle_multi": 1110,
+    "multiaxle_monthly": 1109,
+    "multiaxle_commercial": 1015,
+    "hcm_single": 1098,
+    "hcm_multi": 1095,
+    "hcm_monthly": 1094,
+    "hcm_commercial": 1015,
+    "four_six_axle_single": 1113,
+    "four_six_axle_multi": 1112,
+    "four_six_axle_monthly": 1111,
+    "four_six_axle_commercial": 1012,
+    "seven_plus_axle_single": 1107,
+    "seven_plus_axle_multi": 1104,
+    "seven_plus_axle_monthly": 1103,
+    "seven_plus_axle_commercial": 1011
+  },
+  "coordinate_coverage": 1705,
+  "mapped_records": 7,
+  "mappings_needing_review": 0,
+  "stale_after_days": 45,
+  "old_observation_records": 467,
+  "oldest_observation_age_days": 144,
+  "unavailable_financial_fields": [
+    "cumulative_revenue",
+    "design_capacity",
+    "traffic_per_day",
+    "target_traffic_per_day",
+    "capital_cost"
+  ],
+  "content_sha256": "a0e608a84e51d631349f3be6a00b184f3b8c317e0ac32a8bb84e0e315b2b9fd3",
+  "unchanged_business_data": false,
+  "warnings": [
+    "467 records were not freshly checked against the official NHAI detail API in this run.",
+    "467 records have retrieval/legacy processing timestamps older than 45 days; these are not publisher update dates.",
+    "355 records have no car single-journey rate. Missing values are not zero tolls.",
+    "1 source values were rejected by the official collector; see source_warnings for the affected plazas and fields.",
+    "The official API does not provide a publisher last-updated timestamp, PCU traffic, cumulative revenue or project cost."
+  ],
+  "issues": [],
+  "source_warnings": [
+    {
+      "plaza_key": "nhai:476",
+      "name": "Muthojipet",
+      "issue": "Invalid rate: FourToSixExel_Single"
+    }
+  ]
+}

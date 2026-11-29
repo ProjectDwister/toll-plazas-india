@@ -1,0 +1,8 @@
+data_source,tollplaza_id,asset_name,invit_name,expected_plaza_code,expected_contractor,evidence_url,verified_on
+nhai,223,Tumkur–Chitradurga,IRB InvIT Fund,17002,M/s IRB Tumkur Chitradurga Tollway Pvt Ltd,https://www.irbinvit.co.in/projects/,2026-11-29
+nhai,224,Tumkur–Chitradurga,IRB InvIT Fund,17001,M/s IRB Tumkur Chitradurga Tollway Pvt Ltd,https://www.irbinvit.co.in/projects/,2026-11-29
+nhai,50,Talegaon–Amravati,IRB InvIT Fund,23001,M/s IRB Talengaon Amravati Tollway,https://www.irbinvit.co.in/projects/,2026-11-29
+nhai,302,Pathankot–Amritsar,IRB InvIT Fund,30001,M/s IRB Pathankot Amritsar Toll Road Ltd,https://www.irbinvit.co.in/projects/,2026-11-29
+nhai,303,Pathankot–Amritsar,IRB InvIT Fund,30002,M/s IRB Pathankot Amritsar Toll Road Ltd,https://www.irbinvit.co.in/projects/,2026-11-29
+nhai,150,Jaipur–Deoli,IRB InvIT Fund,31001,M/s IRB-Jaipur Deoli Tollway Private Ltd,https://www.irbinvit.co.in/projects/,2026-11-29
+nhai,151,Jaipur–Deoli,IRB InvIT Fund,31002,M/s IRB-Jaipur Deoli Tollway Pvt Ltd,https://www.irbinvit.co.in/projects/,2026-11-29
