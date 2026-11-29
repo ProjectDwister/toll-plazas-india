@@ -12,6 +12,7 @@ function moneyDifference(crAmount){
 }
 function alertContext(r){
   if(r.entityType==="national")return "Reported network · changing coverage";
+  if(r.entityType==="source")return "Provisional IHMCL name / PIU / RO · physical ID not verified";
   if(r.entityType==="plaza")return r.qualification==="verified_same_owner_rights"?
       "Verified owner · same physical plaza":"Accepted physical plaza · owner unverified";
   if(r.qualification==="complete_same_plaza_panel")return "Complete matched panel · "+number(r.comparisonPlazas)+" plazas";
@@ -19,6 +20,7 @@ function alertContext(r){
 }
 function alertEntityLink(r){
   if(r.entityType==="national")return "#overview";
+  if(r.entityType==="source")return "#quality?search="+encodeURIComponent(r.name);
   const route=r.entityType==="plaza"?"plazas":r.entityType==="asset"?"assets":"invits";
   return "#"+route+"?id="+encodeURIComponent(r.id);
 }
@@ -26,16 +28,16 @@ function renderAlerts(data){
   const months=data.availableMonths.slice().reverse();
   if(!months.includes(STATE.alertMonth))STATE.alertMonth=months[0];
   if(!["yoy","mom","both"].includes(STATE.alertPeriod))STATE.alertPeriod="yoy";
-  if(!["all","plaza","asset","invit","national"].includes(STATE.alertEntity))STATE.alertEntity="all";
+  if(!["all","plaza","source","asset","invit","national"].includes(STATE.alertEntity))STATE.alertEntity="all";
   if(!["all","up","down"].includes(STATE.alertDirection))STATE.alertDirection="all";
   if(!["all","verified"].includes(STATE.alertConfidence))STATE.alertConfidence="all";
   if(!["absAmount","percent","name"].includes(STATE.alertSort))STATE.alertSort="absAmount";
   if(!STATE.alertMinChange)STATE.alertMinChange="10";
   if(!STATE.alertSearch)STATE.alertSearch="";
   const flags=data.alerts.filter(r=>r.month===STATE.alertMonth);
-  const options=[["all","All entities"],["plaza","Toll plazas"],["asset","Road assets"],["invit","InvIT portfolios"],["national","National"]];
+  const options=[["all","All entities"],["plaza","Verified physical plazas"],["source","IHMCL source-only (provisional)"],["asset","Road assets"],["invit","InvIT portfolios"],["national","National"]];
   ROOT.innerHTML=head("EXCEPTION MONITOR","Toll Collection Alerts",
-    "Automatic exception detection for reported toll collections. A deviation greater than ±10% is flagged; baseline, comparison scope and known gaps remain visible.",
+    "Automatic exception detection for reported toll collections. Changes greater than ±10% are flagged; unresolved IHMCL source names remain visibly provisional.",
     badge("STRICTLY > ±10%","warn"))+
     '<div class="metric-grid">'+
       metricCard("LATEST MONTH · YoY",number(flags.filter(x=>x.period==="yoy").length),"Up and down flags · all scopes","gold")+
@@ -52,7 +54,7 @@ function renderAlerts(data){
       [["all","Rises + falls"],["down","Declines only"],["up","Increases only"]].map(x=>'<option value="'+x[0]+'"'+selected(x[0],STATE.alertDirection)+'>'+x[1]+'</option>').join("")+'</select></div>'+
     '<div class="field"><label for="alertMinimum">MINIMUM DEVIATION</label><select class="select" id="alertMinimum">'+
       [["10","> 10%"],["15","> 15%"],["20","> 20%"],["30","> 30%"],["50","> 50%"]].map(x=>'<option value="'+x[0]+'"'+selected(x[0],STATE.alertMinChange)+'>'+x[1]+'</option>').join("")+'</select></div>'+
-    '<div class="field"><label for="alertConfidence">SOURCE QUALITY</label><select class="select" id="alertConfidence"><option value="all"'+selected("all",STATE.alertConfidence)+'>All qualified signals</option><option value="verified"'+selected("verified",STATE.alertConfidence)+'>Verified / complete only</option></select></div>'+
+    '<div class="field"><label for="alertConfidence">SOURCE QUALITY</label><select class="select" id="alertConfidence"><option value="all"'+selected("all",STATE.alertConfidence)+'>All signals incl provisional</option><option value="verified"'+selected("verified",STATE.alertConfidence)+'>Verified / complete only</option></select></div>'+
     '<div class="field wide"><label for="alertSearch">SEARCH PLAZA / ASSET / STATE</label><input class="input" id="alertSearch" type="search" placeholder="Name, state or identifier" value="'+escapeHTML(STATE.alertSearch)+'"></div>'+
     '<div class="field"><label for="alertSort">SORT</label><select class="select" id="alertSort">'+
        [["absAmount","Largest ₹ impact"],["percent","Largest % deviation"],["name","Name A–Z"]].map(x=>'<option value="'+x[0]+'"'+selected(x[0],STATE.alertSort)+'>'+x[1]+'</option>').join("")+'</select></div></div>'+
@@ -112,7 +114,7 @@ function renderAlerts(data){
         escapeHTML(cr(r.currentCr)),escapeHTML(cr(r.baselineCr)),
         '<span class="growth-rate '+alertColour(r.changePct)+'">'+escapeHTML(alertSigned(r.changePct))+'</span>',
         '<span class="growth-rate '+alertColour(r.changePct)+'">'+escapeHTML(moneyDifference(r.changeCr))+'</span>',
-        '<span class="alert-verification '+(r.qualification==="physical_plaza_only"||r.qualification==="partial_same_plaza_panel"?"partial":"")+'">'+escapeHTML(alertContext(r))+'</span>',
+        '<span class="alert-verification '+(r.qualification==="physical_plaza_only"||r.qualification==="partial_same_plaza_panel"||r.entityType==="source"?"partial":"")+'">'+escapeHTML(alertContext(r))+'</span>',
         '<a class="inline-link" href="'+escapeHTML(alertEntityLink(r))+'">Investigate →</a>'
       ])));
     const btn=document.getElementById("alertPager");
@@ -134,6 +136,6 @@ function renderAlerts(data){
     "toll-alerts-"+STATE.alertMonth+"-"+STATE.alertPeriod+".csv",displayed,
     ["month","baselineMonth","period","entityType","id","name","state","direction","changePct",
     "currentCr","baselineCr","changeCr","absChangeCr","qualification","comparisonPlazas",
-    "matchedPanelComplete","panelCoverageCurrentPct","invitId","assetId"]);
+    "matchedPanelComplete","panelCoverageCurrentPct","invitId","assetId","sourcePiu","sourceRo"]);
   draw();
 }
