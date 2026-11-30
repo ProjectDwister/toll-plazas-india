@@ -212,6 +212,8 @@ def verify(root):
         key=(a["month"],a["period"],a["entityType"],a["id"])
         okay(key not in found,"Duplicate alert "+str(key))
         found.add(key)
+        okay(a["baselineMonth"]==shift(a["month"], -1 if a["period"]=="mom" else -12),
+             "Alert baseline month does not match calendar comparison")
         now=dec(a["currentCr"])*CR
         old=dec(a["baselineCr"])*CR
         okay(now is not None and old is not None and old>0,"Invalid/unobserved alert baseline")
@@ -239,6 +241,9 @@ def verify(root):
                   and curr["attributed_asset_id"]==prev["attributed_asset_id"])
             okay(a["qualification"]==("verified_same_owner_rights" if same else "physical_plaza_only"),
                  "Unverified owner was falsely assigned to physical plaza change")
+            okay(a.get("invitId")== (curr["attributed_invit_id"] if same else None)
+                 and a.get("assetId")== (curr["attributed_asset_id"] if same else None),
+                 "Physical plaza alert asset/InvIT differs from the dated rights mapping")
         else:
             pkey=("trust" if a["entityType"]=="invit" else "asset" if a["entityType"]=="asset" else "national",
                   None if a["entityType"]=="national" else a["id"],a["month"],a["period"])
@@ -255,6 +260,16 @@ def verify(root):
          f"missing_sample={list(expected-found)[:3]} extra_sample={list(found-expected)[:3]}")
     latest=months[-1]
     counted=sum(x["month"]==latest for x in alerts["alerts"])
+    timeline=json.loads((data/"alert-timeline.json").read_text(encoding="utf-8"))
+    okay(timeline["schemaVersion"]==1 and timeline["asOfMonth"]==latest,
+         "Alert timeline has the wrong schema or latest month")
+    okay([r["month"] for r in timeline["months"]]==months,"Alert timeline is missing months")
+    counts=Counter((a["month"],a["period"],a["direction"]) for a in alerts["alerts"])
+    for r in timeline["months"]:
+        for period in ("mom","yoy"):
+            for direction in ("up","down"):
+                okay(r[period][direction]==counts[r["month"],period,direction],
+                     "Alert timeline count differs from the validated ledger")
     source_alerts=sum(x["entityType"]=="source" for x in alerts["alerts"])
     okay(source_alerts==alerts["provisionalSourceOnlyAlertCount"],
          "Unverified IHMCL name-based alerts not explicitly counted")

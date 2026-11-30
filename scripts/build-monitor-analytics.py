@@ -432,6 +432,16 @@ def run(root):
     as_of=overview["manifest"]["end"]
     latest=[r for r in alerts if r["month"]==as_of]
     by_type=Counter(r["entityType"] for r in latest)
+    counts=Counter((r["month"],r["period"],r["direction"]) for r in alerts)
+    persist(root,"alert-timeline.json",{
+        "schemaVersion":1,
+        "asOfMonth":as_of,
+        "months":[{
+            "month":m,
+            **{period:{direction:counts[m,period,direction] for direction in ("up","down")}
+               for period in ("mom","yoy")},
+        } for m in months],
+    })
     persist(root,"alerts.json",{
         "schemaVersion":1, "thresholdPct":"10", "strictGreaterThan":True,
         "currency":"INR","displayUnit":"INR crore",
