@@ -68,10 +68,10 @@ class TollMonitorTests(unittest.TestCase):
         for source in ("alerts.js","benchmark.js","vehicles.js","geography.js"):
             self.assertIn('src="./'+source+'"',idx)
         frontend=(root/"alerts.js").read_text()
-        self.assertIn('>Number(STATE.alertMinChange)',frontend)
+        self.assertIn('isOverThreshold(row.changePct, Number(STATE.alertMinChange))',frontend)
         self.assertIn('physical_plaza_only',frontend)
         self.assertIn('unverified_ihmcl_reported_identity', (ROOT/"scripts/build-monitor-analytics.py").read_text())
-        self.assertIn('entityType==="source"',frontend)
+        self.assertIn('row.entityType === "source"',frontend)
 
 
 if __name__=="__main__":

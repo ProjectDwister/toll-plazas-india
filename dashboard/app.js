@@ -1,4 +1,4 @@
-/* India Toll Intelligence — dependency-free, source-qualified GitHub Pages frontend. */
+/* India Toll Intelligence — source-qualified ETC analytics. */
 "use strict";
 const ROOT = document.getElementById("main");
 const ROUTES = ["overview","alerts","benchmark","vehicles","geography","invits","performance","assets","plazas","quality"];
@@ -11,13 +11,43 @@ const STATE = {
   reviewPriority:"all",reviewSearch:"",route:"overview",
   performanceScope:"national",performancePeriod:"yoy",performanceMonth:"",performanceId:"",
   alertMonth:"",alertPeriod:"yoy",alertEntity:"all",alertDirection:"all",alertConfidence:"all",
-  alertSort:"absAmount",alertMinChange:"10",alertSearch:"",
+  alertSort:"absAmount",alertMinChange:"10",alertSearch:"",alertAsset:"",alertInvit:"",alertDetail:"",
   benchmarkMonth:"",benchmarkPeriod:"yoy",benchmarkMetric:"collectionGrowthPct",benchmarkMin:"1",
   vehicleMonth:"",vehicleScope:"national",vehicleMetric:"collection",vehicleClass:"car_jeep",vehicleId:"",
   geoMonth:"",geoMetric:"collection",geoState:""
 };
 let VIEW_TOKEN=0;
 let PLAZA_INDEX=null;
+let sourceRevision;
+let revisionRequest;
+let reportYears=[];
+
+async function readData(name, revision = "") {
+  const query = revision ? "?v=" + encodeURIComponent(revision) : "";
+  const response = await fetch("./data/" + name + ".json" + query, {cache:"no-store"});
+  if (!response.ok) throw Error("Could not load " + name + " (" + response.status + ").");
+  return response.json();
+}
+
+function checkRevision() {
+  if (!revisionRequest) {
+    revisionRequest = readData("freshness")
+      .then(freshness => {
+        const revision = freshness.checkedAt;
+        if (!revision || Number.isNaN(Date.parse(revision))) throw Error("Invalid data timestamp.");
+        const changed = revision !== sourceRevision;
+        if (changed) {
+          sourceRevision = revision;
+          cache.clear();
+          PLAZA_INDEX = null;
+        }
+        cache.set("freshness", Promise.resolve(freshness));
+        return changed;
+      })
+      .finally(() => { revisionRequest = null; });
+  }
+  return revisionRequest;
+}
 
 function escapeHTML(x){
   return String(x??"").replaceAll("&","&amp;").replaceAll("<","&lt;")
@@ -31,13 +61,20 @@ function cr(x){return x===null||x===undefined||x===""?"—":"₹"+number(x,2)+" 
 function compact(x){const n=Number(x);if(!Number.isFinite(n))return "—";if(Math.abs(n)>=1e9)return (n/1e9).toFixed(1)+"bn";if(Math.abs(n)>=1e6)return(n/1e6).toFixed(1)+"m";if(Math.abs(n)>=1e3)return(n/1e3).toFixed(0)+"k";return n.toFixed(0);}
 function month(m){if(!m)return "—";const [year,num]=m.split("-").map(Number);return new Date(Date.UTC(year,num-1,1)).toLocaleDateString("en-IN",{month:"short",year:"numeric",timeZone:"UTC"});}
 function selected(v,current){return v===current?" selected":""}
-function dateOptions(){return ["all","2026","2025","2024","2023","2022"].map(y=>'<option value="'+y+'"'+selected(y,STATE.year)+'>'+(y==="all"?"All available":y)+'</option>').join("");}
+function dateOptions(){return ["all",...reportYears].map(y=>'<option value="'+y+'"'+selected(y,STATE.year)+'>'+(y==="all"?"All available":y)+'</option>').join("");}
 function isObserved(r){return r && r.rows>0 && r.collectionKnownCr!==null;}
 function matchYear(rows){return STATE.year==="all"?rows:rows.filter(r=>r.month.startsWith(STATE.year));}
-function get(url){
-  if(!cache.has(url)){cache.set(url,fetch("./data/"+url+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Unable to read "+url+" data ("+r.status+")");return r.json()}).catch(e=>{cache.delete(url);throw e}));}
-  return cache.get(url);
+function get(name) {
+  if (!cache.has(name)) {
+    const request = readData(name, sourceRevision).catch(error => {
+      if (cache.get(name) === request) cache.delete(name);
+      throw error;
+    });
+    cache.set(name, request);
+  }
+  return cache.get(name);
 }
+
 function metricCard(label,value,sub,tone="grey"){
   return '<div class="metric-card '+tone+'"><div class="metric-label">'+escapeHTML(label)+'</div><div class="metric-value">'+escapeHTML(value)+'</div><div class="metric-foot">'+escapeHTML(sub)+'</div></div>';
 }
@@ -130,7 +167,7 @@ function renderOverview(o,inv){
   const a=o.national,latest=a[a.length-1],total=latest.collectionCompleteCr!==null?latest.collectionCompleteCr:latest.collectionKnownCr;
   const oldMonth=latest.month.slice(0,4)*1-1+"-"+latest.month.slice(5);
   const previousYear=a.find(x=>x.month===oldMonth);
-  const comparableGrowth=latest.collectionCompleteCr!==null && previousYear?.collectionCompleteCr!==null
+  const comparableGrowth=latest.collectionCompleteCr!==null && previousYear?.collectionCompleteCr!=null
     && Number(previousYear.collectionCompleteCr)>0
       ?(Number(latest.collectionCompleteCr)/Number(previousYear.collectionCompleteCr)-1)*100:null;
   const amountPerTxn=latest.collectionCompleteCr!==null && latest.transactions>0
@@ -145,7 +182,7 @@ function renderOverview(o,inv){
     cards+'<div class="alerts-overview-link"><div><div class="banner-kicker">AUTOMATED TOLL MONITOR</div><strong>Unusual toll collection movement? Flag anything over ±10%.</strong><p>Review upward and downward deviations at the plaza, road-asset and InvIT level. Each flag links back to source-qualified history, with matched ownership and panel coverage shown.</p></div><a class="btn primary" href="#alerts">Open Toll Collection Alerts →</a></div>'+
     '<div class="insight-banner"><div><div class="banner-kicker">NEW · EVIDENCE-GATED ANALYTICS</div><strong>How much is traffic translating into collections?</strong><p>Latest complete ETC observations: '+(amountPerTxn===null?"no amount per transaction available":"₹"+escapeHTML(number(amountPerTxn,2))+" per reported FASTag transaction")+'. '+(comparableGrowth===null?"The year-on-year collection baseline is incomplete or unavailable.":"Reported-network year-on-year collection change: "+escapeHTML((comparableGrowth>=0?"+":"")+number(comparableGrowth,1))+"%.")+' These are not toll tariffs or like-for-like network growth.</p></div><a href="#performance" class="btn primary">Explore Performance lab →</a></div>'+
     '<div class="columns"><section class="panel"><div class="panel-head"><div><h2 class="panel-title">India · monthly collection trend</h2><p class="panel-desc">Known amounts include partial months where some plaza values are missing. Amber markers indicate incomplete sources.</p></div>'+btnExport("exportNational")+'</div>'+chartControl()+'<div class="chart" id="nationalChart"></div><div class="legend"><i class="legend-dot"></i><span>Reported observations</span><i class="legend-dot amber"></i><span>Incomplete collection month</span></div><p class="detail-note" id="nationalNote"></p></section>'+
-    '<section class="panel"><div class="panel-head"><div><h2 class="panel-title">Latest InvIT comparison</h2><p class="panel-desc">Matched ETC subtotals only, not an audited portfolio ranking.</p></div></div><div id="comparison" class="comparison"></div>'+notice("Trust holdings verified only through earlier reporting dates are not carried into October. HAM-only portfolios are not allocated toll income.")+'</section></div>'+
+    '<section class="panel"><div class="panel-head"><div><h2 class="panel-title">Latest InvIT comparison</h2><p class="panel-desc">Matched ETC subtotals only, not an audited portfolio ranking.</p></div></div><div id="comparison" class="comparison"></div>'+notice("Trust holdings verified only through earlier reporting dates are not carried into the latest month. HAM-only portfolios are not allocated toll income.")+'</section></div>'+
     '<section class="panel"><div class="panel-head"><div><h2 class="panel-title">Source coverage by month</h2><p class="panel-desc">Complete values require no missing collection amounts. The PDF link opens the underlying IHMCL source.</p></div></div><div id="nationalTable"></div></section>';
   function refresh(){
     const picked=matchYear(a),col=STATE.series==="collection";
@@ -179,7 +216,7 @@ function renderInvits(o,d){
     metricCard("MATCHED PLAZAS",number(latestRow?.plazas),"Source identity + asset linkage","gold")+
     metricCard("COMPLETE PORTFOLIO ETC",cr(latestRow?.collectionCompleteCr),latestRow?.collectionCompleteCr!==null?"Verified complete scope":"Unavailable — not zero","grey")+"</div>"+
     '<div class="columns"><section class="panel"><div class="panel-head"><div><h2 class="panel-title">Monthly matched collection</h2><p class="panel-desc">Owner-verified toll rights; source subtotals can change as the portfolio changes.</p></div>'+btnExport("exportTrust")+'</div>'+chartControl()+'<div id="trustChart" class="chart"></div><div class="note" id="trustScope"></div></section>'+
-    '<section class="panel"><h2 class="panel-title">Latest attribution quality</h2><p class="panel-desc">An October ownership gap means evidence is outdated; it does not prove divestment.</p><div class="mini-stat-grid" id="trustQuality"></div><div class="detail-note" id="trustFoot"></div></section></div>'+
+    '<section class="panel"><h2 class="panel-title">Latest attribution quality</h2><p class="panel-desc">A reported ownership gap means evidence is outdated; it does not prove divestment.</p><div class="mini-stat-grid" id="trustQuality"></div><div class="detail-note" id="trustFoot"></div></section></div>'+
     '<section class="panel"><div class="panel-head"><div><h2 class="panel-title">Month-by-month attribution</h2><p class="panel-desc">The complete-total column is blank unless independent portfolio and plaza coverage criteria pass.</p></div></div><div id="trustTable"></div></section>';
   document.getElementById("trustPick").onchange=e=>{STATE.trust=e.target.value;renderInvits(o,d)};
   document.getElementById("shareInvit").onclick=e=>copyEntityLink("invits",STATE.trust,e.currentTarget);
@@ -342,7 +379,7 @@ function renderQuality(o,d){
     metricCard("UNRESOLVED SOURCE IDENTITIES",number(q.unresolvedIdentities),"Not attributed to inferred NHAI IDs","grey")+
     metricCard("LATEST REPORT",month(latest.month),"58 consecutive reported months","accent")+"</div>"+
     '<div class="columns"><section class="panel"><div class="panel-head"><div><h2 class="panel-title">Identity matching coverage</h2><p class="panel-desc">Percentage of original source rows linked to a corroborated NHAI identity; not a revenue share.</p></div></div><div class="chart" id="qualityChart"></div><p class="detail-note">Official names and both administrative offices must agree or have evidence-backed reviewed aliases.</p></section>'+
-    '<section class="panel"><h2 class="panel-title">Ownership observation gaps</h2><p class="panel-desc">October eligibility cannot be inferred from an earlier quarter-end disclosure.</p><div id="ownershipGaps"></div>'+notice("No match, no collection or no verified owner are different statuses. None should be interpreted as a verified zero.")+'</section></div>'+
+    '<section class="panel"><h2 class="panel-title">Ownership observation gaps</h2><p class="panel-desc">Current eligibility cannot be inferred from an earlier quarter-end disclosure.</p><div id="ownershipGaps"></div>'+notice("No match, no collection or no verified owner are different statuses. None should be interpreted as a verified zero.")+'</section></div>'+
     '<section class="panel"><div class="panel-head"><div><h2 class="panel-title">Monthly source completeness</h2><p class="panel-desc">Missing amounts and class-sum discrepancies are traced to original monthly IHMCL PDFs.</p></div>'+btnExport("exportQualityMonths")+'</div><div id="qualityMonths"></div></section>'+
     '<section class="panel"><div class="panel-head"><div><h2 class="panel-title">Prioritised identity review</h2><p class="panel-desc">Unresolved source identities and researched portfolio plazas stay excluded until corroborated.</p></div>'+btnExport("exportReview","Download full review CSV ↓")+'</div>'+
     '<div class="controlrow"><div class="field medium"><label for="priorityPick">REVIEW PRIORITY</label><select class="select" id="priorityPick"><option value="all">All priorities</option>'+["P0","P1","P2","P3"].map(x=>'<option value="'+x+'"'+selected(x,STATE.reviewPriority)+'>'+x+" · "+(priorityCounts[x]||0)+'</option>').join("")+'</select></div><div class="field wide"><label for="reviewSearch">SEARCH EXCEPTION</label><input type="search" id="reviewSearch" class="input" placeholder="Plaza, asset or exception" value="'+escapeHTML(STATE.reviewSearch)+'"></div></div><div class="foot-label" id="reviewCount"></div><div id="reviewList"></div></section>'+
@@ -351,7 +388,7 @@ function renderQuality(o,d){
   const pct=o.national.map(r=>({month:r.month,pct:r.linkedPct}));
   document.getElementById("qualityChart").innerHTML=svgChart(pct,"pct",{label:"NHAI identity-linked rows %",money:false});
   const gaps=q.ownershipGaps;
-  document.getElementById("ownershipGaps").innerHTML=gaps.length?table(["INVIT","OCT OWNERSHIP GAP ASSETS","STATUS"],gaps.map(x=>rowCells([
+  document.getElementById("ownershipGaps").innerHTML=gaps.length?table(["INVIT","LATEST-MONTH OWNERSHIP GAP ASSETS","STATUS"],gaps.map(x=>rowCells([
     '<span class="name">'+escapeHTML(x.invit_name)+'</span>',escapeHTML(number(x.assets_with_unverified_ownership_observations)),
     badge(niceStatus(x.data_status),"warn")
   ]))):'<div class="empty-state">No ownership gap found in the latest reporting month.</div>';
@@ -379,7 +416,7 @@ function renderQuality(o,d){
   document.getElementById("exportReview").onclick=()=>downloadCsv("priority-identity-review.csv",q.review.map(x=>({...x,months:x.months.join(" to ")})),["priority","type","name","assetId","sourceIdentity","months","rows","candidateNhaiIds","netc","netcStatus","action"]);
 }
 async function navigate(){
-  const view=location.hash.slice(1).split("?")[0]||"overview",route=ROUTES.includes(view)?view:"overview";
+  const view=location.hash.slice(1).split("?")[0]||"alerts",route=ROUTES.includes(view)?view:"alerts";
   STATE.route=route;
   const params=new URLSearchParams(location.hash.split("?")[1]||"");
   const selectedId=params.get("id");
@@ -392,9 +429,10 @@ async function navigate(){
     const stateName=params.get("state");
     if(stateName && stateName.length<100){STATE.plazaState=stateName;STATE.plaza="";}
   }
-  if(route==="alerts"&&params.has("month")){
-    const alertMonth=params.get("month");
-    if(/^\d{4}-\d{2}$/.test(alertMonth||""))STATE.alertMonth=alertMonth;
+  if(route==="alerts") {
+    STATE.alertMonth = /^\d{4}-\d{2}$/.test(params.get("month") || "") ? params.get("month") : "";
+    STATE.alertDetail = params.get("detail")?.slice(0, 170) || "";
+    STATE.alertPeriod = ["yoy","mom","both"].includes(params.get("compare")) ? params.get("compare") : "yoy";
   }
   if(route==="quality"&&params.has("search")){
     const term=params.get("search");
@@ -407,11 +445,14 @@ async function navigate(){
   ROOT.setAttribute("aria-busy","true");
   ROOT.innerHTML='<div class="loading-screen"><div class="loading-ring" aria-hidden="true"></div><p>Loading '+escapeHTML(TITLES[route].toLowerCase())+'…</p></div>';
   try{
+    if (!sourceRevision) await checkRevision().catch(() => false);
+    if (token !== VIEW_TOKEN) return;
+    if (route !== "geography") mapCleanup();
     // Source freshness is independent of the selected analytics route.
     // A network/validation failure must not break older, verified dashboards.
     const heartbeat=get("freshness").catch(()=>null);
     const needed=route==="overview"?["overview","invits"]:
-      route==="alerts"?["alerts"]:
+      route==="alerts"?["alerts","plazas","invits","assets","overview"]:
       route==="benchmark"?["overview","invits","performance"]:
       route==="vehicles"?["vehicles","invits","assets"]:
       route==="geography"?["geography","overview"]:
@@ -422,14 +463,18 @@ async function navigate(){
     const loaded=await Promise.all(needed.map(get));
     if(token!==VIEW_TOKEN)return;
     const content=Object.fromEntries(needed.map((k,i)=>[k,loaded[i]]));
-    const meta=content.overview?.manifest||(await get("overview")).manifest;
+    const overview = content.overview || await get("overview");
+    const meta = overview.manifest;
+    reportYears = [...new Set(overview.national.map(row => row.month.slice(0, 4)))].reverse();
     if(token!==VIEW_TOKEN)return;
     document.getElementById("coverageRange").textContent=meta.start+" → "+meta.end;
     // The browser independently recomputes freshness against today's IST calendar,
     // even when a broken scheduler stopped publishing new heartbeat JSON.
-    if(token===VIEW_TOKEN)renderFreshness(await heartbeat);
+    const freshness = await heartbeat;
+    if(token!==VIEW_TOKEN)return;
+    renderFreshness(freshness);
     if(route==="overview")renderOverview(content.overview,content.invits);
-    if(route==="alerts")renderAlerts(content.alerts);
+    if(route==="alerts")renderAlerts(content, overview);
     if(route==="benchmark")renderBenchmark(content.invits,content.performance,content.overview);
     if(route==="vehicles")renderVehicles(content.vehicles,content.invits,content.assets);
     if(route==="geography")renderGeography(content.geography,content.overview);
@@ -442,9 +487,24 @@ async function navigate(){
   }catch(error){
     if(token!==VIEW_TOKEN)return;
     ROOT.setAttribute("aria-busy","false");
-    ROOT.innerHTML=head("DATA AVAILABILITY","Dashboard data could not be loaded","The repository’s static JSON payload may not have been published, or the site is being opened as a local file.")+
-      '<div class="notice">'+escapeHTML(error.message)+'</div><p class="page-desc">Open via your GitHub Pages URL, or run <code class="code">python -m http.server 8000</code> from the repository root and visit <code class="code">http://localhost:8000/dashboard/</code>.</p>';
+    ROOT.innerHTML=head("DATA AVAILABILITY","Dashboard data could not be loaded",
+      "The validated monthly data feed is temporarily unavailable.")+
+      '<div class="notice">'+escapeHTML(error.message)+'</div><button type="button" class="btn" id="reloadDashboard">Try again</button>';
+    document.getElementById("reloadDashboard").onclick = () => {
+      cache.clear();
+      checkRevision().then(navigate,navigate);
+    };
+  }
+}
+async function refreshDashboard() {
+  if (document.hidden) return;
+  try {
+    if (await checkRevision()) await navigate();
+  } catch {
+    // Keep the current checked revision visible during a temporary feed outage.
   }
 }
 window.addEventListener("hashchange",navigate);
+document.addEventListener("visibilitychange",refreshDashboard);
+setInterval(refreshDashboard,120000);
 navigate();
