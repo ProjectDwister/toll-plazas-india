@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T07:50:40.767278+00:00",
+  "generated_at": "2026-12-01T16:29:24.401801+00:00",
   "registry_as_of": "2026-11-29",
   "coverage_start": "2022-01",
   "coverage_end": "2026-10",
   "report_months": 58,
   "source_rows": 57440,
   "distinct_source_identities": 1934,
-  "identity_linked_rows": 32372,
-  "asset_linked_rows": 7106,
+  "identity_linked_rows": 32431,
+  "asset_linked_rows": 7111,
   "invit_attributed_rows": 4551,
   "assets": 119,
   "spvs": 94,
@@ -16,11 +16,11 @@
   "plaza_asset_links": 150,
   "plazas_with_researched_asset_links": 147,
   "ownership_periods": 130,
-  "review_items": 1137,
+  "review_items": 1128,
   "register_source": {
-    "source_snapshot": "data/snapshots/2026-11-29T04-04-33.163Z/tolls-with-metadata.csv",
-    "generated_at": "2026-11-29T04:04:33.163Z",
-    "file_sha256": "e321786a5aee2e3aca3a9694547c4055b8588179041237e3f79662b83a69f602"
+    "source_snapshot": "data/snapshots/2026-12-01T16-28-47.900Z/tolls-with-metadata.csv",
+    "generated_at": "2026-12-01T16:28:47.900Z",
+    "file_sha256": "90250ae80faad98cde9e14b0063bb11630a3c7fe18481d7bf32a4c716304df89"
   },
   "registry_sha256": "d5bb4cf97c945f34d36059969dc867bb7e4264d159495573a93b30f811beda47",
   "traffic_source_sha256": {
@@ -970,16 +970,16 @@
     {
       "month": "2025-08",
       "source_rows": 1171,
-      "identity_linked_rows": 668,
-      "identity_linked_percent": 57.05,
+      "identity_linked_rows": 669,
+      "identity_linked_percent": 57.13,
       "asset_linked_rows": 142,
       "full_month_invit_attributed_rows": 94,
       "duplicate_plaza_month_rows": 24,
       "source_missing_collection_rows": 7,
       "attribution_status_counts": {
         "full_month_toll_rights": 94,
-        "identity_unresolved": 503,
-        "asset_unmapped": 526,
+        "identity_unresolved": 502,
+        "asset_unmapped": 527,
         "outside_verified_toll_rights_period": 12,
         "duplicate_plaza_month_review": 24,
         "annuity_or_corridor_association_only": 12
@@ -988,16 +988,16 @@
     {
       "month": "2025-09",
       "source_rows": 1162,
-      "identity_linked_rows": 692,
-      "identity_linked_percent": 59.55,
+      "identity_linked_rows": 693,
+      "identity_linked_percent": 59.64,
       "asset_linked_rows": 133,
       "full_month_invit_attributed_rows": 100,
       "duplicate_plaza_month_rows": 4,
       "source_missing_collection_rows": 8,
       "attribution_status_counts": {
         "full_month_toll_rights": 100,
-        "identity_unresolved": 470,
-        "asset_unmapped": 559,
+        "identity_unresolved": 469,
+        "asset_unmapped": 560,
         "outside_verified_toll_rights_period": 17,
         "annuity_or_corridor_association_only": 12,
         "duplicate_plaza_month_review": 4
@@ -1006,16 +1006,16 @@
     {
       "month": "2025-10",
       "source_rows": 1125,
-      "identity_linked_rows": 697,
-      "identity_linked_percent": 61.96,
+      "identity_linked_rows": 698,
+      "identity_linked_percent": 62.04,
       "asset_linked_rows": 131,
       "full_month_invit_attributed_rows": 102,
       "duplicate_plaza_month_rows": 0,
       "source_missing_collection_rows": 0,
       "attribution_status_counts": {
         "full_month_toll_rights": 102,
-        "identity_unresolved": 428,
-        "asset_unmapped": 566,
+        "identity_unresolved": 427,
+        "asset_unmapped": 567,
         "outside_verified_toll_rights_period": 17,
         "annuity_or_corridor_association_only": 12
       }
@@ -1023,16 +1023,16 @@
     {
       "month": "2025-11",
       "source_rows": 1130,
-      "identity_linked_rows": 702,
-      "identity_linked_percent": 62.12,
+      "identity_linked_rows": 703,
+      "identity_linked_percent": 62.21,
       "asset_linked_rows": 132,
       "full_month_invit_attributed_rows": 101,
       "duplicate_plaza_month_rows": 2,
       "source_missing_collection_rows": 1,
       "attribution_status_counts": {
         "full_month_toll_rights": 101,
-        "identity_unresolved": 428,
-        "asset_unmapped": 570,
+        "identity_unresolved": 427,
+        "asset_unmapped": 571,
         "outside_verified_toll_rights_period": 17,
         "annuity_or_corridor_association_only": 12,
         "duplicate_plaza_month_review": 2
@@ -1041,16 +1041,16 @@
     {
       "month": "2025-12",
       "source_rows": 1137,
-      "identity_linked_rows": 703,
-      "identity_linked_percent": 61.83,
+      "identity_linked_rows": 704,
+      "identity_linked_percent": 61.92,
       "asset_linked_rows": 132,
       "full_month_invit_attributed_rows": 101,
       "duplicate_plaza_month_rows": 2,
       "source_missing_collection_rows": 7,
       "attribution_status_counts": {
         "full_month_toll_rights": 101,
-        "identity_unresolved": 434,
-        "asset_unmapped": 571,
+        "identity_unresolved": 433,
+        "asset_unmapped": 572,
         "outside_verified_toll_rights_period": 17,
         "annuity_or_corridor_association_only": 12,
         "duplicate_plaza_month_review": 2
@@ -1059,16 +1059,16 @@
     {
       "month": "2026-01",
       "source_rows": 1157,
-      "identity_linked_rows": 704,
-      "identity_linked_percent": 60.85,
+      "identity_linked_rows": 705,
+      "identity_linked_percent": 60.93,
       "asset_linked_rows": 131,
       "full_month_invit_attributed_rows": 102,
       "duplicate_plaza_month_rows": 0,
       "source_missing_collection_rows": 7,
       "attribution_status_counts": {
         "full_month_toll_rights": 102,
-        "identity_unresolved": 453,
-        "asset_unmapped": 573,
+        "identity_unresolved": 452,
+        "asset_unmapped": 574,
         "partial_ownership_or_rights_month": 6,
         "annuity_or_corridor_association_only": 12,
         "outside_verified_toll_rights_period": 11
@@ -1077,16 +1077,16 @@
     {
       "month": "2026-02",
       "source_rows": 1185,
-      "identity_linked_rows": 710,
-      "identity_linked_percent": 59.92,
+      "identity_linked_rows": 711,
+      "identity_linked_percent": 60.0,
       "asset_linked_rows": 130,
       "full_month_invit_attributed_rows": 108,
       "duplicate_plaza_month_rows": 0,
       "source_missing_collection_rows": 7,
       "attribution_status_counts": {
-        "identity_unresolved": 475,
+        "identity_unresolved": 474,
         "full_month_toll_rights": 108,
-        "asset_unmapped": 580,
+        "asset_unmapped": 581,
         "annuity_or_corridor_association_only": 11,
         "outside_verified_toll_rights_period": 11
       }
@@ -1094,16 +1094,16 @@
     {
       "month": "2026-03",
       "source_rows": 1160,
-      "identity_linked_rows": 712,
-      "identity_linked_percent": 61.38,
+      "identity_linked_rows": 715,
+      "identity_linked_percent": 61.64,
       "asset_linked_rows": 131,
       "full_month_invit_attributed_rows": 107,
       "duplicate_plaza_month_rows": 2,
       "source_missing_collection_rows": 0,
       "attribution_status_counts": {
-        "identity_unresolved": 448,
+        "identity_unresolved": 445,
         "full_month_toll_rights": 107,
-        "asset_unmapped": 581,
+        "asset_unmapped": 584,
         "annuity_or_corridor_association_only": 11,
         "outside_verified_toll_rights_period": 11,
         "duplicate_plaza_month_review": 2
@@ -1112,16 +1112,16 @@
     {
       "month": "2026-04",
       "source_rows": 1196,
-      "identity_linked_rows": 715,
-      "identity_linked_percent": 59.78,
+      "identity_linked_rows": 720,
+      "identity_linked_percent": 60.2,
       "asset_linked_rows": 130,
       "full_month_invit_attributed_rows": 114,
       "duplicate_plaza_month_rows": 0,
       "source_missing_collection_rows": 7,
       "attribution_status_counts": {
-        "identity_unresolved": 481,
+        "identity_unresolved": 476,
         "full_month_toll_rights": 114,
-        "asset_unmapped": 585,
+        "asset_unmapped": 590,
         "annuity_or_corridor_association_only": 11,
         "outside_verified_toll_rights_period": 5
       }
@@ -1129,16 +1129,16 @@
     {
       "month": "2026-05",
       "source_rows": 1223,
-      "identity_linked_rows": 731,
-      "identity_linked_percent": 59.77,
+      "identity_linked_rows": 736,
+      "identity_linked_percent": 60.18,
       "asset_linked_rows": 133,
       "full_month_invit_attributed_rows": 112,
       "duplicate_plaza_month_rows": 6,
       "source_missing_collection_rows": 0,
       "attribution_status_counts": {
-        "identity_unresolved": 492,
+        "identity_unresolved": 487,
         "full_month_toll_rights": 112,
-        "asset_unmapped": 598,
+        "asset_unmapped": 603,
         "annuity_or_corridor_association_only": 11,
         "outside_verified_toll_rights_period": 4,
         "duplicate_plaza_month_review": 6
@@ -1147,17 +1147,17 @@
     {
       "month": "2026-06",
       "source_rows": 1220,
-      "identity_linked_rows": 731,
-      "identity_linked_percent": 59.92,
-      "asset_linked_rows": 129,
+      "identity_linked_rows": 738,
+      "identity_linked_percent": 60.49,
+      "asset_linked_rows": 130,
       "full_month_invit_attributed_rows": 113,
       "duplicate_plaza_month_rows": 0,
       "source_missing_collection_rows": 0,
       "attribution_status_counts": {
-        "asset_unmapped": 602,
-        "identity_unresolved": 489,
+        "asset_unmapped": 608,
+        "identity_unresolved": 482,
         "full_month_toll_rights": 113,
-        "annuity_or_corridor_association_only": 11,
+        "annuity_or_corridor_association_only": 12,
         "outside_verified_toll_rights_period": 4,
         "partial_ownership_or_rights_month": 1
       }
@@ -1165,51 +1165,51 @@
     {
       "month": "2026-07",
       "source_rows": 1235,
-      "identity_linked_rows": 734,
-      "identity_linked_percent": 59.43,
-      "asset_linked_rows": 130,
+      "identity_linked_rows": 741,
+      "identity_linked_percent": 60.0,
+      "asset_linked_rows": 131,
       "full_month_invit_attributed_rows": 113,
       "duplicate_plaza_month_rows": 0,
       "source_missing_collection_rows": 0,
       "attribution_status_counts": {
-        "asset_unmapped": 604,
-        "identity_unresolved": 501,
+        "asset_unmapped": 610,
+        "identity_unresolved": 494,
         "full_month_toll_rights": 113,
-        "annuity_or_corridor_association_only": 11,
+        "annuity_or_corridor_association_only": 12,
         "outside_verified_toll_rights_period": 6
       }
     },
     {
       "month": "2026-08",
       "source_rows": 1247,
-      "identity_linked_rows": 736,
-      "identity_linked_percent": 59.02,
-      "asset_linked_rows": 129,
+      "identity_linked_rows": 744,
+      "identity_linked_percent": 59.66,
+      "asset_linked_rows": 130,
       "full_month_invit_attributed_rows": 113,
       "duplicate_plaza_month_rows": 0,
       "source_missing_collection_rows": 7,
       "attribution_status_counts": {
-        "asset_unmapped": 607,
-        "identity_unresolved": 511,
+        "asset_unmapped": 614,
+        "identity_unresolved": 503,
         "full_month_toll_rights": 113,
-        "annuity_or_corridor_association_only": 11,
+        "annuity_or_corridor_association_only": 12,
         "outside_verified_toll_rights_period": 5
       }
     },
     {
       "month": "2026-09",
       "source_rows": 1260,
-      "identity_linked_rows": 734,
-      "identity_linked_percent": 58.25,
-      "asset_linked_rows": 129,
+      "identity_linked_rows": 742,
+      "identity_linked_percent": 58.89,
+      "asset_linked_rows": 130,
       "full_month_invit_attributed_rows": 106,
       "duplicate_plaza_month_rows": 0,
       "source_missing_collection_rows": 0,
       "attribution_status_counts": {
-        "asset_unmapped": 605,
-        "identity_unresolved": 526,
+        "asset_unmapped": 612,
+        "identity_unresolved": 518,
         "full_month_toll_rights": 106,
-        "annuity_or_corridor_association_only": 11,
+        "annuity_or_corridor_association_only": 12,
         "outside_verified_toll_rights_period": 5,
         "partial_ownership_or_rights_month": 7
       }
@@ -1217,19 +1217,19 @@
     {
       "month": "2026-10",
       "source_rows": 1274,
-      "identity_linked_rows": 736,
-      "identity_linked_percent": 57.77,
-      "asset_linked_rows": 129,
+      "identity_linked_rows": 745,
+      "identity_linked_percent": 58.48,
+      "asset_linked_rows": 130,
       "full_month_invit_attributed_rows": 40,
       "duplicate_plaza_month_rows": 0,
       "source_missing_collection_rows": 0,
       "attribution_status_counts": {
-        "asset_unmapped": 607,
+        "asset_unmapped": 615,
         "ownership_period_unverified": 70,
-        "identity_unresolved": 538,
+        "identity_unresolved": 529,
         "outside_verified_toll_rights_period": 8,
         "full_month_toll_rights": 40,
-        "annuity_or_corridor_association_only": 11
+        "annuity_or_corridor_association_only": 12
       }
     }
   ]

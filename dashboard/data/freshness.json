@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "timezone": "Asia/Kolkata",
-  "expectedReportMonth": "2026-10",
+  "expectedReportMonth": "2026-11",
   "latestImportedMonth": "2026-10",
-  "reportingLagMonths": 0,
-  "status": "current",
+  "reportingLagMonths": 1,
+  "status": "awaiting_publication",
   "importOutcome": "success",
-  "sourceCatalogCheckedAt": "2026-11-29T04:56:40.042749+00:00",
+  "sourceCatalogCheckedAt": "2026-12-01T16:29:17.206083+00:00",
   "sourceInventoryStatus": "complete",
   "importedMonthCount": 58,
   "newlyImportedMonths": [],
@@ -19,5 +19,5 @@
     "import_failure": "An import error is retained as a warning even when previously imported valid months remain intact.",
     "staleness": "The browser also checks live calendar age and last source-check age, so an inactive scheduler does not look healthy indefinitely."
   },
-  "checkedAt": "2026-11-29T07:50:57.137211+00:00"
+  "checkedAt": "2026-12-01T16:29:43.300972+00:00"
 }

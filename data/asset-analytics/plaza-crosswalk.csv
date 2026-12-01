@@ -65,7 +65,7 @@ ihmcl-30bbcad0a4b44c93,Antraliya Toll Plaza (Ch.109+670),Ujjain,Bhopal,2025-09,2
 ihmcl-b2a51dcb4725c62a,Anupalle,,,2026-06,2026-06,1,0,"[""unresolved""]","[""none""]",[],"[""nhai:1313""]"
 ihmcl-5e59030b93ef1c39,Anupalle,Chittoor,Vijayawada,2026-06,2026-10,5,0,"[""unresolved""]","[""none""]",[],"[""nhai:1313""]"
 ihmcl-21b5a7b6a3f5cf2a,Arathala,,,2026-06,2026-06,1,0,"[""unresolved""]","[""none""]",[],"[""nhai:1314""]"
-ihmcl-45f362a8299ce2b6,Arathala,Chittoor,Vijayawada,2026-06,2026-10,5,0,"[""unresolved""]","[""none""]",[],"[""nhai:1314""]"
+ihmcl-45f362a8299ce2b6,Arathala,Chittoor,Vijayawada,2026-06,2026-10,5,5,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""1314""]","[""nhai:1314""]"
 ihmcl-ea3199574bcb034b,Arifke Fee Plaza,,,2025-05,2025-05,1,0,"[""unresolved""]","[""none""]",[],"[""nhai:1223""]"
 ihmcl-cfaf4f486d15c1ef,Arifke Fee Plaza,Ludhiana,Chandigarh,2025-05,2026-10,18,18,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""1223""]","[""nhai:1223""]"
 ihmcl-a20edb46c1c184da,ARJUNALI PLAZA,Nashik,Mumbai,2026-08,2026-10,3,0,"[""unresolved""]","[""none""]",[],[]
@@ -245,7 +245,7 @@ ihmcl-74233834be603849,Bhagalpur Toll plaza,Bhagalpur,Patna,2022-01,2026-10,26,2
 ihmcl-1b7096d414c17ba9,Bhagalpur Toll plaza,Munger,Patna,2023-01,2025-08,32,0,"[""unresolved""]","[""none""]",[],"[""nhai:577""]"
 ihmcl-10aa13621ffadcf2,Bhagan Toll Plaza,Sonepat,Chandigarh,2022-01,2026-10,58,58,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""405""]","[""nhai:405""]"
 ihmcl-d374709f94c403c2,Bhagat Talai Toll Plaza,,,2026-03,2026-04,2,0,"[""unresolved""]","[""none""]",[],"[""nhai:1328""]"
-ihmcl-099be32601f261ae,Bhagat Talai Toll Plaza,Udaipur,Jaipur,2026-04,2026-10,7,0,"[""unresolved""]","[""none""]",[],"[""nhai:1328""]"
+ihmcl-099be32601f261ae,Bhagat Talai Toll Plaza,Udaipur,Jaipur,2026-04,2026-10,7,7,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""1328""]","[""nhai:1328""]"
 ihmcl-9d03787bf794b18a,Bhagatpura,Chandigarh,Chandigarh,2026-10,2026-10,1,0,"[""unresolved""]","[""none""]",[],[]
 ihmcl-a3deabba142b22e7,Bhagemari Fee Plaza,Nagpur,Nagpur,2022-01,2026-10,28,28,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""308""]","[""nhai:308""]"
 ihmcl-c5ca3b658c98cb99,BHAGOMAJRA TOLL PLAZA,Chandigarh,Chandigarh,2022-01,2026-10,58,58,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""517""]","[""nhai:517""]"
@@ -271,7 +271,7 @@ ihmcl-36f3a1dfd0b84e02,Bharatkund TOLL PLAZA,Raebareli,varanasi,2022-03,2026-10,
 ihmcl-cf9ebc646fe6d0b3,Bharudi Toll Plaza,Rajkot,Gandhinagar,2022-01,2026-10,58,58,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""37""]","[""nhai:37""]"
 ihmcl-dc69fc96ce4cefbd,Bhat Village Plaza,Ahmedabad,Gandhinagar,2026-04,2026-10,7,0,"[""unresolved""]","[""none""]",[],[]
 ihmcl-bd2d170ddbd5a904,Bhatia Toll Plaza,Surat,Gandhinagar,2022-01,2026-10,58,58,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""316""]","[""nhai:316""]"
-ihmcl-fec7c6dedb613bc6,Bhatt Majra,Chandigarh,Chandigarh,2026-10,2026-10,1,0,"[""unresolved""]","[""none""]",[],"[""nhai:1068""]"
+ihmcl-fec7c6dedb613bc6,Bhatt Majra,Chandigarh,Chandigarh,2026-10,2026-10,1,1,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""1068""]","[""nhai:1068""]"
 ihmcl-f0b41ba9521f419b,Bhatwada Toll Plaza,Godhra,Gandhinagar,2022-01,2026-10,58,58,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""273""]","[""nhai:273""]"
 ihmcl-df57ab99f2ee62c2,Bhavaninagar,,,2025-05,2025-07,3,0,"[""unresolved""]","[""none""]",[],"[""nhai:1189""]"
 ihmcl-266c0bbc117625be,Bhavaninagar,Pune,Mumbai,2025-07,2026-10,16,16,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""1189""]","[""nhai:1189""]"
@@ -591,7 +591,7 @@ ihmcl-4c0ef2e821230dea,Gardiya Toll Plaza,Jaisalmer,Jaipur,2026-08,2026-10,3,0,"
 ihmcl-e63b884e902b42cf,Garhdevi Toll Plaza,Daltonganj,Ranchi,2025-02,2026-10,21,21,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""1112""]","[""nhai:1112""]"
 ihmcl-61858ca7700891bb,GarothToll Plaza,Ratlam,Bhopal,2023-09,2026-10,38,0,"[""unresolved""]","[""none""]",[],[]
 ihmcl-45cfe4d859032aad,Gavarayyapeta Toll plaza,,Vijayawada,2026-08,2026-08,1,0,"[""unresolved""]","[""none""]",[],"[""nhai:1305""]"
-ihmcl-c5ae61d3de82fdaf,Gavarayyapeta Toll plaza,Rajahmundry,Vijayawada,2026-08,2026-10,3,0,"[""unresolved""]","[""none""]",[],"[""nhai:1305""]"
+ihmcl-c5ae61d3de82fdaf,Gavarayyapeta Toll plaza,Rajahmundry,Vijayawada,2026-08,2026-10,3,3,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""1305""]","[""nhai:1305""]"
 ihmcl-0ba257b87c3bf76a,Gazole Toll Plaza,Malda,Kolkata,2022-01,2026-10,58,58,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""1204""]","[""nhai:1204""]"
 ihmcl-b5cec672a23a8c76,Gegal,Ajmer,Jaipur,2022-01,2026-10,58,58,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""309""]","[""nhai:309""]"
 ihmcl-405047269d7172ab,GELLA KI NANGAL TOLL PLAZA,,,2025-07,2025-07,1,0,"[""unresolved""]","[""none""]",[],[]
@@ -734,7 +734,7 @@ ihmcl-3f2ee4ee9bccdc0c,IGI Toll Plaza,Dwarka,Delhi,2025-09,2025-11,3,0,"[""unres
 ihmcl-2faa794834eb1bfc,IGI Toll Plaza,Gurgaon,Delhi,2022-01,2025-09,45,0,"[""unresolved""]","[""none""]",[],[]
 ihmcl-1cbf98be28692dae,Ilavankulam Toll Plaza,Madurai,Madurai,2026-07,2026-10,4,4,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""611""]","[""nhai:611""]"
 ihmcl-bea7e6d3058de4de,Inagaluru Toll plaza,,,2026-04,2026-04,1,0,"[""unresolved""]","[""none""]",[],"[""nhai:1309""]"
-ihmcl-ed92b9f9405eb101,Inagaluru Toll plaza,Anantpur,Vijayawada,2026-04,2026-10,7,0,"[""unresolved""]","[""none""]",[],"[""nhai:1309""]"
+ihmcl-ed92b9f9405eb101,Inagaluru Toll plaza,Anantpur,Vijayawada,2026-04,2026-10,7,7,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""1309""]","[""nhai:1309""]"
 ihmcl-05e477c4b6acdff3,Indalwai,Nirmal,Hyderabad,2022-01,2026-10,58,0,"[""unresolved""]","[""none""]",[],"[""nhai:170""]"
 ihmcl-1df090cf83f82866,Indirapuram Plaza DME KM 9500,Ghaziabad,Delhi,2022-04,2026-10,55,0,"[""unresolved""]","[""none""]",[],[]
 ihmcl-9633cd091bec8438,Indranagar,Jodhpur,Jaipur,2022-01,2026-10,58,58,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""322""]","[""nhai:322""]"
@@ -822,7 +822,7 @@ ihmcl-0550752ea8b4ec4e,K N Huindy,Mysuru,Bangalore,2025-08,2026-10,15,15,"[""acc
 ihmcl-d32a28b0139ad7dc,K N Huindy,Ramanagara,Bangalore,2022-01,2025-08,44,0,"[""unresolved""]","[""none""]",[],"[""nhai:591""]"
 ihmcl-0bb029652accb38c,Kachnaria,Bhopal,Bhopal,2022-01,2026-10,58,58,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""539""]","[""nhai:539""]"
 ihmcl-c31e7cb020f5f380,Kachwar Fee Plaza,,,2026-02,2026-02,1,0,"[""unresolved""]","[""none""]",[],"[""nhai:1297""]"
-ihmcl-d7253e3666dde4f2,Kachwar Fee Plaza,Mahabubnagar,Hyderabad,2026-03,2026-10,8,0,"[""unresolved""]","[""none""]",[],"[""nhai:1297""]"
+ihmcl-d7253e3666dde4f2,Kachwar Fee Plaza,Mahabubnagar,Hyderabad,2026-03,2026-10,8,8,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""1297""]","[""nhai:1297""]"
 ihmcl-506d4acc9797d175,Kadabhalli (Kirasave) Toll Plaza,Hasan,Bangalore,2022-01,2026-10,58,58,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""786""]","[""nhai:786""]"
 ihmcl-491de4a80a7a6d88,Kadaligarh Toll Plaza,,,2024-02,2024-02,1,0,"[""unresolved""]","[""none""]",[],"[""nhai:1001""]"
 ihmcl-edd201201347291f,Kadaligarh Toll Plaza,Sambalpur,Bhubaneswar,2024-02,2026-10,33,33,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""1001""]","[""nhai:1001""]"
@@ -957,7 +957,7 @@ ihmcl-128061b6824abe7a,Khuian Malkna,Hisar,Chandigarh,2022-01,2026-10,58,0,"[""u
 ihmcl-37b596b967dc6da7,Khuian Sarvar Plaza,Bhatinda,Chandigarh,2023-06,2026-10,40,40,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""1136""]","[""nhai:1136""]"
 ihmcl-db522edf953cf8d3,Khyawadi Fee Plaza,Baghpat,Delhi,2026-05,2026-10,6,0,"[""unresolved""]","[""none""]",[],[]
 ihmcl-9ff678890b3186ec,Kilazafargarh Toll Plaza,Bhiwani,Chandigarh,2022-08,2026-10,51,0,"[""unresolved""]","[""none""]",[],"[""nhai:800""]"
-ihmcl-558825de5621c10f,Kingaon Toll Plaza,Nanded,Nagpur,2026-03,2026-10,8,0,"[""unresolved""]","[""none""]",[],"[""nhai:1299""]"
+ihmcl-558825de5621c10f,Kingaon Toll Plaza,Nanded,Nagpur,2026-03,2026-10,8,8,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""1299""]","[""nhai:1299""]"
 ihmcl-9c498f32568c2765,Kini Toll Plaza,Kolhapur,Mumbai,2022-01,2026-10,58,58,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""744""]","[""nhai:744""]"
 ihmcl-a5edae4dada55e7f,Kiranj Toll Plaza,Mathura,Delhi,2023-03,2026-10,44,0,"[""unresolved""]","[""none""]",[],[]
 ihmcl-9f226ba4b34b28f7,Kiratpur fee plaza,Aligarh,Lucknow - West,2023-05,2026-10,42,42,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""897""]","[""nhai:897""]"
@@ -1010,7 +1010,7 @@ ihmcl-9077a895a6da6b88,Kuchadi Toll Plaza,Dwarka,Gandhinagar,2023-08,2025-03,18,
 ihmcl-72026490b9724774,Kuchadi Toll Plaza,Rajkot,Gandhinagar,2022-01,2026-10,42,42,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""527""]","[""nhai:527""]"
 ihmcl-f184e6f8013b8d69,Kuchera Toll Plaza,Ajmer,Jaipur,2022-01,2026-10,58,58,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""549""]","[""nhai:549""]"
 ihmcl-cfedede273e931fa,Kudaiya,,,2025-08,2025-08,1,0,"[""unresolved""]","[""none""]",[],"[""nhai:1293""]"
-ihmcl-83e37b67f51a89bc,Kudaiya,Bareilly,Lucknow - West,2025-08,2026-10,15,0,"[""unresolved""]","[""none""]",[],"[""nhai:1293""]"
+ihmcl-83e37b67f51a89bc,Kudaiya,Bareilly,Lucknow - West,2025-08,2026-10,15,15,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""1293""]","[""nhai:1293""]"
 ihmcl-f1292144f19b813c,Kukma Toll Plaza,Gandhidham,Gandhinagar,2026-02,2026-10,9,9,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""1171""]","[""nhai:1171""]"
 ihmcl-b7f70c1fddb8cfe7,Kulhariya fee plaza,Patna,Patna,2023-04,2026-10,43,43,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""921""]","[""nhai:921""]"
 ihmcl-c7d542624a9f9e16,Kulumapalya toll plaza,Chitradurga,Bangalore,2022-01,2025-08,44,0,"[""unresolved""]","[""none""]",[],"[""nhai:1120""]"
@@ -1483,7 +1483,7 @@ ihmcl-455f145731b70b0e,Pokhraira Fee Plaza,Chhapra,Patna,2022-01,2026-10,58,58,"
 ihmcl-3b4889b74e814162,Pollachi Cochin Toll Plaza,Chennai,Chennai,2024-01,2024-04,3,0,"[""unresolved""]","[""none""]",[],[]
 ihmcl-286ee3204a9450de,Pollachi Salem Toll Plaza,Chennai,Chennai,2024-01,2024-04,3,0,"[""unresolved""]","[""none""]",[],[]
 ihmcl-e317a3c8078ceac2,Pondavakkam,,,2026-06,2026-06,1,0,"[""unresolved""]","[""none""]",[],"[""nhai:1318""]"
-ihmcl-f951525591cf0b8d,Pondavakkam,Chittoor,Vijayawada,2026-06,2026-10,5,0,"[""unresolved""]","[""none""]",[],"[""nhai:1318""]"
+ihmcl-f951525591cf0b8d,Pondavakkam,Chittoor,Vijayawada,2026-06,2026-10,5,5,"[""accepted""]","[""official_name_and_piu_and_ro""]","[""1318""]","[""nhai:1318""]"
 ihmcl-1d225781e2546a41,Pondicherry Tindivanam Toll P,,Chennai,2022-01,2022-12,12,0,"[""unresolved""]","[""none""]",[],[]
 ihmcl-4b969d61081945b6,Pondicherry Tindivanam Toll P,Puducherry,Chennai,2025-09,2026-10,14,0,"[""unresolved""]","[""none""]",[],[]
 ihmcl-713a359bd95db67d,Pondicherry Tindivanam Toll P,Vellupuram,Chennai,2023-01,2025-08,32,0,"[""unresolved""]","[""none""]",[],[]

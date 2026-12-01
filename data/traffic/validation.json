@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "allow_missing": false,
+  "allow_missing": true,
   "start_month": "2022-01",
   "end_month": "2026-10",
   "expected_months": 58,

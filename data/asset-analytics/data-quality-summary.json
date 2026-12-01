@@ -7,13 +7,13 @@
     "2026-10"
   ],
   "source_rows": 57440,
-  "corroborated_nhai_source_rows": 32372,
-  "asset_linked_source_rows": 7106,
+  "corroborated_nhai_source_rows": 32431,
+  "asset_linked_source_rows": 7111,
   "dated_invit_attributed_source_rows": 4551,
   "assets_researched": 119,
   "spvs_researched": 94,
   "invits_researched": 7,
-  "unresolved_ihmcl_source_identities": 1132,
+  "unresolved_ihmcl_source_identities": 1123,
   "unresolved_researched_portfolio_plazas": 5,
   "confirmed_netc_codes_in_six_priorities": 6,
   "confirmed_netc_state_plazas": 3,
@@ -64,17 +64,17 @@
   "review_priority_counts": {
     "P0": 2,
     "P1": 14,
-    "P2": 375,
-    "P3": 746
+    "P2": 374,
+    "P3": 738
   },
   "source_sha256": {
     "data/traffic/coverage.csv": "7155de8f251ded24e3c0238488d52d86e1f322e154ed8805b3349c848806b355",
-    "data/asset-analytics/coverage.json": "33e7ff8e159b1c489b30226564e35100edf94c0383a33603c19ef8caaf9a6cb3",
-    "data/asset-analytics/coverage.csv": "d667e7856b7dd6c7d9c81999f95dc52248d1ed45ca52eee1461b16c9bf903cd4",
+    "data/asset-analytics/coverage.json": "93403e4cd449c78cd6df7625985c03f74aae309ced6a4819ff34a268ad65cb51",
+    "data/asset-analytics/coverage.csv": "9db86d015cce8cd4b617e4f7a55d3ea2a124ecc3e67e767f595662173f70b45f",
     "data/asset-analytics/invit-month.csv": "9ad46a2f6716f77d393af80632421fa89adce12bfae2f4484f7dd162ed725249",
     "data/asset-analytics/asset-month.csv": "9bf5dad31e82ea105181b2c762b99920eba790b5af78bf16824355a52a0e3202",
-    "data/asset-analytics/mapping-review.csv": "8a6644f4cbc31d1d2b3a6efb3e1e87704f55cc21d8c6175574e350c03cca1d93",
-    "data/asset-analytics/plaza-crosswalk.csv": "e7742d86575ff726464d68c8a2e47f97a6e37714af09c73b5b52a35c7e0e6d31",
+    "data/asset-analytics/mapping-review.csv": "8e8a646b795a9b45028e1053c66557c8a567243ddc26d14e54c4b8b1aeb23030",
+    "data/asset-analytics/plaza-crosswalk.csv": "d8cb0e117b836a150c04059a79915845eb1de654a403a92bf91cc3146db4aff8",
     "data/asset-analytics/plaza-asset-links.csv": "bb0a0a54741527ffea703925c2bf39055a34647d93c252137542a95edc24fa9b",
     "config/research/netc-plaza-identities.json": "7d6a9431194f258fa3fac92add038b31e73d9ede038a2d3bda0c157a7f869d98",
     "config/analysis-currency.json": "31b1e35a84098fb666342b382da713f7b141a2f8a5bceaf61b6cc5a05caaca4d"
